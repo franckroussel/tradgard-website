@@ -1,0 +1,118 @@
+/* Base: reset, body type, focus, links, buttons, motion guards. Tokens only. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--space-10);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+main { flex: 1 0 auto; }
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+img, svg, video, picture { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--track-display); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+p { text-wrap: pretty; }
+
+/* Visible focus ring in the brand green on every interactive element */
+:focus-visible {
+  outline: var(--focus-width) solid var(--green);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--space-1);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout container */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--section-pad-x));
+  margin-inline: auto;
+  padding-inline: var(--section-pad-x);
+}
+
+/*
+ * Text link: Inter 600, green, 2 px underline that grows from the left.
+ * The resting underline is always visible (WCAG: links not identified by colour alone);
+ * on hover a second, ink-coloured line grows over it.
+ */
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: 0.3em;
+}
+
+/*
+ * Motion guard. Every animation and transition in the project sits inside
+ * (prefers-reduced-motion: no-preference). This block is the safety net for
+ * the View Transitions API, which the browser runs on its own.
+ */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/*
+ * Tap area: grows the hit target to at least 44 px tall without changing the
+ * visual size (used where a 44 px box would not fit, e.g. the mobile header).
+ */
+.tap-area { position: relative; }
+.tap-area::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - var(--tap-min)) / 2)) 0;
+}

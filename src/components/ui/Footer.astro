@@ -1,0 +1,126 @@
+---
+import { site } from '../../content/site';
+import { normalisePath } from '../../content/path';
+
+const path = normalisePath(Astro.url.pathname);
+const groups = site.footer.groups.filter((g) => g.links.length > 0);
+---
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <div class="brand">
+      <a class="brand__logo" href="/">
+        <span>{site.logo[0]}</span>
+        <span>{site.logo[1]}</span>
+      </a>
+      <p class="brand__copy">{site.footer.copyright}</p>
+    </div>
+
+    <div class="groups">
+      {groups.map((group) => (
+        <nav class="group" aria-label={group.heading}>
+          <h2 class="group__heading">{group.heading}</h2>
+          <ul role="list">
+            {group.links.map((link) => (
+              <li>
+                <a
+                  class="group__link"
+                  href={link.href}
+                  aria-current={link.href === path ? 'page' : undefined}
+                >{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest);
+    color: var(--on-dark-body);
+    padding-block: var(--space-8);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .brand__logo {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--tap-min);
+    color: var(--on-dark-head);
+    font-family: var(--font-serif);
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: 1.05;
+    text-decoration: none;
+  }
+  .brand__copy {
+    margin-top: var(--space-4);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .group__heading {
+    margin-bottom: var(--space-2);
+    color: var(--on-dark-eyebrow);
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: var(--lh-eyebrow);
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .group__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--on-dark-body);
+    font-size: var(--fs-small);
+    text-decoration: none;
+  }
+  .group__link[aria-current='page'] { color: var(--on-dark-head); }
+  .group__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--space-2);
+    height: var(--underline-width);
+    background: var(--on-dark-eyebrow);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (hover: hover) {
+    .group__link:hover { color: var(--on-dark-head); }
+    .group__link:hover::after { transform: scaleX(1); }
+  }
+  .group__link:focus-visible { outline-color: var(--on-dark-eyebrow); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .group__link { transition: color var(--dur-micro) var(--ease-out); }
+    .group__link::after { transition: transform var(--dur-micro) var(--ease-out); }
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer { padding-block: var(--space-9); }
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-8);
+    }
+    .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

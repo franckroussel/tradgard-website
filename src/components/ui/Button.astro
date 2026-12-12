@@ -1,0 +1,55 @@
+---
+/**
+ * Primary pill button. "light" is the variant for dark sections.
+ * "compact" is the 38 px header pill (hit area stays ≥ 44 px).
+ */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'light';
+  size?: 'default' | 'compact';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'default', class: className } = Astro.props;
+---
+<a href={href} class:list={['button', `button--${variant}`, `button--${size}`, size === 'compact' && 'tap-area', className]}><slot /></a>
+
+<style>
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-h);
+    padding: 0 var(--button-pad-x);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--fs-button);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .button--primary { background: var(--ink); color: var(--paper); }
+  .button--light { background: var(--paper); color: var(--ink); }
+
+  .button--compact {
+    min-height: var(--header-pill-h);
+    padding: 0 var(--space-4);
+    font-size: var(--fs-button-sm);
+  }
+  .button:active { filter: brightness(1.15); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button {
+      transition:
+        transform var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out),
+        filter var(--dur-micro) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .button:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
+    }
+    .button:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  }
+</style>
