@@ -161,6 +161,8 @@
   --tag-w: 176px;
   --tag-w-sm: 96px;
   --rope-width: 2px;
+  /* S8a arch on desktop: 3 × 2 must fit one 1440 × 800 screen */
+  --chooser-arch-w: 140px;
   --avatar: clamp(64px, calc(64px + 64 * (100vw - 768px) / 256), 128px);
 
   --dur-type-dot: 900ms;

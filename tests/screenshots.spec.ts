@@ -65,11 +65,10 @@ for (const width of widths) {
       if (width < 768) expect(headerH, 'mobile header height').toBeLessThanOrEqual(96);
 
       // Desktop: every section fits one 1440 × 800 viewport.
-      // W1 (persona chooser) cannot at the spec's 280 × 380 arches; listed in the PR.
       if (width === 1440) {
         const tall = await page.evaluate(() =>
           [...document.querySelectorAll<HTMLElement>('main [data-section]')]
-            .filter((s) => s.getBoundingClientRect().height > 800 && s.dataset.section !== 'W1')
+            .filter((s) => s.getBoundingClientRect().height > 800)
             .map((s) => `${s.dataset.section}: ${Math.round(s.getBoundingClientRect().height)}px`),
         );
         expect(tall, 'sections taller than 800 px').toEqual([]);

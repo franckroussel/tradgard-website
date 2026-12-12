@@ -1,6 +1,7 @@
 ---
 /**
- * S8a Persona chooser: 6 arch windows. Desktop 3 × 2 at 280 × 380; mobile 2 × 3.
+ * S8a Persona chooser: 6 arch windows. Mobile 2 × 3. Desktop: heading on the left,
+ * 3 × 2 arches (280:380, --chooser-arch-w wide) beside it so the section fits 1440 × 800.
  * Motion: one window at a time crossfades to a second portrait and back, 6 s apart
  * (36 s cycle). Desktop pointer: the arch lifts and its portrait comes forward.
  * Pressed state on tap.
@@ -15,7 +16,7 @@ const { code, slots } = Astro.props;
 const { h2, lead, personas } = slots;
 ---
 <Section code={code} type="S8a" background="paper" class="chooser">
-  <div class="container">
+  <div class="container chooser__layout">
     <div class="chooser__head">
       <h2>{h2}</h2>
       {lead && <p class="lead">{lead}</p>}
@@ -25,8 +26,8 @@ const { h2, lead, personas } = slots;
         <li style={`--i: ${i}`}>
           <a class="window" href={p.href}>
             <span class="arch">
-              <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 264px, 45vw" loading="lazy" />
-              <Picture class="arch__img arch__img--alt" src={p.alt.src} alt="" formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 264px, 45vw" loading="lazy" />
+              <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 140px, 45vw" loading="lazy" />
+              <Picture class="arch__img arch__img--alt" src={p.alt.src} alt="" formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 140px, 45vw" loading="lazy" />
             </span>
             <span class="window__name">{p.name}</span>
             <span class="window__line">{p.line}</span>
@@ -77,9 +78,15 @@ const { h2, lead, personas } = slots;
   .window:active .arch { scale: 0.98; box-shadow: var(--shadow-card); }
 
   @media (min-width: 1024px) {
-    .chooser__grid { grid-template-columns: repeat(3, 280px); justify-content: center; gap: var(--space-7) var(--space-8); }
-    .arch { border-width: 8px; }
-    .window__name { font-size: var(--fs-h3); }
+    .chooser__layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-7); align-items: center; }
+    .chooser__head { justify-items: start; margin: 0; text-align: left; }
+    .chooser__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+    .window { gap: var(--space-1); }
+    .arch { width: var(--chooser-arch-w); }
+    .window__more { min-height: var(--space-6); }
+  }
+  @media (min-width: 1024px) {
+    :global(.section.chooser) { padding-block: var(--space-7); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
