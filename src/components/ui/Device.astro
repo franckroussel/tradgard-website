@@ -1,0 +1,56 @@
+---
+/** Quiet device frame (spec: forest-2, radius 34, 14 px bezel, screen radius 20). */
+import { Picture } from 'astro:assets';
+import type { Img } from '../../content/sections';
+
+interface Props {
+  kind: 'phone' | 'tablet' | 'none';
+  img: Img;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { kind, img, sizes, eager = false, class: className } = Astro.props;
+const widths = [320, 480, 640, 960, 1280].filter((w) => w <= img.src.width * 1.01);
+---
+<figure class:list={['device', `device--${kind}`, className]} data-tilt>
+  <div class="device__screen">
+    <Picture
+      src={img.src}
+      alt={img.alt}
+      formats={['avif', 'webp']}
+      widths={widths.length ? widths : [img.src.width]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </div>
+</figure>
+
+<style>
+  .device {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    margin: 0;
+    transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+  .device--phone, .device--tablet {
+    padding: var(--device-bezel);
+    border-radius: var(--radius-device);
+    background: var(--forest-2);
+    box-shadow: var(--shadow-float);
+  }
+  .device--phone { width: min(100%, 260px); }
+  .device--tablet { width: min(100%, 340px); }
+  .device__screen { overflow: hidden; border-radius: var(--radius-screen); background: var(--placeholder); }
+  .device--none .device__screen { box-shadow: var(--shadow-float); }
+  .device :global(img) { width: 100%; height: auto; }
+
+  @media (min-width: 1024px) {
+    .device--phone { width: 270px; }
+    .device--tablet { width: min(100%, 560px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .device { transition: transform 400ms var(--ease-out); }
+  }
+</style>

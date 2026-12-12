@@ -1,0 +1,98 @@
+---
+/**
+ * S7 Card grid. 1 column on mobile for text cards; 2–4 columns on desktop by count.
+ * Motion: a hairline draws across the grid with scroll and each card's number
+ * lights up green as the line reaches it.
+ */
+import Section from './Section.astro';
+import Button from '../ui/Button.astro';
+import type { S7Cards } from '../../content/sections';
+
+interface Props { code: string; slots: S7Cards }
+const { code, slots } = Astro.props;
+const { eyebrow, h2, lead, cards, cta, background = 'paper' } = slots;
+const cols = cards.length <= 4 ? cards.length : 3;
+---
+<Section code={code} type="S7" background={background} class="cards">
+  <div class="container">
+    <div class="cards__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{h2}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class="cards__track" style={`--cols: ${cols}; --cols-md: ${Math.min(cols, 2)}`}>
+      <span class="cards__line" aria-hidden="true"></span>
+      <ol class="cards__grid" role="list">
+        {cards.map((card, i) => (
+          <li class="card" style={`--i: ${i}`}>
+            {card.number && <span class="card__number" aria-hidden="true">{card.number}</span>}
+            <h3>{card.h3}</h3>
+            <p>{card.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    {cta && <div class="cards__cta"><Button href={cta.href}>{cta.label}</Button></div>}
+  </div>
+</Section>
+
+<style>
+  .cards__head { display: grid; gap: var(--space-4); max-width: 640px; margin-bottom: var(--space-6); }
+  .cards__track { position: relative; }
+  .cards__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--rule-width);
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+  .cards__grid { display: grid; gap: var(--space-4); margin: 0; padding: var(--space-4) 0 0; list-style: none; }
+  .card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+  .card__number {
+    color: var(--green);
+    font-family: var(--font-serif);
+    font-size: var(--fs-step-number);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .cards__cta { margin-top: var(--space-6); }
+
+  @media (min-width: 768px) {
+    .cards__grid { grid-template-columns: repeat(var(--cols-md), minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .cards__grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-5); }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cards { view-timeline: --cards block; }
+      .cards__line {
+        animation-name: line-draw;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --cards;
+        animation-range: entry 40% cover 50%;
+      }
+      .card__number {
+        animation-name: number-light;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --cards;
+        animation-range: cover calc(25% + var(--i) * 8%) cover calc(32% + var(--i) * 8%);
+      }
+    }
+  }
+  @keyframes line-draw { from { scale: 0 1; } to { scale: 1 1; } }
+  @keyframes number-light { from { color: var(--rule); } to { color: var(--green); } }
+</style>

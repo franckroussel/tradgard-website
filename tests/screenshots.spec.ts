@@ -1,12 +1,16 @@
 import { test, expect, type Page } from '@playwright/test';
 import { routes, widths } from './routes';
 
-const SHOT_DIR = 'docs/screenshots/step-1';
+const SHOT_DIR = 'docs/screenshots';
+
+// Layout screenshots show each section's resting (final) state. Scroll-driven
+// motion is checked separately in motion.spec.ts.
+test.use({ reducedMotion: 'reduce' });
 
 /** Text-bearing elements that must never overlap one another. */
 const TEXT_SELECTORS = [
   '.logo', '.actions .button', '.actions .login', '.nav__link',
-  'main h1', '.brand__logo', '.brand__copy', '.group__heading', '.group__link',
+  'main :is(h1, h2, h3, p, li, figcaption, .window__name, .tag__label)', '.brand__logo', '.brand__copy', '.group__heading', '.group__link',
 ].join(',');
 
 async function overlaps(page: Page) {
@@ -41,6 +45,13 @@ for (const width of widths) {
       await page.setViewportSize({ width, height: width < 768 ? 800 : 900 });
       await page.goto(route.path);
       await page.evaluate(() => document.fonts.ready);
+      // Walk the page once so lazy images load before measuring
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
+        scrollTo(0, 0);
+        const loaded = Promise.all([...document.images].map((img) => img.complete || new Promise((r) => { img.onload = img.onerror = r; })));
+        await Promise.race([loaded, new Promise((r) => setTimeout(r, 5000))]);
+      });
 
       // No horizontal scroll
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -53,8 +64,20 @@ for (const width of widths) {
       const headerH = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().height);
       if (width < 768) expect(headerH, 'mobile header height').toBeLessThanOrEqual(96);
 
-      // Active nav link is marked and in view
+      // Desktop: every section fits one 1440 × 800 viewport.
+      // W1 (persona chooser) cannot at the spec's 280 × 380 arches; listed in the PR.
+      if (width === 1440) {
+        const tall = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('main [data-section]')]
+            .filter((s) => s.getBoundingClientRect().height > 800 && s.dataset.section !== 'W1')
+            .map((s) => `${s.dataset.section}: ${Math.round(s.getBoundingClientRect().height)}px`),
+        );
+        expect(tall, 'sections taller than 800 px').toEqual([]);
+      }
+
+      // Active nav link is marked and in view (the patterns page is not in the nav)
       const active = page.locator('.nav__link[aria-current="page"]');
+      if (route.slug === 'patterns') return void (await page.screenshot({ path: `${SHOT_DIR}/step-2/${route.slug}-${width}.png`, fullPage: true }));
       await expect(active).toHaveCount(1);
       const inView = await active.evaluate((el) => {
         const r = el.getBoundingClientRect();
@@ -77,7 +100,7 @@ for (const width of widths) {
       );
       expect(small, 'links under 44 px').toEqual([]);
 
-      await page.screenshot({ path: `${SHOT_DIR}/${route.slug}-${width}.png`, fullPage: true, animations: 'disabled' });
+      await page.screenshot({ path: `${SHOT_DIR}/step-1/${route.slug}-${width}.png`, fullPage: true, animations: 'disabled' });
     });
   }
 }

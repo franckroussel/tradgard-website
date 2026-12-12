@@ -26,7 +26,9 @@ main { flex: 1 0 auto; }
 
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
-img, svg, video, picture { display: block; max-width: 100%; height: auto; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+/* <picture> only wraps <img>; let the img size against the real container */
+picture { display: contents; }
 
 h1, h2, h3 {
   color: var(--ink);
@@ -77,20 +79,29 @@ p { text-wrap: pretty; }
 }
 
 /*
- * Text link: Inter 600, green, 2 px underline that grows from the left.
- * The resting underline is always visible (WCAG: links not identified by colour alone);
- * on hover a second, ink-coloured line grows over it.
+ * Text link: Inter 600, green, 2 px underline (always visible, so links are not
+ * identified by colour alone). On hover an ink line grows over it from the left.
  */
 .text-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
+  display: inline-block;
+  justify-self: start;
+  width: fit-content;
+  padding-block: 12px 10px;
   color: var(--green);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: var(--underline-width);
-  text-underline-offset: 0.3em;
+  line-height: 22px;
+  text-decoration: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 8px) / 0 var(--underline-width) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% var(--underline-width) no-repeat;
+}
+@media (hover: hover) {
+  .text-link:hover { background-size: 100% var(--underline-width), 100% var(--underline-width); }
+}
+.bg-forest .text-link {
+  background-image:
+    linear-gradient(var(--on-dark-head), var(--on-dark-head)),
+    linear-gradient(currentColor, currentColor);
 }
 
 /*
@@ -116,3 +127,61 @@ p { text-wrap: pretty; }
   position: absolute;
   inset: min(0px, calc((100% - var(--tap-min)) / 2)) 0;
 }
+
+/* ---------- Shared section typography (step 2) ---------- */
+.eyebrow {
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  line-height: var(--lh-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+.small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.hand {
+  font-family: var(--font-hand);
+  font-size: var(--fs-hand);
+  font-weight: 600;
+  line-height: var(--lh-hand);
+}
+
+/* Lists with a green check (S2) or a bold lead-in (S3, S4) */
+.checklist { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.checklist li { position: relative; padding-left: var(--space-6); }
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 16px;
+  height: 9px;
+  border-left: 2.5px solid var(--green);
+  border-bottom: 2.5px solid var(--green);
+  transform: rotate(-45deg) scale(0.85);
+}
+.checklist b, .points b { color: var(--ink); font-weight: 600; }
+
+/* Section backgrounds and on-dark colours */
+.bg-paper { background: var(--paper); }
+.bg-sand { background: var(--sand); }
+.bg-mint { background: var(--mint); }
+.bg-forest { background: var(--forest); color: var(--on-dark-body); }
+.bg-forest :is(h1, h2, h3) { color: var(--on-dark-head); }
+.bg-forest .eyebrow { color: var(--on-dark-eyebrow); }
+.bg-forest .checklist b { color: var(--on-dark-head); }
+.bg-forest .checklist li::before { border-color: var(--on-dark-eyebrow); }
+.bg-forest .text-link { color: var(--on-dark-eyebrow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link { transition: background-size var(--dur-micro) var(--ease-out); }
+}
+
+[hidden] { display: none !important; }

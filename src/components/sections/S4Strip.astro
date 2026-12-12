@@ -1,0 +1,119 @@
+---
+/**
+ * S4 Centred intro + wide strip (the 12-month strip). Desktop: 12 columns across
+ * the page. Mobile: a horizontal scroll-snap row (never 12 stacked items).
+ * Scroll: the strip fills month by month — each painted column grows up from
+ * the ground in turn as the section crosses the screen.
+ */
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import RichList from '../ui/RichList.astro';
+import type { S4Strip } from '../../content/sections';
+
+interface Props { code: string; slots: S4Strip }
+const { code, slots } = Astro.props;
+const { eyebrow, h2, lead, footnote, months, points, background = 'paper' } = slots;
+---
+<Section code={code} type="S4" background={background} class="strip">
+  <div class="strip__intro container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{h2}</h2>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+
+  <div class="strip__row-wrap">
+    <ol class="strip__row" role="list" tabindex="0" aria-label={h2}>
+      {months.map((m, i) => (
+        <li class="month" style={`--i: ${i}`} data-tall={i % 3 === 1 ? '' : undefined}>
+          <div class="month__art">
+            <Picture src={m.img.src} alt={m.img.alt} formats={['avif', 'webp']} widths={[96, 192]} sizes="96px" loading="lazy" />
+          </div>
+          <span class="month__label">{m.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  {points && (
+    <div class="container">
+      <RichList items={points} class="strip__points" />
+    </div>
+  )}
+  {footnote && <p class="strip__foot small container">{footnote}</p>}
+</Section>
+
+<style>
+  .strip__intro { display: grid; justify-items: center; gap: var(--space-4); max-width: calc(860px + 2 * var(--section-pad-x)); text-align: center; }
+
+  .strip__row-wrap { margin-top: var(--space-6); }
+  .strip__row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0 var(--section-pad-x) var(--space-2);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--section-pad-x);
+    scrollbar-width: none;
+  }
+  .strip__row::-webkit-scrollbar { display: none; }
+
+  .month { flex: 0 0 56px; display: grid; justify-items: center; gap: var(--space-2); scroll-snap-align: start; }
+  .month__art {
+    width: 100%;
+    height: 168px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--placeholder);
+  }
+  .month[data-tall] .month__art { height: 208px; }
+  .month__art :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .month__label {
+    color: var(--text);
+    font-size: var(--fs-month);
+    font-weight: 600;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .strip :global(.strip__points) {
+    display: grid;
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+  .strip :global(.strip__points li) { max-width: 46ch; }
+  .strip :global(.strip__points b) { display: block; margin-bottom: var(--space-1); }
+  .strip__foot { margin-top: var(--space-6); text-align: center; color: var(--text); }
+
+  @media (min-width: 768px) {
+    .strip :global(.strip__points) { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+  }
+  @media (min-width: 1024px) {
+    .strip__row {
+      max-width: calc(var(--content-max) + 2 * var(--section-pad-x));
+      margin-inline: auto;
+      overflow: visible;
+    }
+    .month { flex: 1 1 0; }
+    .month__art { height: 170px; }
+    .month[data-tall] .month__art { height: 204px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .strip { view-timeline: --strip block; }
+      .month__art {
+        animation-name: month-grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --strip;
+        animation-range: cover calc(10% + var(--i) * 2.5%) cover calc(22% + var(--i) * 2.5%);
+      }
+    }
+  }
+  @keyframes month-grow { from { clip-path: inset(100% 0 0 0 round var(--radius-pill)); } to { clip-path: inset(0 0 0 0 round var(--radius-pill)); } }
+</style>
