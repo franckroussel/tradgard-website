@@ -1,0 +1,55 @@
+---
+/**
+ * M3: "Du forklarer … igen" — a card of lines that write themselves in from the
+ * left, one after another, as the card crosses the screen (scroll-linked).
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'lines' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<figure class="lines">
+  <figcaption class="lines__label hand">{v.label}</figcaption>
+  <ul class="lines__list" role="list">
+    {v.lines.map((l, i) => <li class="lines__line" style={`--i: ${i}`}>{l}</li>)}
+  </ul>
+</figure>
+
+<style>
+  .lines {
+    display: grid;
+    gap: var(--space-4);
+    width: min(100%, 460px);
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    rotate: -1.5deg;
+  }
+  .lines__label { color: var(--answer-name); }
+  .lines__list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .lines__line {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-card-sm) var(--radius-card-sm) 6px var(--radius-card-sm);
+    background: var(--sand);
+    color: var(--text);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lines { view-timeline: --lines block; }
+      .lines__line {
+        animation-name: line-write;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --lines;
+        animation-range: entry calc(30% + var(--i) * 14%) cover calc(40% + var(--i) * 8%);
+      }
+    }
+  }
+  @keyframes line-write { from { clip-path: inset(0 100% 0 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
+</style>

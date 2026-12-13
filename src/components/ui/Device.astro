@@ -19,6 +19,7 @@ const widths = [320, 480, 640, 960, 1280].filter((w) => w <= img.src.width * 1.0
       src={img.src}
       alt={img.alt}
       formats={['avif', 'webp']}
+  fallbackFormat="webp"
       widths={widths.length ? widths : [img.src.width]}
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}

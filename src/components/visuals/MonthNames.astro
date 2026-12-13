@@ -1,0 +1,71 @@
+---
+/**
+ * M7: the Noter screenshot with the month names drifting past behind it.
+ * Mobile: month names hidden (page map). Motion: the names slide sideways with
+ * scroll while the screenshot stays put.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'monthnames' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<div class="mn">
+  <ul class="mn__names" role="list" aria-hidden="true">
+    {v.names.map((n) => <li>{n}</li>)}
+  </ul>
+  <figure class="mn__shot">
+    <Pic img={v.img} w={380} sizes="(min-width: 1024px) 380px, 320px" />
+  </figure>
+</div>
+
+<style>
+  .mn { position: relative; display: grid; justify-items: center; overflow: clip; overflow-clip-margin: var(--space-6); }
+  .mn__names { display: none; }
+  .mn__shot { position: relative; width: min(100%, 320px); margin: 0; overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-float); }
+  .mn__shot :global(img) { width: 100%; height: auto; }
+
+  @media (min-width: 1024px) {
+    .mn__names {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-1);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--rule);
+      font-family: var(--font-serif);
+      font-size: var(--fs-h2);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .mn__names li:nth-child(even) { align-self: flex-end; }
+    .mn__shot { width: 380px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mn__shot {
+        animation-name: mn-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+      .mn__names li {
+        animation-name: mn-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+      .mn__names li:nth-child(even) { animation-direction: reverse; }
+    }
+  }
+  @keyframes mn-rise { from { translate: 0 64px; } to { translate: 0 0; } }
+  @keyframes mn-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
+</style>

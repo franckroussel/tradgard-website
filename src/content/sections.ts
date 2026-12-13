@@ -5,24 +5,73 @@ import type { Background, Link } from './types';
 export interface Rich { lead?: string; text: string }
 export interface Img { src: ImageMetadata; alt: string }
 
+/**
+ * The one visual a section carries (CLAUDE.md: one headline, one line, one visual).
+ * Each kind is a small component in src/components/visuals/ with its own motion.
+ */
+export type Visual =
+  /** A screenshot, in a phone or tablet frame or bare. `bleed` lets a tablet run off the right edge. */
+  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean }
+  /** A tablet screenshot with phone screens fanned out in front of it (H5c). */
+  | { kind: 'devices'; main: Img; side: Img[] }
+  /** Questions typed out one after another in large type (M1). */
+  | { kind: 'typing'; label: string; lines: string[] }
+  /** A card of lines that write themselves in as you scroll (M3). */
+  | { kind: 'lines'; label: string; lines: string[] }
+  /** Floating question bubbles (M2). */
+  | { kind: 'bubbles'; items: string[] }
+  /** Your garden → arrow → your mentor (M4). */
+  | { kind: 'flow'; source: Img; mentor: Img; title: string; line: string }
+  /** Polaroids on a line. */
+  | { kind: 'polaroids'; items: { img: Img; caption?: string }[]; note?: string }
+  /** One tilted photo. */
+  | { kind: 'photo'; img: Img }
+  /** Year 1, 3, 5 frames waiting for photos (B1 År for år). */
+  | { kind: 'years'; labels: string[] }
+  /** A screenshot with the month names drifting behind it (M7). */
+  | { kind: 'monthnames'; img: Img; names: string[] }
+  /** Real photos and paintings scattered around a centred text card (B1 hero). */
+  | { kind: 'collage'; imgs: Img[] }
+  /** A tilted wall of painted plant cards (H3). */
+  | { kind: 'wall'; rows: { img: Img; label: string }[][] }
+  /** Round persona cards, optionally with a name, place and tier badge. */
+  | { kind: 'people'; items: { img: Img; name?: string; place?: string; badge?: string }[] }
+  /** A fan of painted plant cards (M10). */
+  | { kind: 'fan'; imgs: Img[] };
+
+/** A card laid over an S3 painting. */
+export type PaintingCard =
+  /** One plant card per painting, crossfading with it (H4). */
+  | { kind: 'plant'; cards: { name: string; latin: string; facts: [string, string][] }[] }
+  /** A season competition and its standings (Havelegene). */
+  | { kind: 'game'; img: Img; title: string; name: string; meta: string; standingsLabel: string; standings: [string, string][]; note: string };
+
 export interface S1Hero {
-  eyebrow?: string; h1: string; lead?: string; cta: Link; secondary?: Link;
-  crest?: Img; visual: Img; theme: 'mint' | 'forest';
+  eyebrow?: string; h1: string; lead?: string; cta?: Link; secondary?: Link;
+  crest?: Img; visual: Visual;
+  /** mint/forest: text left, visual right. paper: centred text card over a collage. */
+  theme: 'mint' | 'forest' | 'paper';
 }
 export interface S2Split {
-  eyebrow?: string; h2: string; lead?: string; items?: Rich[]; link?: Link;
-  visual: Img; device: 'phone' | 'tablet' | 'none'; flip?: boolean;
-  /** One scroll idea: zoom into the screen, or rise into place. */
-  motion: 'zoom' | 'rise'; background?: Background;
+  eyebrow?: string; h2: string; lead?: string | string[]; items?: Rich[]; check?: boolean;
+  line?: string; link?: Link;
+  visual: Visual; flip?: boolean;
+  /** One scroll idea for device visuals: zoom into the screen, or rise into place. */
+  motion?: 'zoom' | 'rise'; background?: Background;
 }
 export interface S3Watercolour {
   eyebrow?: string; h2: string; lead?: string; items?: Rich[];
   /** One painting, or a set that crossfades with scroll. */
-  paintings: Img[]; bleedTo?: Background;
+  paintings: Img[]; bleedTo?: Background; card?: PaintingCard;
+  /** A lead line only (H6a): big text, no list. */
+  lineOnly?: boolean;
 }
 export interface S4Strip {
-  eyebrow?: string; h2: string; lead?: string; footnote?: string;
-  months: { label: string; img: Img }[]; points?: Rich[]; background?: Background;
+  /** First section of the page: the heading is the page's h1, set at h2 size. */
+  first?: boolean;
+  eyebrow?: string; h2: string; lead?: string; footnote?: string; link?: Link;
+  months?: { label: string; img: Img }[]; visual?: Visual;
+  points?: Rich[]; background?: Background;
 }
 export interface HangTag { label: string; line?: string; img: Img; href?: string }
 export interface S5HangTags {
@@ -32,17 +81,29 @@ export interface S5HangTags {
 }
 export interface S6Chat {
   eyebrow?: string; h2: string; lead?: string;
-  questionLabel: string; question: string;
+  /** No question for a briefing the mentor sends unasked (M5b). */
+  questionLabel?: string; question?: string; questionPhoto?: Img;
   answerLabel: string; answer: string; mentor: Img;
+  /** A phone screen beside the chat (M7b). */
+  phone?: Img;
   flip?: boolean; background?: Background;
 }
+export interface Card { number?: string; h3?: string; text: string; img?: Img; dark?: boolean }
 export interface S7Cards {
+  /** First section of the page: the heading is the page's h1, set at h2 size. */
+  first?: boolean;
   eyebrow?: string; h2: string; lead?: string;
-  cards: { number?: string; h3: string; text: string }[];
-  cta?: Link; background?: Background;
+  cards: Card[];
+  /** tiers: Aspirant light + Gartner dark with the crest (H10, P1). */
+  variant?: 'text' | 'tiers' | 'pictures';
+  crest?: Img; cta?: Link; fine?: string; background?: Background;
 }
 export interface Persona { name: string; line: string; img: Img; alt: Img; href: string }
-export interface S8aChooser { h2: string; lead?: string; more: string; personas: Persona[] }
+export interface S8aChooser {
+  h2: string; lead?: string; more: string; personas: Persona[];
+  /** First section of the page: the heading is the page's h1, set at h2 size. */
+  first?: boolean;
+}
 export interface S8bPersona {
   id: string; quote: string; name: string; subline: string; intro: string;
   challengesHeading: string; challenges: string[]; portrait: Img;
@@ -50,10 +111,18 @@ export interface S8bPersona {
 export interface S9Statement {
   eyebrow?: string; statement: string; line?: string; kicker?: string;
   theme: 'forest' | 'paper' | 'sand'; circles?: boolean;
+  /** Full-bleed painting behind the statement, text bottom-left (H9). */
+  photo?: Img;
+  /** Italic green second line (M2b). */
+  lineStyle?: 'accent';
 }
-export interface S10Cta { h2: string; line: string; cta: Link; fine?: string; links?: Link[] }
+export interface S10Cta {
+  eyebrow?: string; h2: string; line: string; cta: Link; fine?: string; links?: Link[];
+  /** Painted plant cards fanned out above the text (M10). */
+  fan?: Img[];
+}
 
-export type PatternSection =
+export type PageSection =
   | { type: 'S1'; code: string; slots: S1Hero }
   | { type: 'S2'; code: string; slots: S2Split }
   | { type: 'S3'; code: string; slots: S3Watercolour }
@@ -65,3 +134,6 @@ export type PatternSection =
   | { type: 'S8b'; code: string; slots: S8bPersona }
   | { type: 'S9'; code: string; slots: S9Statement }
   | { type: 'S10'; code: string; slots: S10Cta };
+
+
+export interface Page { title: string; sections: PageSection[] }

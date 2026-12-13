@@ -1,0 +1,71 @@
+---
+/**
+ * Round persona cards (B1 share, D2 circles, D1 polaroids). With a badge they
+ * are "circle cards" (Gartner/Aspirant). Mobile: 2 × 2. Motion: the cards rise
+ * into a gentle wave, one after another, as the row crosses the screen.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'people' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<ul class:list={['people', v.items.length > 4 && 'people--many']} role="list">
+  {v.items.map((p, i) => (
+    <li class="person" style={`--i: ${i}`}>
+      <span class="person__photo">
+        <Pic img={p.img} w={180} sizes="(min-width: 1024px) 180px, 140px" />
+        {p.badge && <span class:list={['person__badge', p.badge === 'Gartner' && 'person__badge--dark']}>{p.badge}</span>}
+      </span>
+      {p.name && <span class="person__name">{p.name}</span>}
+      {p.place && <span class="person__place small">{p.place}</span>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .people--many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .person { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
+  .person__photo { position: relative; display: block; width: min(100%, 140px); }
+  .person__photo :global(img) { width: 100%; aspect-ratio: 1; border: 5px solid var(--card); border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: var(--shadow-card); }
+  .person__badge {
+    position: absolute;
+    left: 50%;
+    bottom: calc(-1 * var(--space-2));
+    translate: -50% 0;
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--mint);
+    color: var(--ink);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .person__badge--dark { background: var(--ink); color: var(--on-dark-head); }
+  .person__name { margin-top: var(--space-3); color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-lead); }
+  .person__place { color: var(--text-soft); }
+
+  @media (min-width: 768px) {
+    .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .people--many { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .person__photo { width: 150px; max-width: 100%; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .people { view-timeline: --people block; }
+      .person {
+        animation-name: person-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --people;
+        animation-range: entry calc(10% + var(--i) * 8%) cover calc(40% + var(--i) * 4%);
+      }
+    }
+  }
+  @keyframes person-rise { from { translate: 0 56px; } to { translate: 0 0; } }
+</style>

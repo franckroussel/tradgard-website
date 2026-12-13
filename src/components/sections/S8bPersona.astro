@@ -13,7 +13,7 @@ interface Props { code: string; slots: S8bPersona }
 const { code, slots } = Astro.props;
 const { id, quote, name, subline, intro, challengesHeading, challenges, portrait } = slots;
 ---
-<Section code={code} type="S8b" background="paper" class="persona" id={id}>
+<Section code={code} type="S8b" background="paper" class:list={['persona', quote.length > 110 && 'persona--long']} id={id}>
   <div class="container">
     <figure class="persona__quote">
       <span class="persona__mark" aria-hidden="true">“</span>
@@ -21,7 +21,8 @@ const { id, quote, name, subline, intro, challengesHeading, challenges, portrait
     </figure>
     <div class="persona__body">
       <div class="persona__arch">
-        <Picture src={portrait.src} alt={portrait.alt} formats={['avif', 'webp']} widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 320px, 240px" loading="lazy" />
+        <Picture src={portrait.src} alt={portrait.alt} formats={['avif', 'webp']}
+  fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 320px, 240px" loading="lazy" />
       </div>
       <div class="persona__text">
         <h2>{name}</h2>
@@ -61,6 +62,8 @@ const { id, quote, name, subline, intro, challengesHeading, challenges, portrait
   .persona__list li::before { content: '✕'; position: absolute; left: 0; top: 0; color: var(--clay); font-weight: 600; }
 
   @media (min-width: 1024px) {
+    .persona--long .persona__quote { max-width: 1000px; margin-bottom: var(--space-5); }
+    .persona--long .persona__quote p { font-size: var(--fs-h3); line-height: var(--lh-h3); }
     .persona__body { grid-template-columns: 280px minmax(0, 1fr); justify-items: start; align-items: center; gap: var(--space-9); max-width: 1000px; margin-inline: auto; }
     .persona__arch { width: 280px; border-width: 8px; }
   }

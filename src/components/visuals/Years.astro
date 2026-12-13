@@ -1,0 +1,44 @@
+---
+/**
+ * B1 År for år: three frames for the same spot in year 1, 3 and 5. The photos
+ * don't exist yet (spec open question), so the frames are empty. Motion: the
+ * frames slide apart from a stack as the section crosses the screen.
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'years' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<ol class="years" role="list">
+  {v.labels.map((label, i) => (
+    <li class="years__frame" style={`--i: ${i}`}>
+      <span class="years__photo" aria-hidden="true"></span>
+      <span class="years__label hand">{label}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); width: min(100%, 520px); margin: 0 auto; padding: 0; list-style: none; }
+  .years__frame { display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); background: var(--card); box-shadow: var(--shadow-card); text-align: center; }
+  .years__photo { aspect-ratio: 4 / 5; border: var(--rule-width) dashed var(--placeholder); background: var(--sand); }
+  .years__label { color: var(--ink); }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .years { view-timeline: --years block; }
+      .years__frame {
+        animation-name: years-spread;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --years;
+        animation-range: entry 30% cover 50%;
+      }
+    }
+  }
+  @keyframes years-spread {
+    from { translate: calc((1 - var(--i)) * 100%) 0; rotate: calc((var(--i) - 1) * 4deg); }
+    to { translate: 0 0; rotate: 0deg; }
+  }
+</style>

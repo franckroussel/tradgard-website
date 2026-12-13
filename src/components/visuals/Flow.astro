@@ -1,0 +1,62 @@
+---
+/**
+ * M4: your garden in Trädgård → arrow → your mentor, top to bottom (the split
+ * column is too narrow to run it sideways). Motion: the arrow draws itself
+ * as the section crosses the screen.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'flow' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<div class="flow">
+  <figure class="flow__source">
+    <Pic img={v.source} w={260} sizes="(min-width: 1024px) 260px, 240px" />
+  </figure>
+  <svg class="flow__arrow" viewBox="0 0 120 40" aria-hidden="true">
+    <path pathLength="1" d="M4 20 C 40 4, 76 36, 112 20" />
+    <path pathLength="1" class="flow__head" d="M100 10 L113 20 L100 30" />
+  </svg>
+  <div class="flow__mentor">
+    <Pic img={v.mentor} w={96} class="flow__avatar" />
+    <p class="flow__title hand">{v.title}</p>
+    <p class="flow__line small">{v.line}</p>
+  </div>
+</div>
+
+<style>
+  .flow { display: grid; justify-items: center; gap: var(--space-3); }
+  .flow__source { width: min(100%, 240px); margin: 0; overflow: hidden; border-radius: var(--radius-card-sm); box-shadow: var(--shadow-float); rotate: -2deg; }
+  .flow__source :global(img) { width: 100%; height: auto; }
+  .flow__arrow { width: 96px; height: 40px; rotate: 90deg; fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .flow__mentor {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    width: 220px;
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .flow__mentor :global(.flow__avatar) { width: 96px; height: 96px; border-radius: 50%; background: var(--mint); object-fit: contain; }
+  .flow__title { margin: 0; color: var(--answer-name); }
+  .flow__line { margin: 0; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .flow__arrow path {
+        stroke-dasharray: 1;
+        animation-name: flow-draw;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 55%;
+      }
+    }
+  }
+  @keyframes flow-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>

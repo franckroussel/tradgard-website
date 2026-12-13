@@ -82,6 +82,27 @@ function typing() {
   cleanups.push(() => io.disconnect());
 }
 
+/** M1: type each question out, hold, erase, move on. Space is reserved in CSS. */
+function typingLoop() {
+  document.querySelectorAll<HTMLElement>('[data-typing]').forEach((el) => {
+    const lines: string[] = JSON.parse(el.dataset.typing ?? '[]');
+    const out = el.querySelector<HTMLElement>('[data-typing-text]');
+    if (!out || lines.length < 2) return;
+    let line = 0, pos = lines[0].length, dir = -1, timer = 0;
+    const step = () => {
+      const text = lines[line];
+      pos += dir;
+      out.textContent = text.slice(0, Math.max(0, pos));
+      let wait = dir > 0 ? 55 : 22;
+      if (dir > 0 && pos >= text.length) { dir = -1; wait = 2400; }
+      else if (dir < 0 && pos <= 0) { line = (line + 1) % lines.length; dir = 1; wait = 400; }
+      timer = window.setTimeout(step, wait);
+    };
+    timer = window.setTimeout(step, 2400);
+    cleanups.push(() => window.clearTimeout(timer));
+  });
+}
+
 /** "Læs hele svaret": opens a clamped answer and hands focus to it. */
 function readMore() {
   document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((btn) => {
@@ -103,6 +124,7 @@ function init() {
   if (reduce()) return;
   swing();
   typing();
+  typingLoop();
   if (finePointer()) {
     tilt();
     lean();

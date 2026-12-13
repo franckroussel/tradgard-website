@@ -6,33 +6,37 @@
  */
 import Section from './Section.astro';
 import Button from '../ui/Button.astro';
+import Pic from '../ui/Pic.astro';
 import type { S7Cards } from '../../content/sections';
 
 interface Props { code: string; slots: S7Cards }
 const { code, slots } = Astro.props;
-const { eyebrow, h2, lead, cards, cta, background = 'paper' } = slots;
-const cols = cards.length <= 4 ? cards.length : 3;
+const { first = false, eyebrow, h2, lead, cards, variant = 'text', crest, cta, fine, background = 'paper' } = slots;
+const cols = variant === 'tiers' ? 2 : cards.length <= 4 ? cards.length : 3;
 ---
-<Section code={code} type="S7" background={background} class="cards">
+<Section code={code} type="S7" background={background} class:list={['cards', `cards--${variant}`, cards.length > 4 && 'cards--many']}>
   <div class="container">
     <div class="cards__head">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2>{h2}</h2>
+      {first ? <h1 class="h1-as-h2">{h2}</h1> : <h2>{h2}</h2>}
       {lead && <p class="lead">{lead}</p>}
     </div>
     <div class="cards__track" style={`--cols: ${cols}; --cols-md: ${Math.min(cols, 2)}`}>
       <span class="cards__line" aria-hidden="true"></span>
       <ol class="cards__grid" role="list">
         {cards.map((card, i) => (
-          <li class="card" style={`--i: ${i}`}>
+          <li class:list={['card', card.dark && 'card--dark bg-forest']} style={`--i: ${i}`}>
+            {card.img && <Pic img={card.img} w={360} sizes="(min-width: 1024px) 360px, 90vw" class="card__img" />}
+            {variant === 'tiers' && card.dark && crest && <Pic img={crest} w={84} sizes="(min-width: 1024px) 84px, 64px" class="card__crest" />}
             {card.number && <span class="card__number" aria-hidden="true">{card.number}</span>}
-            <h3>{card.h3}</h3>
+            {card.h3 && (first ? <h2 class="card__h">{card.h3}</h2> : <h3>{card.h3}</h3>)}
             <p>{card.text}</p>
           </li>
         ))}
       </ol>
     </div>
     {cta && <div class="cards__cta"><Button href={cta.href}>{cta.label}</Button></div>}
+    {fine && <p class="cards__fine small">{fine}</p>}
   </div>
 </Section>
 
@@ -66,6 +70,43 @@ const cols = cards.length <= 4 ? cards.length : 3;
     line-height: 1;
   }
   .cards__cta { margin-top: var(--space-6); }
+  .cards__fine { margin-top: var(--space-4); color: var(--text-soft); }
+  /* Five or more cards: quieter type so the grid stays one screen tall */
+  .cards--many .card { gap: var(--space-2); padding: var(--space-5); }
+  .cards--many .card h3 { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+  .cards--many .card p { font-size: var(--fs-small); line-height: var(--lh-small); }
+  .cards--many .cards__head { max-width: 900px; }
+  .card--dark { background: var(--forest); box-shadow: var(--shadow-float); }
+  .card--dark :is(h2, h3) { color: var(--on-dark-head); }
+  /* On a page that opens with the cards, card titles are h2s set at h3 size */
+  .card__h { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: normal; }
+  .card--dark p { color: var(--on-dark-body); }
+
+  /* Pictures: a painting on top of each card */
+  .cards--pictures .card { padding: 0 0 var(--space-5); overflow: hidden; }
+  .cards--pictures .card :is(h3, p) { margin-inline: var(--space-5); }
+  .card :global(.card__img) { width: 100%; height: 150px; object-fit: cover; }
+  @media (max-width: 767px) {
+    .cards--pictures .cards__grid { grid-template-columns: 1fr 1fr; }
+    .cards--pictures .card :global(.card__img) { height: 110px; }
+  }
+
+  /* Tiers: Aspirant light, Gartner dark with the crest */
+  .cards--tiers .cards__head, .cards--tiers .cards__cta, .cards--tiers .cards__fine { margin-inline: auto; text-align: center; justify-items: center; }
+  .cards--tiers .cards__track { max-width: 880px; margin-inline: auto; }
+  .cards--tiers .cards__cta { display: flex; justify-content: center; }
+  .cards--tiers .card { position: relative; }
+  .card :global(.card__crest) { width: 64px; height: auto; }
+  @media (min-width: 1024px) {
+    .card :global(.card__crest) { width: 72px; }
+    /* Desktop: heading, CTA and fine print on the left, the two tiers on the right */
+    .cards--tiers .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-8); align-items: start; }
+    .cards--tiers .cards__head { grid-column: 1; margin: 0; text-align: left; justify-items: start; }
+    .cards--tiers .cards__track { grid-column: 2; grid-row: 1 / 4; max-width: none; margin: 0; }
+    .cards--tiers .cards__cta { grid-column: 1; justify-content: flex-start; margin: var(--space-5) 0 0; }
+    .cards--tiers .card :is(h2, h3) { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+    .cards--tiers .cards__fine { grid-column: 1; margin: var(--space-3) 0 0; text-align: left; }
+  }
 
   @media (min-width: 768px) {
     .cards__grid { grid-template-columns: repeat(var(--cols-md), minmax(0, 1fr)); }

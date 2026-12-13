@@ -1,0 +1,64 @@
+---
+/**
+ * H5c collage: a tablet screenshot with phone-sized screens fanned out in front.
+ * Motion: the side screens swing out from behind the tablet as the section
+ * crosses the screen. Mobile: the whole collage scales down to ≤ 350 px.
+ */
+import Device from '../ui/Device.astro';
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'devices' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<div class="devs">
+  <Device kind="tablet" img={v.main} sizes="(min-width: 1024px) 600px, 300px" class="devs__main" />
+  {v.side.map((img, i) => (
+    <figure class="devs__side" style={`--i: ${i}`}>
+      <Pic img={img} w={250} sizes="(min-width: 1024px) 250px, 120px" />
+    </figure>
+  ))}
+</div>
+
+<style>
+  .devs { position: relative; width: min(100%, 350px); margin-inline: auto; padding: var(--space-5) 0; }
+  .devs :global(.devs__main) { width: 86%; }
+  .devs__side {
+    --r: calc(-4deg + var(--i) * 9deg);
+    position: absolute;
+    bottom: 0;
+    right: calc(var(--i) * 24%);
+    width: 36%;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card-sm);
+    background: var(--card);
+    box-shadow: var(--shadow-float);
+    rotate: var(--r);
+  }
+  .devs__side :global(img) { width: 100%; height: auto; }
+
+  @media (min-width: 1024px) {
+    .devs { width: min(100%, 720px); padding: 0 0 var(--space-4); }
+    .devs :global(.devs__main) { width: 380px; max-width: 60%; margin-left: 8%; }
+    .devs__side { width: 200px; max-width: 29%; right: calc(var(--i) * 24%); }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .devs { view-timeline: --devs block; }
+      .devs__side {
+        animation-name: devs-out;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --devs;
+        animation-range: entry calc(20% + var(--i) * 10%) cover calc(50% + var(--i) * 6%);
+      }
+    }
+  }
+  @keyframes devs-out {
+    from { translate: -40% 10%; rotate: 0deg; }
+    to { translate: 0 0; rotate: var(--r); }
+  }
+</style>

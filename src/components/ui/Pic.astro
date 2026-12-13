@@ -1,0 +1,24 @@
+---
+/**
+ * <Picture> sized for how wide it is shown: 1× and 2× of `w`, never wider than
+ * the source. AVIF + WebP.
+ */
+import { Picture } from 'astro:assets';
+import type { Img } from '../../content/sections';
+
+interface Props { img: Img; w: number; sizes?: string; class?: string; eager?: boolean; style?: string }
+const { img, w, sizes, class: className, eager = false, style } = Astro.props;
+const widths = [w, Math.round(w * 1.5), w * 2].filter((x) => x <= img.src.width);
+---
+<Picture
+  src={img.src}
+  alt={img.alt}
+  class={className}
+  style={style}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  widths={widths.length ? widths : [img.src.width]}
+  sizes={sizes ?? `${w}px`}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+/>

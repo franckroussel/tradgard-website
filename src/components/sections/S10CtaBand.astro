@@ -6,15 +6,18 @@
  */
 import Section from './Section.astro';
 import Button from '../ui/Button.astro';
+import Visual from '../visuals/Visual.astro';
 import type { S10Cta } from '../../content/sections';
 
 interface Props { code: string; slots: S10Cta }
 const { code, slots } = Astro.props;
-const { h2, line, cta, fine, links } = slots;
+const { eyebrow, h2, line, cta, fine, links, fan } = slots;
 ---
 <Section code={code} type="S10" background="paper" class="cta">
   <span class="cta__disc" aria-hidden="true"></span>
   <div class="cta__inner container">
+    {fan && <Visual visual={{ kind: 'fan', imgs: fan }} />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h2>{h2}</h2>
     <p class="lead">{line}</p>
     <Button href={cta.href} class="cta__button">{cta.label}</Button>

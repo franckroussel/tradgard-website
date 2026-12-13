@@ -1,0 +1,57 @@
+---
+/**
+ * M1: "Du spørger bare …" and the five questions typed out one after another in
+ * large Fraunces, with a blinking caret (src/scripts/motion.ts → typing loop).
+ * The full list is in the markup for screen readers and for no-JS; reduced
+ * motion shows the first question, still.
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'typing' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<figure class="typing" data-typing={JSON.stringify(v.lines)}>
+  <figcaption class="typing__label hand">{v.label}</figcaption>
+  <p class="typing__screen" aria-hidden="true"><span data-typing-text>{v.lines[0]}</span><span class="typing__caret"></span></p>
+  <ul class="visually-hidden" role="list">
+    {v.lines.map((l) => <li>{l}</li>)}
+  </ul>
+</figure>
+
+<style>
+  .typing {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-6) var(--space-5);
+    border: var(--rule-width) solid var(--rule-on-dark);
+    border-radius: var(--radius-card-lg);
+  }
+  .typing__label { color: var(--on-dark-eyebrow); }
+  .typing__screen {
+    /* Reserve room for the longest question so typing never shifts the page */
+    min-height: calc(3 * var(--lh-h2) * 1em);
+    margin: 0;
+    color: var(--on-dark-head);
+    font-family: var(--font-serif);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--track-h2);
+  }
+  .typing__caret {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.9em;
+    margin-left: 0.06em;
+    vertical-align: -0.08em;
+    background: var(--on-dark-eyebrow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .typing__caret { animation: caret 1s steps(1) infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .typing__caret { display: none; }
+  }
+  @keyframes caret { 50% { opacity: 0; } }
+</style>

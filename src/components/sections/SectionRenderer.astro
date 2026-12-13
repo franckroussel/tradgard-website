@@ -1,6 +1,6 @@
 ---
 /** Maps a section entry from src/content/pages/*.ts to its S-type component. */
-import type { PatternSection } from '../../content/sections';
+import type { PageSection } from '../../content/sections';
 import S1Hero from './S1Hero.astro';
 import S2Split from './S2Split.astro';
 import S3Watercolour from './S3Watercolour.astro';
@@ -13,7 +13,7 @@ import S8bPersona from './S8bPersona.astro';
 import S9Statement from './S9Statement.astro';
 import S10CtaBand from './S10CtaBand.astro';
 
-interface Props { section: PatternSection }
+interface Props { section: PageSection }
 const { section: s } = Astro.props;
 ---
 {s.type === 'S1' && <S1Hero code={s.code} slots={s.slots} />}

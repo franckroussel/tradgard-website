@@ -91,6 +91,8 @@
   --space-10: 128px;
 
   --section-pad-y: clamp(64px, calc(64px + 46 * (100vw - 768px) / 256), 110px);
+  /* Dense sections (split, strip, cards, persona) on desktop: so each fits one 1440 × 800 screen */
+  --section-pad-y-dense: var(--space-8);
   --section-pad-x: clamp(20px, calc(20px + 12 * (100vw - 768px) / 256), 32px);
   --content-max: 1136px;
 

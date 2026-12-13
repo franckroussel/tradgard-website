@@ -15,7 +15,7 @@ interface Props {
 const { code, type, background = 'paper', class: className, pad = true, id, style, ...rest } = Astro.props;
 ---
 <section
-  id={id}
+  id={id ?? code.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
   style={style}
   class:list={['section', background !== 'none' && `bg-${background}`, pad && 'section--pad', className]}
   data-section={code}
@@ -28,4 +28,7 @@ const { code, type, background = 'paper', class: className, pad = true, id, styl
 <style>
   .section { position: relative; isolation: isolate; }
   .section--pad { padding-block: var(--section-pad-y); }
+  @media (min-width: 1024px) {
+    .section--pad:is([data-type='S2'], [data-type='S4'], [data-type='S7'], [data-type='S8b']) { padding-block: var(--section-pad-y-dense); }
+  }
 </style>
