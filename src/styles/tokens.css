@@ -30,7 +30,7 @@
   --forest: #14261e;
   --forest-2: #16211c;
   --text: #43594f;
-  --text-soft: #6b7a72;
+  --text-soft: #5c6861; /* darkened from the spec's #6b7a72 for AA (≥ 4.6:1 on paper, sand, mint) */
   --rule: #e2d6bc;
   --placeholder: #d9ccb0;
   --rope: #a0826a;

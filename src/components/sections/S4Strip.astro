@@ -71,7 +71,7 @@ const { eyebrow, h2, lead, footnote, months, points, background = 'paper' } = sl
   .month[data-tall] .month__art { height: 208px; }
   .month__art :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   .month__label {
-    color: var(--text);
+    color: var(--text-soft);
     font-size: var(--fs-month);
     font-weight: 600;
     letter-spacing: var(--track-eyebrow);
@@ -87,7 +87,7 @@ const { eyebrow, h2, lead, footnote, months, points, background = 'paper' } = sl
   }
   .strip :global(.strip__points li) { max-width: 46ch; }
   .strip :global(.strip__points b) { display: block; margin-bottom: var(--space-1); }
-  .strip__foot { margin-top: var(--space-6); text-align: center; color: var(--text); }
+  .strip__foot { margin-top: var(--space-6); text-align: center; color: var(--text-soft); }
 
   @media (min-width: 768px) {
     .strip :global(.strip__points) { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
