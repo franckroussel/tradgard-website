@@ -107,7 +107,7 @@
   --radius-card-sm: 20px;
   --radius-card-lg: 28px;
   --radius-round-card: 44px;
-  --radius-device: 34px;
+  --radius-device: 26px;
   --radius-screen: 20px;
   --radius-arch: 140px 140px 18px 18px;
   --rule-width: 1px;
@@ -159,7 +159,7 @@
   --fs-chat: clamp(15px, calc(15px + 1 * (100vw - 768px) / 256), 16px);
   --fs-step-number: clamp(40px, calc(40px + 16 * (100vw - 768px) / 256), 56px);
 
-  --device-bezel: 14px;
+  --device-bezel: 6px; /* thin, modern bezel: the screenshot is the point */
   --tag-w: 176px;
   --tag-w-sm: 96px;
   --rope-width: 2px;
@@ -172,4 +172,21 @@
 }
 :root {
   --fs-statement-short: clamp(40px, calc(40px + 32 * (100vw - 768px) / 256), 72px);
+}
+
+/* Phones and tablets on small screens: even thinner bezels */
+@media (max-width: 1023px) {
+  :root { --device-bezel: 4px; --radius-device: 24px; }
+}
+
+/* ---------- Review round 1 (H1–M1b) ---------- */
+:root {
+  --fs-hero-mobile: 34px;
+  --fs-hero-desktop: clamp(56px, calc(56px + 16 * (100vw - 1024px) / 416), 72px);           /* H1 heading on phones: leaves room for the screenshot */
+  --fs-kicker: clamp(34px, calc(34px + 18 * (100vw - 768px) / 256), 52px);
+  --kicker-on-dark: #e0b48a;        /* warm clay that reads on forest (canvas H7) */
+  --crest-mobile: 72px;
+  --hero-shot-w: 600px;
+  --bleed-tablet-w: 760px;
+  --circle-ring: rgba(251, 247, 236, 0.9);
 }

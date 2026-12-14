@@ -27,6 +27,11 @@ import panKosmos from '../assets/img/paintings/pan-kosmos.webp';
 import bgSolsikke from '../assets/img/paintings/bg-solsikke.webp';
 import haveSolnedgang from '../assets/img/paintings/have-solnedgang.webp';
 import tomatH4 from '../assets/img/paintings/h4-tomat.webp';
+import bgDrivhus from '../assets/img/paintings/bg-drivhus.webp';
+import cDahlia from '../assets/img/paintings/c-dahlia.jpg';
+import cRose from '../assets/img/paintings/c-rose.jpg';
+import cKrokus from '../assets/img/paintings/c-krokus.jpg';
+import cLavendel from '../assets/img/paintings/c-lavendel.jpg';
 // Mentors
 import grete from '../assets/img/mentors/mentor-grete.webp';
 import bjorn from '../assets/img/mentors/mentor-bjorn.webp';
@@ -104,7 +109,7 @@ import fWizard from '../assets/img/photos/f-wizard.webp';
 export const img = {
   crestDa,
   heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia,
-  panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, tomatH4,
+  panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
   grete, bjorn, holger, vera, ida,
   jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
   avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet,
@@ -133,5 +138,6 @@ export const months = [
   ['Jul', jul], ['Aug', aug], ['Sep', sep], ['Okt', okt], ['Nov', nov], ['Dec', dec],
 ].map(([label, src]) => ({ label: label as string, img: deco(src as ImageMetadata) }));
 
-/** The five mentor tags (H8, M1b). */
-export const mentorTags = Object.values(mentors).map((m) => ({ label: m.name, img: deco(m.img) }));
+/** The five mentor tags (H8, M1b): each mentor's portrait with a label set per page. */
+export const mentorTags = (labels: [string, string, string, string, string]) =>
+  Object.values(mentors).map((m, i) => ({ label: labels[i], img: deco(m.img) }));

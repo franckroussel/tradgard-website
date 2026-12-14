@@ -114,10 +114,10 @@ export const page: Page = {
           { text: 'En simpel kalender for hver plante. Såning, plantning, beskæring, blomstring og høst.' },
           { text: 'Guides ét tryk væk. Tryk på en aktivitet, og få klar vejledning.' },
         ],
-        visual: { kind: 'device', device: 'phone', img: { src: img.phoneTomat, alt: 'Havekalenderen for tomat: såning, pasning, blomstring, høst og vinter lagt ud over året' } },
-        flip: true,
+        visual: { kind: 'device', device: 'phone', tilt: 'right', img: { src: img.phoneTomat, alt: 'Havekalenderen for tomat: såning, pasning, blomstring, høst og vinter lagt ud over året' } },
         motion: 'zoom',
-        background: 'sand',
+        background: 'paper',
+        backdrop: { img: deco(img.bgDrivhus), style: 'panel' },
       },
     },
     {
@@ -156,6 +156,8 @@ export const page: Page = {
           { lead: 'Overskuelige guides lige under overfladen', text: 'Kort og hurtigt på overfladen, med det dybere hvorfor og hvordan ét tryk væk, når du har lyst.' },
         ],
         check: false,
+        flip: true,
+        backdrop: { img: deco(img.panHortensia), style: 'full' },
         visual: { kind: 'device', device: 'none', tilt: true, img: { src: img.todo, alt: 'Gøremål for november med månedsoversigt og opgaver som Beskyt mod frost og Ryd efter sæsonen' } },
       },
     },
@@ -163,7 +165,7 @@ export const page: Page = {
       type: 'S9', code: 'H7',
       slots: {
         theme: 'forest',
-        circles: true,
+        roundels: [deco(img.cDahlia), deco(img.cRose), deco(img.cKrokus), deco(img.cLavendel)],
         statement: 'Trädgård er gratis',
         line: 'Det, der før kostede mange timers research eller dyre og besværlige apps, er nu let og gratis. Planteliste, plantekort, klimabaseret kalender og månedens gøremål koster ingenting. For mange haveejere er det alt, hvad der skal til for at få langt mere ud af haven.',
         kicker: 'Men det er kun begyndelsen.',
@@ -177,7 +179,10 @@ export const page: Page = {
         heading: 'Enhver gartner bør have en god mentor',
         line: 'Del din have med din foretrukne AI og skab den bedste havementor menneskeheden har set.',
         link: { label: 'Mød din havementor →', href: '/mentor' },
-        tags: mentorTags,
+        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
+        // Order: Grete, Bjørn, Holger, Vera, Ida.
+        tags: mentorTags(['Husker alt om din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),
+        mobileList: true,
       },
     },
     {

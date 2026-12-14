@@ -149,9 +149,16 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
     .wc--line .wc__text { min-height: 300px; }
   }
 
-  /* H4: a tilted plant card that changes with the painting. Desktop only. */
-  .pcard { display: none; }
+  /* H4: a tilted plant card that changes with the painting.
+     Mobile: the card leads (review round 1), resting on top of the painting below. */
+  .pcard { position: relative; z-index: 3; display: block; width: min(100%, 320px); height: 390px; margin: var(--space-6) auto -240px; rotate: 2deg; }
+  .pcard__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
+  .pcard__card:not(:first-child) { opacity: 0; }
+  @media (max-width: 1023px) {
+    .pcard .pcard__art { height: 230px; }
+  }
   @media (min-width: 1024px) {
+    .pcard { margin: 0; }
     .wc--plant .wc__inner, .wc--game .wc__inner { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: var(--space-8); }
     .pcard { position: relative; display: block; width: 400px; height: 470px; rotate: 3deg; }
     .pcard__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }

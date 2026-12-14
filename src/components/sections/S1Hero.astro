@@ -37,7 +37,7 @@ const overhang = visual.kind === 'device';
     </div>
     {theme !== 'paper' && (
       <div class="hero__visual">
-        <Visual visual={visual} sizes="(min-width: 1024px) 520px, 340px" eager />
+        <Visual visual={visual} sizes="(min-width: 1024px) 600px, 440px" eager />
       </div>
     )}
   </div>
@@ -107,6 +107,26 @@ const overhang = visual.kind === 'device';
     .hero__actions { justify-items: start; grid-auto-flow: column; align-items: center; gap: var(--space-5); width: auto; }
     .hero__actions :global(.hero__cta) { width: auto; }
     .hero__visual { justify-self: end; max-width: 520px; }
+  }
+
+  /* ---------- Mint hero (H1): the screenshot is the main event ---------- */
+  @media (max-width: 1023px) {
+    .hero--mint { padding-top: var(--space-6); }
+    .hero--mint .hero__inner { gap: var(--space-5); }
+    .hero--mint .hero__text { gap: var(--space-3); }
+    .hero--mint .hero__crest { width: var(--crest-mobile); }
+    .hero--mint h1 { font-size: var(--fs-hero-mobile); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+    .hero--mint .hero__visual { max-width: 440px; }
+  }
+  @media (min-width: 1024px) {
+    .hero.hero--mint { padding-top: var(--space-7); }
+    .hero--mint .hero__inner { grid-template-columns: minmax(0, 1fr) var(--hero-shot-w); gap: var(--space-7); }
+    /* text block centred in its column, as on the canvas */
+    .hero--mint .hero__text { justify-self: center; justify-items: center; text-align: center; padding-bottom: var(--space-8); }
+    .hero--mint .hero__actions { justify-items: center; }
+    .hero--mint .hero__visual { align-self: start; max-width: var(--hero-shot-w); width: var(--hero-shot-w); }
+    .hero--mint .hero__visual :global(.dv__device) { width: 100%; }
+    .hero--mint h1 { font-size: var(--fs-hero-desktop); }
   }
 
   @supports (animation-timeline: view()) {

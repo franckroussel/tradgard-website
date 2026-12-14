@@ -11,7 +11,7 @@ export interface Img { src: ImageMetadata; alt: string }
  */
 export type Visual =
   /** A screenshot, in a phone or tablet frame or bare. `bleed` lets a tablet run off the right edge. */
-  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean }
+  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean | 'right' }
   /** A tablet screenshot with phone screens fanned out in front of it (H5c). */
   | { kind: 'devices'; main: Img; side: Img[] }
   /** Questions typed out one after another in large type (M1). */
@@ -58,6 +58,8 @@ export interface S2Split {
   visual: Visual; flip?: boolean;
   /** One scroll idea for device visuals: zoom into the screen, or rise into place. */
   motion?: 'zoom' | 'rise'; background?: Background;
+  /** A painting behind the section: `panel` sits in a rounded inset card (H5b), `full` fills the section (H6). */
+  backdrop?: { img: Img; style: 'panel' | 'full' };
 }
 export interface S3Watercolour {
   eyebrow?: string; h2: string; lead?: string; items?: Rich[];
@@ -78,6 +80,8 @@ export interface S5HangTags {
   heading?: string; sub?: string; line?: string; link?: Link; tags: HangTag[];
   /** index: rope + scroll row on mobile. grid: benefit string, 2-column grid on mobile. */
   variant: 'index' | 'grid'; background?: Background;
+  /** Mobile: drop the rope and show a calm list, portrait beside its line (H8, M1b). */
+  mobileList?: boolean;
 }
 export interface S6Chat {
   eyebrow?: string; h2: string; lead?: string;
@@ -111,6 +115,8 @@ export interface S8bPersona {
 export interface S9Statement {
   eyebrow?: string; statement: string; line?: string; kicker?: string;
   theme: 'forest' | 'paper' | 'sand'; circles?: boolean;
+  /** Four round paintings cut into the corners (H7): top-left, top-right, bottom-left, bottom-right. */
+  roundels?: Img[];
   /** Full-bleed painting behind the statement, text bottom-left (H9). */
   photo?: Img;
   /** Italic green second line (M2b). */

@@ -40,7 +40,15 @@ export const page: Page = {
         },
       },
     },
-    { type: 'S5', code: 'M1b', slots: { variant: 'index', background: 'forest', tags: mentorTags } },
+    {
+      type: 'S5', code: 'M1b',
+      slots: {
+        variant: 'index', background: 'forest', mobileList: true,
+        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
+        // Order: Grete, Bjørn, Holger, Vera, Ida — each matches the use case that mentor answers below.
+        tags: mentorTags(['Gode svar gemt på planten', 'Fredagsbriefing med vejret', 'Spørg helt enkelt', 'Skitser af dine bede', 'Bestil før det er udsolgt']),
+      },
+    },
     {
       type: 'S2', code: 'M2',
       slots: {

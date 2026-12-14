@@ -1,5 +1,5 @@
 ---
-/** Quiet device frame (spec: forest-2, radius 34, 14 px bezel, screen radius 20). */
+/** Quiet device frame (forest-2). Bezel and radius come from tokens: thin, so the screenshot carries the section. */
 import { Picture } from 'astro:assets';
 import type { Img } from '../../content/sections';
 
@@ -41,14 +41,14 @@ const widths = [320, 480, 640, 960, 1280].filter((w) => w <= img.src.width * 1.0
     background: var(--forest-2);
     box-shadow: var(--shadow-float);
   }
-  .device--phone { width: min(100%, 260px); }
-  .device--tablet { width: min(100%, 340px); }
+  .device--phone { width: min(100%, 300px); }
+  .device--tablet { width: min(100%, 440px); }
   .device__screen { overflow: hidden; border-radius: var(--radius-screen); background: var(--placeholder); }
   .device--none .device__screen { box-shadow: var(--shadow-float); }
   .device :global(img) { width: 100%; height: auto; }
 
   @media (min-width: 1024px) {
-    .device--phone { width: 270px; }
+    .device--phone { width: 300px; }
     .device--tablet { width: min(100%, 560px); }
   }
   @media (prefers-reduced-motion: no-preference) {

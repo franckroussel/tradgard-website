@@ -13,7 +13,7 @@ import type { S5HangTags } from '../../content/sections';
 
 interface Props { code: string; slots: S5HangTags }
 const { code, slots } = Astro.props;
-const { heading, sub, line, link, tags, variant, background = 'paper' } = slots;
+const { heading, sub, line, link, tags, variant, background = 'paper', mobileList } = slots;
 const n = tags.length;
 // Rope: M0 8 Q600 80 1200 8 → y(t) = 8 + 144·t·(1−t) in a 120-unit-high box
 const ropeY = (i: number) => {
@@ -24,7 +24,7 @@ const strings = [26, 44, 32, 52, 30, 46, 36];
 const sway = [-3.2, 2.6, -2.2, 3, -2.8, 2.2, -2.6];
 const dur = [4.2, 4.9, 5.6, 4.6, 5.2, 4.4, 5];
 ---
-<Section code={code} type="S5" background={background} class:list={['tags', `tags--${variant}`]}>
+<Section code={code} type="S5" background={background} class:list={['tags', `tags--${variant}`, mobileList && 'tags--mlist']}>
   {(heading || line || link) && (
     <div class="tags__head container">
       {heading && (
@@ -141,6 +141,19 @@ const dur = [4.2, 4.9, 5.6, 4.6, 5.2, 4.4, 5];
   .tags--grid .rope, .tags--grid .tag__string { display: none; }
   .tags--grid .tag { padding-top: 0; }
   .tags--grid .tag__hang, .tags--grid .tag__card { width: 100%; height: 100%; }
+
+  /* mobile list (H8, M1b): no rope, one calm row per tag, portrait left */
+  @media (max-width: 1023px) {
+    .tags--mlist .tags__scroller { overflow: visible; padding: 0 var(--section-pad-x); scroll-snap-type: none; }
+    .tags--mlist .tags__track { width: auto; }
+    .tags--mlist .rope, .tags--mlist .tag__string, .tags--mlist .tag__hole { display: none; }
+    .tags--mlist .tags__row { display: grid; gap: var(--space-3); padding: 0; }
+    .tags--mlist .tag { padding-top: 0; justify-content: stretch; }
+    .tags--mlist .tag__hang { width: 100%; animation: none; }
+    .tags--mlist .tag__card { flex-direction: row; gap: var(--space-4); width: 100%; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card-sm); text-align: left; }
+    .tags--mlist .tag__img { margin-top: 0; flex: none; }
+    .tags--mlist .tag__img, .tags--mlist .tag__img :global(img) { width: 48px; height: 48px; }
+  }
 
   /* ---------- Desktop: one rope, tags spread along it ---------- */
   @media (min-width: 1024px) {
