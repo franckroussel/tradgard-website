@@ -1,0 +1,9 @@
+// Cloudflare Worker that serves the built static site (dist/).
+// Production (main): `npx wrangler deploy`. Previews (other branches, PRs): `npx wrangler preview`.
+{
+  "name": "tradgard-website",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist"
+  }
+}
