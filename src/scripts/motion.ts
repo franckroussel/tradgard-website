@@ -1,0 +1,112 @@
+/**
+ * Small interaction layer (spec 7b): pointer reactions on desktop, the chat
+ * typing dot, hang-tag swing on tap and the "Læs hele svaret" toggle.
+ * Everything here is skipped under prefers-reduced-motion except the toggle.
+ * Runs on every page load, including View Transition navigations.
+ */
+const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+let cleanups: Array<() => void> = [];
+const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement | Document, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+  el.addEventListener(type, fn as EventListener);
+  cleanups.push(() => el.removeEventListener(type, fn as EventListener));
+};
+
+/** Screenshots tilt up to 2° under the pointer. */
+function tilt() {
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    on(el, 'pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--tilt-y', `${(x * 4).toFixed(2)}deg`);
+      el.style.setProperty('--tilt-x', `${(-y * 4).toFixed(2)}deg`);
+    });
+    on(el, 'pointerleave', () => {
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+    });
+  });
+}
+
+/** Hang tags lean towards the pointer (up to 4°, nearer tags lean more). */
+function lean() {
+  document.querySelectorAll<HTMLElement>('.tags__track').forEach((track) => {
+    const cards = [...track.querySelectorAll<HTMLElement>('.tag__card')];
+    on(track, 'pointermove', (e) => {
+      for (const card of cards) {
+        const r = card.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const pull = Math.max(-1, Math.min(1, dx / 260)) * Math.max(0, 1 - Math.abs(dx) / 700);
+        card.style.setProperty('--lean', `${(-pull * 4).toFixed(2)}deg`);
+      }
+    });
+    on(track, 'pointerleave', () => cards.forEach((c) => c.style.setProperty('--lean', '0deg')));
+  });
+}
+
+/** A small swing when a tag is tapped. */
+function swing() {
+  document.querySelectorAll<HTMLElement>('.tag__card').forEach((card) => {
+    on(card, 'pointerdown', () => {
+      card.classList.remove('is-swung');
+      void card.offsetWidth;
+      card.classList.add('is-swung');
+    });
+    on(card, 'animationend', (e) => {
+      if ((e as AnimationEvent).animationName === 'tag-swing') card.classList.remove('is-swung');
+    });
+  });
+}
+
+/** Chat examples: a typing dot before each answer, once, when it comes into view. */
+function typing() {
+  const chats = [...document.querySelectorAll<HTMLElement>('[data-chat]')];
+  if (!chats.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target as HTMLElement;
+      io.unobserve(el);
+      el.dataset.state = 'typing';
+      window.setTimeout(() => (el.dataset.state = 'answered'), 900);
+    }
+  }, { threshold: 0.5 });
+  for (const el of chats) {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) continue; // already on screen: leave answered
+    el.dataset.state = 'waiting';
+    io.observe(el);
+  }
+  cleanups.push(() => io.disconnect());
+}
+
+/** "Læs hele svaret": opens a clamped answer and hands focus to it. */
+function readMore() {
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((btn) => {
+    on(btn, 'click', () => {
+      const text = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+      text?.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.hidden = true;
+      text?.setAttribute('tabindex', '-1');
+      text?.focus({ preventScroll: true });
+    });
+  });
+}
+
+function init() {
+  cleanups.forEach((fn) => fn());
+  cleanups = [];
+  readMore();
+  if (reduce()) return;
+  swing();
+  typing();
+  if (finePointer()) {
+    tilt();
+    lean();
+  }
+}
+
+document.addEventListener('astro:page-load', init);

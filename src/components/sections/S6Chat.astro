@@ -1,0 +1,126 @@
+---
+/**
+ * S6 Chat example. Desktop: 5fr text / 6fr chat. Mobile: text, then the chat.
+ * Motion: when the chat comes into view the mentor "types" (three dots) before
+ * the answer appears. The answer's space is reserved, so nothing shifts.
+ * Answers too long for 8 lines on mobile get a "Læs hele svaret" toggle.
+ */
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import type { S6Chat } from '../../content/sections';
+import { ui } from '../../content/ui';
+
+interface Props { code: string; slots: S6Chat }
+const { code, slots } = Astro.props;
+const { eyebrow, h2, lead, questionLabel, question, answerLabel, answer, mentor, flip, background = 'paper' } = slots;
+// ~8 lines at 15 px in a ~290 px bubble ≈ 300 characters
+const long = answer.length > 300;
+const answerId = `answer-${code.replace(/\W/g, '')}`;
+---
+<Section code={code} type="S6" background={background} class:list={['chat', flip && 'chat--flip']}>
+  <div class="chat__inner container">
+    <div class="chat__text">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{h2}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+
+    <div class="chat__thread" data-chat data-state="answered">
+      <figure class="q">
+        <figcaption class="q__label hand">{questionLabel}</figcaption>
+        <blockquote class="q__bubble"><p>{question}</p></blockquote>
+      </figure>
+
+      <figure class="a">
+        <Picture class="a__avatar" src={mentor.src} alt={mentor.alt} formats={['avif', 'webp']} widths={[64, 128, 256]} sizes="(min-width: 1024px) 128px, 64px" loading="lazy" />
+        <div class="a__body">
+          <figcaption class="a__label hand">{answerLabel}</figcaption>
+          <div class="a__bubble">
+            <span class="a__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class:list={['a__text', long && 'a__text--long']} id={answerId}>{answer}</p>
+            {long && (
+              <button class="a__more" type="button" aria-expanded="false" aria-controls={answerId} data-more>
+                <span data-more-label>{ui.readFullAnswer}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .chat__inner { display: grid; gap: var(--space-7); align-items: center; }
+  .chat__text { display: grid; gap: var(--space-5); max-width: 480px; }
+  .chat__thread { display: grid; gap: var(--space-5); }
+
+  .q { display: grid; justify-items: end; gap: var(--space-1); margin: 0; }
+  .q__label { color: var(--text-soft); }
+  .q__bubble {
+    max-width: 92%;
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    border-radius: 20px 20px 6px 20px;
+    background: var(--question-bg);
+    color: var(--question-text);
+    font-size: var(--fs-chat);
+    line-height: var(--lh-body);
+  }
+
+  .a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); margin: 0; }
+  .a__avatar, .a__avatar :global(img) { width: var(--avatar); height: var(--avatar); border-radius: 50%; background: var(--card); object-fit: contain; }
+  .a__body { display: grid; gap: var(--space-1); max-width: 92%; }
+  .a__label { color: var(--answer-name); }
+  .a__bubble {
+    position: relative;
+    padding: var(--space-4) var(--space-5);
+    border-radius: 6px 20px 20px 20px;
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+    font-size: var(--fs-chat);
+    line-height: var(--lh-body);
+  }
+  .a__text--long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+  .a__text--long.is-open { display: block; }
+  .a__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    margin-top: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .a__more:active { color: var(--ink); }
+
+  /* Typing dots, shown over the reserved answer space */
+  .a__dots { position: absolute; left: var(--space-5); top: var(--space-5); display: none; gap: 6px; }
+  .a__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rope); }
+  [data-state='waiting'] .a { visibility: hidden; }
+  [data-state='typing'] .a__bubble > :not(.a__dots) { visibility: hidden; }
+  [data-state='typing'] .a__dots { display: flex; }
+
+  @media (min-width: 768px) {
+    .a__text--long { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+    .a__more { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .chat__inner { grid-template-columns: 5fr 6fr; gap: var(--space-9); }
+    .chat--flip .chat__text { order: 2; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .a__dots i { animation: dot 1s var(--ease) infinite; }
+    .a__dots i:nth-child(2) { animation-delay: 0.15s; }
+    .a__dots i:nth-child(3) { animation-delay: 0.3s; }
+    [data-state='answered'] .a__text { animation: answer-in 400ms var(--ease-out); }
+  }
+  @keyframes dot { 0%, 100% { translate: 0 0; opacity: 0.4; } 50% { translate: 0 -4px; opacity: 1; } }
+  @keyframes answer-in { from { opacity: 0; } to { opacity: 1; } }
+</style>

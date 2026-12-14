@@ -1,0 +1,9 @@
+---
+/** Internal pattern library: every section type with its motion. Not in the nav. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
+import { patterns } from '../content/pages/patterns';
+---
+<BaseLayout title={patterns.title} noindex>
+  {patterns.sections.map((section) => <SectionRenderer section={section} />)}
+</BaseLayout>

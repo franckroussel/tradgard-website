@@ -1,0 +1,88 @@
+---
+/**
+ * S8b Persona. Desktop: quote centred, then arch portrait left and text right.
+ * Mobile: quote, portrait centred at 240 px, then text.
+ * Motion: the arch opens like a window as it scrolls in (clip from the bottom up),
+ * and the clay quote mark settles beside the quote.
+ */
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import type { S8bPersona } from '../../content/sections';
+
+interface Props { code: string; slots: S8bPersona }
+const { code, slots } = Astro.props;
+const { id, quote, name, subline, intro, challengesHeading, challenges, portrait } = slots;
+---
+<Section code={code} type="S8b" background="paper" class="persona" id={id}>
+  <div class="container">
+    <figure class="persona__quote">
+      <span class="persona__mark" aria-hidden="true">“</span>
+      <blockquote><p>{quote}</p></blockquote>
+    </figure>
+    <div class="persona__body">
+      <div class="persona__arch">
+        <Picture src={portrait.src} alt={portrait.alt} formats={['avif', 'webp']} widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 320px, 240px" loading="lazy" />
+      </div>
+      <div class="persona__text">
+        <h2>{name}</h2>
+        <p class="persona__sub">{subline}</p>
+        <p>{intro}</p>
+        <h3 class="persona__h3">{challengesHeading}</h3>
+        <ul class="persona__list" role="list">
+          {challenges.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .persona__quote { position: relative; max-width: 820px; margin: 0 auto var(--space-6); text-align: center; }
+  .persona__quote blockquote { margin: 0; }
+  .persona__quote p { color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-quote); font-style: italic; font-weight: 400; line-height: var(--lh-quote); }
+  .persona__mark { display: block; height: 0.5em; color: var(--clay); font-family: var(--font-serif); font-size: calc(var(--fs-quote) * 2.4); line-height: 1; }
+
+  .persona__body { display: grid; justify-items: center; gap: var(--space-7); }
+  .persona__arch {
+    width: 240px;
+    aspect-ratio: 280 / 380;
+    overflow: hidden;
+    border: 6px solid var(--card);
+    border-radius: 50% 50% 18px 18px / 36.8% 36.8% 18px 18px;
+    background: var(--placeholder);
+    box-shadow: var(--shadow-float);
+  }
+  .persona__arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .persona__text { display: grid; gap: var(--space-3); max-width: 620px; }
+  .persona__sub { color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-lead); font-style: italic; }
+  .persona__h3 { margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--green); }
+  .persona__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .persona__list li { position: relative; padding-left: var(--space-6); }
+  .persona__list li::before { content: '✕'; position: absolute; left: 0; top: 0; color: var(--clay); font-weight: 600; }
+
+  @media (min-width: 1024px) {
+    .persona__body { grid-template-columns: 280px minmax(0, 1fr); justify-items: start; align-items: center; gap: var(--space-9); max-width: 1000px; margin-inline: auto; }
+    .persona__arch { width: 280px; border-width: 8px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .persona__arch :global(img) {
+        animation-name: arch-open;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+      .persona__mark {
+        animation-name: mark-settle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+  @keyframes arch-open { from { clip-path: inset(100% 0 0 0); scale: 1.08; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+  @keyframes mark-settle { from { translate: 0 -24px; rotate: -12deg; } to { translate: 0 0; rotate: 0deg; } }
+</style>

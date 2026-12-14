@@ -30,7 +30,7 @@
   --forest: #14261e;
   --forest-2: #16211c;
   --text: #43594f;
-  --text-soft: #6b7a72;
+  --text-soft: #5c6861; /* darkened from the spec's #6b7a72 for AA (≥ 4.6:1 on paper, sand, mint) */
   --rule: #e2d6bc;
   --placeholder: #d9ccb0;
   --rope: #a0826a;
@@ -140,4 +140,34 @@
   :root {
     --button-h: 52px;
   }
+}
+
+/* ---------- Step 2: section-type tokens ---------- */
+:root {
+  --question-bg: var(--ink);
+  --question-text: var(--paper);
+  --tag-hole: #e7ddc6;
+  --scrim-paper: rgba(251, 247, 236, 0.96);
+  --scrim-paper-0: rgba(251, 247, 236, 0);
+  --circle-on-dark: rgba(143, 195, 159, 0.10);
+  --mint-deep: #dfe9d7;
+  --hero-mint-gradient: linear-gradient(180deg, var(--mint) 0%, var(--mint-deep) 100%);
+
+  --fs-month: 11px;
+  --fs-chat: clamp(15px, calc(15px + 1 * (100vw - 768px) / 256), 16px);
+  --fs-step-number: clamp(40px, calc(40px + 16 * (100vw - 768px) / 256), 56px);
+
+  --device-bezel: 14px;
+  --tag-w: 176px;
+  --tag-w-sm: 96px;
+  --rope-width: 2px;
+  /* S8a arch on desktop: 3 × 2 must fit one 1440 × 800 screen */
+  --chooser-arch-w: 140px;
+  --avatar: clamp(64px, calc(64px + 64 * (100vw - 768px) / 256), 128px);
+
+  --dur-type-dot: 900ms;
+  --parallax: 12%;
+}
+:root {
+  --fs-statement-short: clamp(40px, calc(40px + 32 * (100vw - 768px) / 256), 72px);
 }

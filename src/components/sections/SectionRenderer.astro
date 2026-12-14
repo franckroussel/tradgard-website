@@ -1,0 +1,29 @@
+---
+/** Maps a section entry from src/content/pages/*.ts to its S-type component. */
+import type { PatternSection } from '../../content/sections';
+import S1Hero from './S1Hero.astro';
+import S2Split from './S2Split.astro';
+import S3Watercolour from './S3Watercolour.astro';
+import S4Strip from './S4Strip.astro';
+import S5HangTags from './S5HangTags.astro';
+import S6Chat from './S6Chat.astro';
+import S7Cards from './S7Cards.astro';
+import S8aChooser from './S8aChooser.astro';
+import S8bPersona from './S8bPersona.astro';
+import S9Statement from './S9Statement.astro';
+import S10CtaBand from './S10CtaBand.astro';
+
+interface Props { section: PatternSection }
+const { section: s } = Astro.props;
+---
+{s.type === 'S1' && <S1Hero code={s.code} slots={s.slots} />}
+{s.type === 'S2' && <S2Split code={s.code} slots={s.slots} />}
+{s.type === 'S3' && <S3Watercolour code={s.code} slots={s.slots} />}
+{s.type === 'S4' && <S4Strip code={s.code} slots={s.slots} />}
+{s.type === 'S5' && <S5HangTags code={s.code} slots={s.slots} />}
+{s.type === 'S6' && <S6Chat code={s.code} slots={s.slots} />}
+{s.type === 'S7' && <S7Cards code={s.code} slots={s.slots} />}
+{s.type === 'S8a' && <S8aChooser code={s.code} slots={s.slots} />}
+{s.type === 'S8b' && <S8bPersona code={s.code} slots={s.slots} />}
+{s.type === 'S9' && <S9Statement code={s.code} slots={s.slots} />}
+{s.type === 'S10' && <S10CtaBand code={s.code} slots={s.slots} />}

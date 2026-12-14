@@ -1,0 +1,31 @@
+---
+/** Shared wrapper: background, padding, data-section code. Every S-type renders inside one. */
+import type { Background } from '../../content/types';
+
+interface Props {
+  code: string;
+  type: string;
+  background?: Background | 'none';
+  class?: string;
+  pad?: boolean;
+  id?: string;
+  style?: string;
+  [key: `data-${string}`]: unknown;
+}
+const { code, type, background = 'paper', class: className, pad = true, id, style, ...rest } = Astro.props;
+---
+<section
+  id={id}
+  style={style}
+  class:list={['section', background !== 'none' && `bg-${background}`, pad && 'section--pad', className]}
+  data-section={code}
+  data-type={type}
+  {...rest}
+>
+  <slot />
+</section>
+
+<style>
+  .section { position: relative; isolation: isolate; }
+  .section--pad { padding-block: var(--section-pad-y); }
+</style>
