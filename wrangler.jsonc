@@ -9,5 +9,8 @@
   // Build the site inside wrangler itself: Cloudflare preview builds skip the dashboard build command
   "build": { "command": "npm run build" },
   // Required by `wrangler preview` (can stay empty)
-  "previews": {}
+  "previews": {},
+  "routes": [
+    { "pattern": "www.societyofgreatgardens.com", "custom_domain": true }
+  ]
 }
