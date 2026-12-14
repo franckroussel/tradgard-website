@@ -1,0 +1,202 @@
+---
+import { site } from '../../content/site';
+import { normalisePath } from '../../content/path';
+import Button from './Button.astro';
+
+const path = normalisePath(Astro.url.pathname);
+const isActive = (href: string) => href === path;
+---
+<header class="site-header" transition:name="site-header" transition:animate="none">
+  <div class="site-header__bar container">
+    <a class="logo tap-area" href="/" aria-label={site.logo.join(' ')}>
+      <span>{site.logo[0]}</span>
+      <span>{site.logo[1]}</span>
+    </a>
+
+    <nav class="nav" aria-label={site.navLabel} data-nav>
+      <ul role="list">
+        {site.nav.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="nav__link"
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <Button href={site.cta.href} size="compact">{site.cta.label}</Button>
+      <a class="login tap-area" href={site.login.href}>{site.login.label}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Keep the active nav link in view on the sideways-scrolling mobile nav.
+  // Between pages the old scroll position is carried over, then eased to the new link.
+  let carriedScroll: number | null = null;
+
+  function centreActive(smooth: boolean) {
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    if (carriedScroll !== null) nav.scrollLeft = carriedScroll;
+    carriedScroll = null;
+    const target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nav.scrollTo({ left: Math.max(0, target), behavior: smooth && !reduce ? 'smooth' : 'instant' });
+  }
+
+  document.addEventListener('astro:before-swap', () => {
+    carriedScroll = document.querySelector<HTMLElement>('[data-nav]')?.scrollLeft ?? null;
+  });
+  document.addEventListener('astro:after-swap', () => centreActive(true));
+  centreActive(false);
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(var(--header-blur));
+    backdrop-filter: blur(var(--header-blur));
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  /* Mobile first: logo + actions on row 1, nav scrolls sideways on row 2 */
+  .site-header__bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'logo actions'
+      'nav nav';
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    padding-top: var(--space-2);
+  }
+
+  .logo {
+    grid-area: logo;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: var(--fs-logo);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .actions {
+    grid-area: actions;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .login {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+    font-size: var(--fs-button-sm);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    .login:hover { color: var(--green); }
+  }
+
+  .nav {
+    grid-area: nav;
+    /* bleed to the screen edges so links scroll under the padding */
+    margin-inline: calc(-1 * var(--section-pad-x));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--section-pad-x), var(--ink) calc(100% - var(--section-pad-x)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--section-pad-x), var(--ink) calc(100% - var(--section-pad-x)), transparent 100%);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav ul {
+    display: flex;
+    gap: var(--space-5);
+    width: max-content;
+    margin: 0;
+    padding-inline: var(--section-pad-x);
+  }
+
+  .nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--text);
+    font-size: var(--fs-nav);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav__link[aria-current='page'] { color: var(--ink); }
+
+  /* Green underline: full on the active link, grows from the left on hover */
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--space-2);
+    height: var(--underline-width);
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .nav__link[aria-current='page']::after { transform: scaleX(1); }
+  @media (hover: hover) {
+    .nav__link:hover { color: var(--ink); }
+    .nav__link:hover::after { transform: scaleX(1); }
+  }
+  .nav__link:active { color: var(--green); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav__link,
+    .login { transition: color var(--dur-micro) var(--ease-out); }
+    .nav__link::after { transition: transform var(--dur-micro) var(--ease-out); }
+  }
+
+  /* Tablet: nav row centred, no scroll needed */
+  @media (min-width: 768px) {
+    .site-header__bar { row-gap: 0; }
+    .nav {
+      margin-inline: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .nav ul {
+      width: auto;
+      justify-content: center;
+      padding-inline: 0;
+    }
+  }
+
+  /* Wide: one row — logo left, links centre, pill right */
+  @media (min-width: 1280px) {
+    .site-header__bar {
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: 'logo nav actions';
+      padding-block: var(--space-3);
+    }
+    .nav ul { gap: var(--space-6); }
+  }
+</style>

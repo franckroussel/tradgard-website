@@ -1,0 +1,143 @@
+/*
+ * Trädgård design tokens — the only place raw colours, sizes and timings live.
+ * Source: implementation spec, "Design tokens".
+ *
+ * Fluid type: mobile value below 768 px, linear to the lower desktop value at
+ * 1024 px, then on to the upper desktop value at 1440 px. Each size is
+ *   clamp(mobile, min(tabletRamp, desktopRamp), desktopMax)
+ * where the two ramps meet at 1024 px.
+ */
+
+/* ---------- Fonts (self-hosted WOFF2, latin subset) ---------- */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/fraunces-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/fraunces-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/caveat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/caveat-latin-600-normal.woff2') format('woff2'); }
+
+:root {
+  /* ---------- Colour ---------- */
+  --ink: #1f3a2e;
+  --green: #2f6b4f;
+  --paper: #fbf7ec;
+  --card: #fdf9ef;
+  --sand: #f3ecdc;
+  --mint: #e9f0e3;
+  --forest: #14261e;
+  --forest-2: #16211c;
+  --text: #43594f;
+  --text-soft: #6b7a72;
+  --rule: #e2d6bc;
+  --placeholder: #d9ccb0;
+  --rope: #a0826a;
+  --clay: #b0703a;
+  --answer-name: #8a5022;
+  --on-dark-head: #fbf7ec;
+  --on-dark-body: #b8d0c1;
+  --on-dark-eyebrow: #8fc39f;
+  --rule-on-dark: rgba(184, 208, 193, 0.18);
+  --header-bg: rgba(251, 247, 236, 0.94);
+
+  /* ---------- Font families ---------- */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* ---------- Type sizes ---------- */
+  --fs-display: clamp(40px, min(calc(40px + 24 * (100vw - 768px) / 256), calc(64px + 16 * (100vw - 1024px) / 416)), 80px);
+  --fs-h2: clamp(30px, min(calc(30px + 18 * (100vw - 768px) / 256), calc(48px + 8 * (100vw - 1024px) / 416)), 56px);
+  --fs-h3: clamp(22px, min(calc(22px + 4 * (100vw - 768px) / 256), calc(26px + 8 * (100vw - 1024px) / 416)), 34px);
+  --fs-statement: clamp(32px, calc(32px + 28 * (100vw - 768px) / 256), 60px);
+  --fs-quote: clamp(23px, calc(23px + 11 * (100vw - 768px) / 256), 34px);
+  --fs-lead: clamp(17px, min(calc(17px + 2 * (100vw - 768px) / 256), calc(19px + 1 * (100vw - 1024px) / 416)), 20px);
+  --fs-body: clamp(16px, calc(16px + 1 * (100vw - 1024px) / 416), 17px);
+  --fs-small: clamp(13.5px, min(calc(13.5px + 0.5 * (100vw - 768px) / 256), calc(14px + 1 * (100vw - 1024px) / 416)), 15px);
+  --fs-eyebrow: 12px;
+  --fs-hand: clamp(21px, calc(21px + 4 * (100vw - 768px) / 256), 25px);
+  --fs-button: 16px;
+  --fs-button-sm: 14px;
+  --fs-nav: 15px;
+  --fs-logo: clamp(14px, calc(14px + 2 * (100vw - 768px) / 256), 16px);
+
+  --lh-display: 1;
+  --lh-h2: 1.05;
+  --lh-h3: 1.15;
+  --lh-statement: 1.05;
+  --lh-quote: 1.25;
+  --lh-lead: 1.5;
+  --lh-body: 1.55;
+  --lh-small: 1.45;
+  --lh-eyebrow: 1.2;
+  --lh-hand: 1;
+
+  --track-display: -0.035em;
+  --track-h2: -0.03em;
+  --track-eyebrow: 0.16em;
+
+  /* ---------- Space ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --section-pad-y: clamp(64px, calc(64px + 46 * (100vw - 768px) / 256), 110px);
+  --section-pad-x: clamp(20px, calc(20px + 12 * (100vw - 768px) / 256), 32px);
+  --content-max: 1136px;
+
+  /* ---------- Breakpoints (reference only: custom properties can't be used in @media) ---------- */
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
+
+  /* ---------- Shape ---------- */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-card-sm: 20px;
+  --radius-card-lg: 28px;
+  --radius-round-card: 44px;
+  --radius-device: 34px;
+  --radius-screen: 20px;
+  --radius-arch: 140px 140px 18px 18px;
+  --rule-width: 1px;
+  --underline-width: 2px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* ---------- Depth ---------- */
+  --shadow-card: 0 30px 60px -36px rgba(31, 58, 46, 0.5);
+  --shadow-float: 0 40px 80px -36px rgba(31, 58, 46, 0.55), 0 8px 20px rgba(31, 58, 46, 0.1);
+  --shadow-lift: 0 14px 24px -14px rgba(31, 58, 46, 0.55);
+  --header-blur: 12px;
+
+  /* ---------- Controls ---------- */
+  --tap-min: 44px;
+  --button-h: 44px;
+  --button-pad-x: 28px;
+  --header-pill-h: 38px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);      /* ease-in-out */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* calm ease-out */
+  --dur-micro: 200ms;
+  --dur-page: 250ms;
+  --dur-crossfade: 1.2s;
+  --dur-sway: 4.8s;
+  --dur-portrait-cycle: 36s;
+  --lift: -2px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --button-h: 52px;
+  }
+}
