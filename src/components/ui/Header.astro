@@ -2,15 +2,16 @@
 import { site } from '../../content/site';
 import { normalisePath } from '../../content/path';
 import Button from './Button.astro';
+import Wordmark from './Wordmark.astro';
 
 const path = normalisePath(Astro.url.pathname);
 const isActive = (href: string) => href === path;
 ---
-<header class="site-header" transition:name="site-header" transition:animate="none">
+<div class="site-header-space" aria-hidden="true"></div>
+<header class="site-header" data-header transition:name="site-header" transition:animate="none">
   <div class="site-header__bar container">
-    <a class="logo tap-area" href="/">
-      <span>{site.logo[0]}</span>
-      <span>{site.logo[1]}</span>
+    <a class="logo tap-area" href="/" aria-label={site.logo.join(' ')}>
+      <Wordmark />
     </a>
 
     <nav class="nav" aria-label={site.navLabel} data-nav>
@@ -55,11 +56,35 @@ const isActive = (href: string) => href === path;
   });
   document.addEventListener('astro:after-swap', () => centreActive(true));
   centreActive(false);
+
+  // Compact bar: once scrolled, the big wordmark tier folds away and the menu + actions stay
+  // pinned in one slim row; back at the top the full bar returns. The header is fixed over a
+  // spacer of its full height, so the change never moves the page (no layout shift).
+  const COMPACT_AT = 80;
+  let ticking = false;
+
+  function updateHeader() {
+    ticking = false;
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (!header) return;
+    const compact = window.scrollY > COMPACT_AT;
+    if (compact === header.hasAttribute('data-compact')) return;
+    header.toggleAttribute('data-compact', compact);
+    centreActive(false);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); }
+  }, { passive: true });
+  document.addEventListener('astro:page-load', updateHeader);
+  updateHeader();
 </script>
 
 <style>
+  /* The spacer holds the full bar's height in the flow; the bar itself is fixed over it */
+  .site-header-space { height: calc(var(--hdr-top) + var(--hdr-nav)); }
   .site-header {
-    position: sticky;
+    position: fixed;
+    inset: 0 0 auto;
     top: 0;
     z-index: 50;
     background: var(--header-bg);
@@ -68,29 +93,32 @@ const isActive = (href: string) => href === path;
     border-bottom: var(--rule-width) solid var(--rule);
   }
 
-  /* Mobile first: logo + actions on row 1, nav scrolls sideways on row 2 */
+  /* Mobile first: logo + actions on row 1, nav scrolls sideways on row 2.
+     Row heights are fixed tokens so the spacer always matches the full bar. */
   .site-header__bar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: var(--hdr-top) var(--hdr-nav);
     grid-template-areas:
       'logo actions'
       'nav nav';
     align-items: center;
     column-gap: var(--space-3);
-    row-gap: var(--space-1);
-    padding-top: var(--space-2);
   }
+  /* Mobile compact: a smaller wordmark row, the menu row stays */
+  .site-header[data-compact] .site-header__bar { grid-template-rows: var(--hdr-top-compact) var(--hdr-nav); }
+  .site-header[data-compact] .logo { font-size: var(--fs-logo-compact); }
 
   .logo {
     grid-area: logo;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    color: var(--ink);
+    color: var(--logo-ink);
     font-family: var(--font-serif);
     font-size: var(--fs-logo);
     font-weight: 600;
-    line-height: 1.05;
+    line-height: 1.02;
     letter-spacing: -0.01em;
     text-decoration: none;
     white-space: nowrap;
@@ -119,6 +147,9 @@ const isActive = (href: string) => href === path;
 
   .nav {
     grid-area: nav;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
     /* bleed to the screen edges so links scroll under the padding */
     margin-inline: calc(-1 * var(--section-pad-x));
     overflow-x: auto;
@@ -170,33 +201,83 @@ const isActive = (href: string) => href === path;
   .nav__link:active { color: var(--green); }
 
   @media (prefers-reduced-motion: no-preference) {
+    .site-header__bar { transition: grid-template-rows var(--dur-header) var(--ease); }
+    .logo { transition: font-size var(--dur-header) var(--ease); }
     .nav__link,
     .login { transition: color var(--dur-micro) var(--ease-out); }
     .nav__link::after { transition: transform var(--dur-micro) var(--ease-out); }
   }
 
-  /* Tablet: nav row centred, no scroll needed */
+  /* Tablet and up: a taller, permanent two-tier bar — wordmark left, actions right,
+     menu centred on its own row under a hairline, so nothing is squeezed at any width */
   @media (min-width: 768px) {
-    .site-header__bar { row-gap: 0; }
+
+    .actions { gap: var(--space-4); }
     .nav {
+      justify-content: center;
       margin-inline: 0;
       -webkit-mask-image: none;
       mask-image: none;
     }
     .nav ul {
-      width: auto;
-      justify-content: center;
+      width: max-content;
+      margin-inline: auto;   /* centred when it fits, scrolls from the start when it doesn't */
+      gap: var(--space-5);
       padding-inline: 0;
     }
-  }
-
-  /* Wide: one row — logo left, links centre, pill right */
-  @media (min-width: 1280px) {
-    .site-header__bar {
-      grid-template-columns: 1fr auto 1fr;
-      grid-template-areas: 'logo nav actions';
-      padding-block: var(--space-3);
+    /* hairline between the wordmark tier and the menu (outside the menu's fade mask) */
+    .site-header__bar::after {
+      content: '';
+      grid-row: 2;
+      grid-column: 1 / -1;
+      align-self: start;
+      height: var(--rule-width);
+      background: var(--rule);
+      pointer-events: none;
     }
-    .nav ul { gap: var(--space-6); }
+  }
+  @media (min-width: 1024px) {
+    /* the bar spans the window, so the wordmark and actions sit at the edges */
+    .site-header__bar { max-width: none; padding-inline: var(--space-7); }
+    .nav ul { gap: var(--space-7); }
+  }
+  /* Tablet and up: one grid whose rows animate. Full: wordmark tier + menu row, actions centred
+     in the tier. Compact: the tier folds to 0 (wordmark fades and lifts away), the menu row
+     becomes the slim bar, and the actions glide down to sit at its right end. */
+  @media (min-width: 768px) {
+    .site-header__bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: none;
+    }
+    .logo { grid-row: 1; grid-column: 1; }
+    .nav { grid-row: 2; grid-column: 1 / -1; }
+    .actions {
+      grid-row: 1 / -1;
+      grid-column: 2;
+      align-self: start;
+      z-index: 1;
+      margin-top: calc((var(--hdr-top) - var(--tap-min)) / 2);
+    }
+    .actions :global(.button), .login { min-height: var(--tap-min); }
+
+    .site-header[data-compact] .site-header__bar { grid-template-rows: 0px var(--hdr-top-compact); }
+    .site-header[data-compact] .logo { opacity: 0; translate: 0 calc(-1 * var(--space-4)); visibility: hidden; }
+    .site-header[data-compact] .actions { margin-top: calc((var(--hdr-top-compact) - var(--tap-min)) / 2); }
+    .site-header[data-compact] .site-header__bar::after { opacity: 0; }
+    .site-header[data-compact] .nav {
+      margin-inline-end: var(--actions-w);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--space-2), var(--ink) calc(100% - var(--space-6)), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--space-2), var(--ink) calc(100% - var(--space-6)), transparent 100%);
+    }
+    .site-header[data-compact] .nav ul { gap: var(--space-5); padding-inline: var(--space-2) var(--space-6); }
+    @media (prefers-reduced-motion: no-preference) { .nav ul { transition: gap var(--dur-header) var(--ease), padding var(--dur-header) var(--ease); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header__bar { transition: grid-template-rows var(--dur-header) var(--ease); }
+      .logo { transition: opacity var(--dur-header) var(--ease), translate var(--dur-header) var(--ease), visibility var(--dur-header), font-size var(--dur-header) var(--ease); }
+      .actions { transition: margin-top var(--dur-header) var(--ease); }
+      .nav { transition: margin var(--dur-header) var(--ease); }
+      .site-header__bar::after { transition: opacity var(--dur-header) var(--ease); }
+    }
   }
 </style>

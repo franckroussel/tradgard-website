@@ -11,7 +11,7 @@ export interface Img { src: ImageMetadata; alt: string }
  */
 export type Visual =
   /** A screenshot, in a phone or tablet frame or bare. `bleed` lets a tablet run off the right edge. */
-  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean }
+  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean | 'right' }
   /** A tablet screenshot with phone screens fanned out in front of it (H5c). */
   | { kind: 'devices'; main: Img; side: Img[] }
   /** Questions typed out one after another in large type (M1). */
@@ -23,19 +23,21 @@ export type Visual =
   /** Your garden → arrow → your mentor (M4). */
   | { kind: 'flow'; source: Img; mentor: Img; title: string; line: string }
   /** Polaroids on a line. */
-  | { kind: 'polaroids'; items: { img: Img; caption?: string }[]; note?: string }
+  | { kind: 'polaroids'; items: { img: Img; caption?: string }[]; note?: string; layout?: 'line' | 'ropes' | 'scatter' }
   /** One tilted photo. */
   | { kind: 'photo'; img: Img }
+  /** A bouquet photo with the plants in it on a card (B1 Buketter). */
+  | { kind: 'bouquet'; photo: Img; title: string; items: { img: Img; label: string }[] }
   /** Year 1, 3, 5 frames waiting for photos (B1 År for år). */
   | { kind: 'years'; labels: string[] }
   /** A screenshot with the month names drifting behind it (M7). */
   | { kind: 'monthnames'; img: Img; names: string[] }
   /** Real photos and paintings scattered around a centred text card (B1 hero). */
-  | { kind: 'collage'; imgs: Img[] }
+  | { kind: 'collage'; imgs?: Img[]; img?: Img }
   /** A tilted wall of painted plant cards (H3). */
   | { kind: 'wall'; rows: { img: Img; label: string }[][] }
   /** Round persona cards, optionally with a name, place and tier badge. */
-  | { kind: 'people'; items: { img: Img; name?: string; place?: string; badge?: string }[] }
+  | { kind: 'people'; items: { img: Img; name?: string; place?: string; badge?: string }[]; style?: 'round' | 'tilted' | 'cards' }
   /** A fan of painted plant cards (M10). */
   | { kind: 'fan'; imgs: Img[] };
 
@@ -43,11 +45,13 @@ export type Visual =
 export type PaintingCard =
   /** One plant card per painting, crossfading with it (H4). */
   | { kind: 'plant'; cards: { name: string; latin: string; facts: [string, string][] }[] }
+  /** A phone whose screenshot changes with each painting (H4, review round 2). */
+  | { kind: 'screens'; imgs: Img[] }
   /** A season competition and its standings (Havelegene). */
   | { kind: 'game'; img: Img; title: string; name: string; meta: string; standingsLabel: string; standings: [string, string][]; note: string };
 
 export interface S1Hero {
-  eyebrow?: string; h1: string; lead?: string; cta?: Link; secondary?: Link;
+  eyebrow?: string; h1: string; h1Cycle?: string[]; lead?: string; cta?: Link; secondary?: Link;
   crest?: Img; visual: Visual;
   /** mint/forest: text left, visual right. paper: centred text card over a collage. */
   theme: 'mint' | 'forest' | 'paper';
@@ -58,6 +62,8 @@ export interface S2Split {
   visual: Visual; flip?: boolean;
   /** One scroll idea for device visuals: zoom into the screen, or rise into place. */
   motion?: 'zoom' | 'rise'; background?: Background;
+  /** A painting behind the section: `panel` sits in a rounded inset card (H5b), `full` fills the section (H6). */
+  backdrop?: { img: Img; style: 'panel' | 'full'; mirror?: boolean };
 }
 export interface S3Watercolour {
   eyebrow?: string; h2: string; lead?: string; items?: Rich[];
@@ -72,12 +78,16 @@ export interface S4Strip {
   eyebrow?: string; h2: string; lead?: string; footnote?: string; link?: Link;
   months?: { label: string; img: Img }[]; visual?: Visual;
   points?: Rich[]; background?: Background;
+  /** Points in three or four columns on desktop (D2, B1 share). */
+  columns?: 3 | 4;
 }
 export interface HangTag { label: string; line?: string; img: Img; href?: string }
 export interface S5HangTags {
   heading?: string; sub?: string; line?: string; link?: Link; tags: HangTag[];
   /** index: rope + scroll row on mobile. grid: benefit string, 2-column grid on mobile. */
   variant: 'index' | 'grid'; background?: Background;
+  /** Mobile: drop the rope and show a calm list, portrait beside its line (H8, M1b). */
+  mobileList?: boolean;
 }
 export interface S6Chat {
   eyebrow?: string; h2: string; lead?: string;
@@ -86,6 +96,8 @@ export interface S6Chat {
   answerLabel: string; answer: string; mentor: Img;
   /** A phone screen beside the chat (M7b). */
   phone?: Img;
+  /** A painting behind the chat on a rounded panel (M7b). */
+  backdrop?: Img;
   flip?: boolean; background?: Background;
 }
 export interface Card { number?: string; h3?: string; text: string; img?: Img; dark?: boolean }
@@ -111,8 +123,12 @@ export interface S8bPersona {
 export interface S9Statement {
   eyebrow?: string; statement: string; line?: string; kicker?: string;
   theme: 'forest' | 'paper' | 'sand'; circles?: boolean;
+  /** Four round paintings cut into the corners (H7): top-left, top-right, bottom-left, bottom-right. */
+  roundels?: Img[];
   /** Full-bleed painting behind the statement, text bottom-left (H9). */
   photo?: Img;
+  /** Several paintings that fade into each other as you scroll (H9). */
+  photos?: Img[];
   /** Italic green second line (M2b). */
   lineStyle?: 'accent';
 }

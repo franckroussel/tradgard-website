@@ -12,7 +12,7 @@ import type { S1Hero } from '../../content/sections';
 
 interface Props { code: string; slots: S1Hero }
 const { code, slots } = Astro.props;
-const { eyebrow, h1, lead, cta, secondary, crest, visual, theme } = slots;
+const { eyebrow, h1, h1Cycle, lead, cta, secondary, crest, visual, theme } = slots;
 const background = theme === 'forest' ? 'forest' : theme === 'paper' ? 'paper' : 'mint';
 // A screenshot runs into the next section; other visuals sit inside the hero.
 const overhang = visual.kind === 'device';
@@ -26,7 +26,17 @@ const overhang = visual.kind === 'device';
   fallbackFormat="webp" widths={[120, 170, 240, 340]} sizes="(min-width: 1024px) 170px, 120px" loading="eager" />
       )}
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1>{h1}</h1>
+      <h1>
+        {h1Cycle ? (
+          <>
+            {h1}
+            <br />
+            <span class="hero__cycle" data-typing={JSON.stringify(h1Cycle)}>
+              <span data-typing-text>{h1Cycle[0]}</span><span class="hero__caret" aria-hidden="true"></span>
+            </span>
+          </>
+        ) : h1}
+      </h1>
       {lead && <p class="lead">{lead}</p>}
       {(cta || secondary) && (
         <div class="hero__actions">
@@ -37,7 +47,7 @@ const overhang = visual.kind === 'device';
     </div>
     {theme !== 'paper' && (
       <div class="hero__visual">
-        <Visual visual={visual} sizes="(min-width: 1024px) 520px, 340px" eager />
+        <Visual visual={visual} sizes="(min-width: 1024px) 600px, 440px" eager />
       </div>
     )}
   </div>
@@ -63,6 +73,22 @@ const overhang = visual.kind === 'device';
   .hero__crest { width: 120px; height: auto; }
   .hero__actions { display: grid; justify-items: center; gap: var(--space-2); width: 100%; }
   .hero__actions :global(.hero__cta) { width: 100%; max-width: 320px; }
+
+  .hero__caret {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.85em;
+    margin-left: 0.06em;
+    vertical-align: -0.06em;
+    background: var(--green);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__caret { animation: hero-caret 1s steps(1) infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__caret { display: none; }
+  }
+  @keyframes hero-caret { 50% { opacity: 0; } }
 
   /* The visual sits on the bottom edge and runs into the next section */
   .hero__visual {
@@ -91,9 +117,9 @@ const overhang = visual.kind === 'device';
     .hero.hero--forest { padding-block: var(--space-8); }
     .hero.hero--forest .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
     .hero.hero--forest .hero__text { max-width: 720px; padding-bottom: 0; }
-    .hero--paper { display: grid; align-items: center; min-height: 0; padding-block: var(--space-8); }
+    .hero--paper { display: grid; align-items: center; min-height: var(--hero-collage-h); padding-block: var(--space-8); overflow: clip; }
     .hero--paper .hero__inner { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-    .hero--paper .hero__text { justify-items: center; align-self: center; padding: var(--space-7) var(--space-8); }
+    .hero--paper .hero__text { justify-items: center; align-self: center; padding: var(--space-7) var(--space-8); rotate: -1.5deg; }
     .hero--paper h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
     .hero__inner {
       grid-template-columns: 470px minmax(0, 1fr);
@@ -107,6 +133,27 @@ const overhang = visual.kind === 'device';
     .hero__actions { justify-items: start; grid-auto-flow: column; align-items: center; gap: var(--space-5); width: auto; }
     .hero__actions :global(.hero__cta) { width: auto; }
     .hero__visual { justify-self: end; max-width: 520px; }
+  }
+
+  /* ---------- Mint hero (H1): the screenshot is the main event ---------- */
+  @media (max-width: 1023px) {
+    .hero--mint { padding-top: var(--space-6); }
+    .hero--mint .hero__inner { gap: var(--space-5); }
+    .hero--mint .hero__text { gap: var(--space-3); }
+    .hero--mint .hero__crest { width: var(--crest-mobile); }
+    .hero--mint h1 { font-size: var(--fs-hero-mobile); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+    .hero--mint .hero__visual { max-width: 440px; }
+  }
+  @media (min-width: 1024px) {
+    .hero.hero--mint { padding-top: var(--space-7); }
+    .hero--mint .hero__inner { grid-template-columns: minmax(0, 1fr) var(--hero-shot-w); gap: var(--space-7); }
+    /* text block centred in its column, as on the canvas */
+    .hero--mint .hero__text { justify-self: center; justify-items: center; text-align: center; padding-bottom: var(--space-8); }
+    .hero--mint .hero__actions { justify-items: center; }
+    .hero--mint .hero__visual { align-self: end; margin-bottom: calc(var(--space-6) + var(--space-3)); max-width: var(--hero-shot-w); width: var(--hero-shot-w); }
+    .hero--mint .hero__visual :global(.device__screen) { border-radius: calc(var(--radius-card-sm) - var(--space-1)); }
+    .hero--mint .hero__visual :global(.dv__device) { width: 100%; }
+    .hero--mint h1 { font-size: var(--fs-hero-desktop); }
   }
 
   @supports (animation-timeline: view()) {

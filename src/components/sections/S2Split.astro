@@ -8,15 +8,21 @@
 import Section from './Section.astro';
 import RichList from '../ui/RichList.astro';
 import Visual from '../visuals/Visual.astro';
+import Pic from '../ui/Pic.astro';
 import type { S2Split } from '../../content/sections';
 
 interface Props { code: string; slots: S2Split }
 const { code, slots } = Astro.props;
-const { eyebrow, h2, lead, items, check = true, line, link, visual, flip, motion = 'rise', background = 'paper' } = slots;
+const { eyebrow, h2, lead, items, check = true, line, link, visual, flip, motion = 'rise', background = 'paper', backdrop } = slots;
 const leads = lead === undefined ? [] : Array.isArray(lead) ? lead : [lead];
 const bleed = visual.kind === 'device' && visual.bleed;
 ---
-<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', bleed && 'split--bleed']}>
+<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', bleed && 'split--bleed', backdrop && `split--backdrop split--${backdrop.style}`, backdrop?.style === 'full' && !items && 'split--photo']}>
+  {backdrop && (
+    <div class:list={['split__backdrop', backdrop.mirror && 'split__backdrop--mirror']} aria-hidden="true">
+      <Pic img={backdrop.img} w={1440} sizes="100vw" class="split__backdrop-img" />
+    </div>
+  )}
   <div class="split__inner container">
     <div class="split__text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -38,6 +44,32 @@ const bleed = visual.kind === 'device' && visual.bleed;
   .split__visual { min-width: 0; }
   .split--bleed { overflow-x: clip; }
   .split__line { color: var(--text-soft); }
+
+  /* ---------- Painted backdrop (H5b panel, H6 full) ---------- */
+  .split--backdrop { overflow-x: clip; }
+  .split__inner { position: relative; z-index: 1; }
+  .split__backdrop { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .split__backdrop :global(.split__backdrop-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .split__backdrop--mirror :global(.split__backdrop-img) { scale: -1 1; }
+  /* Mobile: the painting sits behind the visual, the text stays on paper */
+  .split__backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--scrim-paper) 0%, var(--scrim-paper) 45%, var(--scrim-paper-0) 75%); }
+  .split--panel .split__backdrop { inset: auto var(--section-pad-x) var(--space-6); top: 40%; border-radius: var(--radius-round-card); }
+  .split--panel .split__backdrop::after { display: none; }
+
+  @media (min-width: 1024px) {
+    .split--full .split__backdrop::after { background: linear-gradient(270deg, var(--scrim-paper) 0%, var(--scrim-paper) 38%, var(--scrim-paper-0) 62%); }
+    .split--full:not(.split--flip) .split__backdrop::after { background: linear-gradient(90deg, var(--scrim-paper) 0%, var(--scrim-paper) 38%, var(--scrim-paper-0) 62%); }
+    .split--full:not(.split--photo) .split__text { padding: var(--space-6); border-radius: var(--radius-card); background: var(--scrim-paper); box-shadow: var(--shadow-card); }
+    .split--photo { min-height: var(--split-full-h); display: grid; align-items: center; }
+    /* Photo sections (B1): a narrow text column with a big headline, the prints get the room */
+    .split--photo .split__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .split--photo.split--flip .split__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .split--photo h2 { font-size: var(--fs-h2-photo); line-height: 0.98; }
+    .split--panel .split__backdrop { inset: var(--space-9) var(--section-pad-x) var(--space-9); max-width: calc(var(--content-max) + 2 * var(--space-7)); margin-inline: auto; }
+    .split--panel .split__backdrop::after { display: block; background: linear-gradient(90deg, var(--sand) 0%, var(--sand) 30%, transparent 70%); }
+    .split--panel.split--flip .split__backdrop::after { background: linear-gradient(270deg, var(--sand) 0%, var(--sand) 30%, transparent 70%); }
+    .split--panel .split__text { padding-left: var(--space-7); }
+  }
   /* A long first paragraph reads at body size on desktop, so the split stays one screen */
   @media (min-width: 1024px) {
     .lead--long { font-size: var(--fs-body); line-height: var(--lh-body); }
@@ -49,6 +81,7 @@ const bleed = visual.kind === 'device' && visual.bleed;
     .split__text { max-width: 640px; }
     /* A screen never runs taller than the section: crop it from the bottom */
     .split :global(.device__screen) { max-height: 560px; }
+    .split--bleed :global(.device__screen) { max-height: 640px; }
     .split--flip .split__text { order: 2; }
   }
 </style>

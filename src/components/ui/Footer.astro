@@ -1,4 +1,5 @@
 ---
+import Wordmark from './Wordmark.astro';
 import { site } from '../../content/site';
 import { normalisePath } from '../../content/path';
 
@@ -8,9 +9,8 @@ const groups = site.footer.groups.filter((g) => g.links.length > 0);
 <footer class="site-footer">
   <div class="site-footer__inner container">
     <div class="brand">
-      <a class="brand__logo" href="/">
-        <span>{site.logo[0]}</span>
-        <span>{site.logo[1]}</span>
+      <a class="brand__logo" href="/" aria-label={site.logo.join(' ')}>
+        <Wordmark />
       </a>
       <p class="brand__copy">{site.footer.copyright}</p>
     </div>
@@ -60,6 +60,7 @@ const groups = site.footer.groups.filter((g) => g.links.length > 0);
     line-height: 1.05;
     text-decoration: none;
   }
+  .brand__logo :global(.wm__small) { color: var(--on-dark-body); }
   .brand__copy {
     margin-top: var(--space-4);
     font-size: var(--fs-small);

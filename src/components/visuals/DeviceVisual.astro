@@ -10,21 +10,25 @@ import type { Visual } from '../../content/sections';
 type V = Extract<Visual, { kind: 'device' }>;
 interface Props { v: V; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
 const { v, sizes, eager, motion } = Astro.props;
-const fallback = v.device === 'tablet' ? '(min-width: 1024px) 560px, 340px' : v.device === 'phone' ? '(min-width: 1024px) 270px, 260px' : '(min-width: 1024px) 480px, 340px';
+const fallback = v.device === 'tablet' ? '(min-width: 1024px) 760px, 440px' : v.device === 'phone' ? '300px' : '(min-width: 1024px) 480px, 440px';
 ---
-<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.tilt && 'dv--tilt', motion && `dv--${motion}`]}>
+<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.tilt && 'dv--tilt', v.tilt === 'right' && 'dv--tilt-right', motion && `dv--${motion}`]}>
   <Device kind={v.device} img={v.img} sizes={sizes ?? fallback} eager={eager} class="dv__device" />
 </div>
 
 <style>
   .dv { display: flex; justify-content: center; }
-  .dv--none :global(.dv__device) { width: min(100%, 340px); }
+  .dv--none :global(.dv__device) { width: min(100%, 440px); }
 
   @media (min-width: 1024px) {
     .dv--none :global(.dv__device) { width: min(100%, 480px); }
     .dv--bleed { justify-content: flex-start; margin-right: calc(-1 * var(--section-pad-x) - (100vw - min(100vw, var(--content-max))) / 2); }
-    .dv--bleed :global(.dv__device) { width: 640px; max-width: none; }
+    .dv--bleed :global(.dv__device) { width: var(--bleed-tablet-w); max-width: none; }
   }
+
+  /* At rest (and under reduced motion) a tilted device keeps its angle */
+  .dv--tilt :global(.dv__device) { rotate: -2deg; }
+  .dv--tilt-right :global(.dv__device) { rotate: 4deg; }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -35,6 +39,7 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 560px, 340px' : v.
         animation-timeline: view();
         animation-range: entry 10% cover 45%;
       }
+      .dv--tilt-right :global(.dv__device) { animation-name: dv-straighten-right; }
       .dv--rise {
         animation-name: dv-rise;
         animation-timing-function: linear;
@@ -53,6 +58,7 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 560px, 340px' : v.
     }
   }
   @keyframes dv-straighten { from { rotate: -5deg; } to { rotate: -1.5deg; } }
+  @keyframes dv-straighten-right { from { rotate: 8deg; } to { rotate: 4deg; } }
   @keyframes dv-rise { from { translate: 0 64px; } to { translate: 0 0; } }
   @keyframes dv-zoom { from { scale: 1; } to { scale: 1.18; } }
 </style>

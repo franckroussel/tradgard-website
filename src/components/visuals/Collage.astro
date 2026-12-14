@@ -16,8 +16,13 @@ const spots: [number, number, number][] = [
   [83, 58, 6], [86, 20, -5], [72, 4, 3], [55, 80, -2], [44, 2, -4], [92, 82, 4],
 ];
 ---
+{v.img ? (
+<div class="collage collage--one" aria-hidden="true">
+  <Pic img={v.img} w={1440} sizes="100vw" eager class="collage__one" />
+</div>
+) : (
 <div class="collage" aria-hidden="true">
-  {v.imgs.slice(0, spots.length).map((img, i) => {
+  {(v.imgs ?? []).slice(0, spots.length).map((img, i) => {
     const [x, y, r] = spots[i];
     return (
       <figure class="collage__print" style={`--x: ${x}%; --y: ${y}%; --r: ${r}deg; --i: ${i}; --dx: ${x < 50 ? -1 : 1}`}>
@@ -26,8 +31,28 @@ const spots: [number, number, number][] = [
     );
   })}
 </div>
+)}
 
 <style>
+  /* Round 2: one big composed graphic instead of many small prints (B1) */
+  .collage--one { display: block; height: var(--collage-band-h); padding: 0; }
+  .collage--one :global(.collage__one) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 1024px) {
+    .collage--one { position: absolute; inset: 0; height: auto; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .collage--one :global(.collage__one) {
+        animation-name: collage-settle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @keyframes collage-settle { to { scale: 1.08; } }
+
   .collage {
     display: flex;
     gap: var(--space-2);

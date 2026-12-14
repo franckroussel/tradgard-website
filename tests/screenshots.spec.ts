@@ -33,7 +33,28 @@ async function overlaps(page: Page) {
         if (!ra || !rb) continue;
         const ix = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
         const iy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-        if (ix > 0.5 && iy > 0.5) hits.push(`${a.textContent?.trim()} ⟷ ${b.textContent?.trim()}`);
+        if (!(ix > 0.5 && iy > 0.5)) continue;
+        // Tilted cards have straight bounding boxes larger than their text: confirm with real
+        // hit-testing (which follows transforms) that both texts occupy a shared point.
+        // elementsFromPoint only sees the viewport: bring the shared area into view first
+        window.scrollBy({ top: Math.max(ra.top, rb.top) - innerHeight / 3, behavior: 'instant' });
+        // Compare the words' own line boxes (a caption box is wider than its text), then confirm
+        // with hit-testing, which follows transforms, that both texts occupy a shared point.
+        const lines = (el: HTMLElement) => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].filter((q) => q.width > 1 && q.height > 1); };
+        let shared = false;
+        for (const qa of lines(a)) for (const qb of lines(b)) {
+          const w = Math.min(qa.right, qb.right) - Math.max(qa.left, qb.left);
+          const h = Math.min(qa.bottom, qb.bottom) - Math.max(qa.top, qb.top);
+          if (shared || w <= 0.5 || h <= 0.5) continue;
+          const left = Math.max(qa.left, qb.left), top = Math.max(qa.top, qb.top);
+          for (let sx = 1; sx < 6 && !shared; sx++) {
+            for (let sy = 1; sy < 6 && !shared; sy++) {
+              const stack = document.elementsFromPoint(left + (w * sx) / 6, top + (h * sy) / 6);
+              shared = stack.some((n) => a.contains(n)) && stack.some((n) => b.contains(n));
+            }
+          }
+        }
+        if (shared) hits.push(`${a.textContent?.trim()} ⟷ ${b.textContent?.trim()}`);
       }
     }
     return hits;

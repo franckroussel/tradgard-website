@@ -13,7 +13,7 @@ import type { S4Strip } from '../../content/sections';
 
 interface Props { code: string; slots: S4Strip }
 const { code, slots } = Astro.props;
-const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper' } = slots;
+const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper', columns } = slots;
 ---
 <Section code={code} type="S4" background={background} class="strip">
   <div class="strip__intro container">
@@ -41,7 +41,7 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
 
   {points && (
     <div class="container">
-      <RichList items={points} class="strip__points" />
+      <RichList items={points} class:list={['strip__points', columns && `strip__points--${columns}`]} />
     </div>
   )}
   {footnote && <p class="strip__foot small container">{footnote}</p>}
@@ -49,6 +49,7 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
 </Section>
 
 <style>
+  .strip { overflow-x: clip; }
   .strip__intro { display: grid; justify-items: center; gap: var(--space-4); max-width: calc(1040px + 2 * var(--section-pad-x)); text-align: center; }
 
   .strip__row-wrap { margin-top: var(--space-6); }
@@ -100,6 +101,12 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
 
   @media (min-width: 768px) {
     .strip :global(.strip__points) { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+  }
+  @media (min-width: 1024px) {
+    .strip :global(.strip__points--3) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-7); }
+    .strip :global(.strip__points--4) { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-6); }
+    .strip :global(.strip__points--3 b) { font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 500; line-height: var(--lh-h3); }
+    .strip :global(.strip__points--4 b) { font-family: var(--font-serif); font-size: var(--fs-lead); font-weight: 500; line-height: var(--lh-h3); }
   }
   @media (min-width: 1024px) {
     .strip__row {

@@ -57,6 +57,15 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
         ))}
       </div>
     )}
+    {card?.kind === 'screens' && (
+      <figure class="pscreens">
+        <div class="pscreens__screen">
+          {card.imgs.map((im, k) => (
+            <Pic img={k === 0 ? im : { src: im.src, alt: '' }} w={320} sizes="(min-width: 1024px) 300px, 260px" class="pscreens__img" style={`--k: ${k}`} />
+          ))}
+        </div>
+      </figure>
+    )}
     {card?.kind === 'game' && (
       <article class="game">
         <div class="game__art">
@@ -149,9 +158,16 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
     .wc--line .wc__text { min-height: 300px; }
   }
 
-  /* H4: a tilted plant card that changes with the painting. Desktop only. */
-  .pcard { display: none; }
+  /* H4: a tilted plant card that changes with the painting.
+     Mobile: the card leads (review round 1), resting on top of the painting below. */
+  .pcard { position: relative; z-index: 3; display: block; width: min(100%, 320px); height: 390px; margin: var(--space-6) auto -240px; rotate: 2deg; }
+  .pcard__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
+  .pcard__card:not(:first-child) { opacity: 0; }
+  @media (max-width: 1023px) {
+    .pcard .pcard__art { height: 230px; }
+  }
   @media (min-width: 1024px) {
+    .pcard { margin: 0; }
     .wc--plant .wc__inner, .wc--game .wc__inner { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: var(--space-8); }
     .pcard { position: relative; display: block; width: 400px; height: 470px; rotate: 3deg; }
     .pcard__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
@@ -164,6 +180,16 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
   .pcard__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); margin: 0; padding: var(--space-5); }
   .pcard__facts dt { color: var(--text-soft); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-eyebrow); text-transform: uppercase; }
   .pcard__facts dd { margin: 0; color: var(--ink); font-size: var(--fs-small); font-weight: 600; }
+
+  /* H4 (round 2): a phone whose screen changes with the painting, like H5b */
+  .pscreens { position: relative; z-index: 3; width: min(100%, var(--phone-w)); margin: var(--space-6) auto -200px; padding: var(--device-bezel); border-radius: var(--radius-device); background: var(--forest-2); box-shadow: var(--shadow-float); rotate: 3deg; }
+  .pscreens__screen { position: relative; aspect-ratio: 3 / 5; overflow: hidden; border-radius: var(--radius-screen); background: var(--card); }
+  .pscreens :global(.pscreens__img), .pscreens :global(.pscreens__img img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .pscreens :global(.pscreens__img:not([style*="--k: 0"])) { opacity: 0; }
+  @media (min-width: 1024px) {
+    .wc--screens .wc__inner { display: grid; grid-template-columns: minmax(0, 1fr) var(--phone-w); align-items: center; gap: var(--space-8); }
+    .pscreens { margin: 0; }
+  }
 
   /* Havelegene: the competition card. Mobile: under the text. */
   .game { order: 1; width: min(calc(100% - 2 * var(--section-pad-x)), 420px); margin: 0 auto var(--section-pad-y); overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
@@ -189,6 +215,13 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .pcard__card:not(:first-child) {
+        animation-name: wc-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --wc;
+        animation-range: cover calc(22% + var(--k) * 13%) cover calc(30% + var(--k) * 13%);
+      }
+      .pscreens :global(.pscreens__img:not([style*="--k: 0"])) {
         animation-name: wc-in;
         animation-timing-function: linear;
         animation-fill-mode: both;

@@ -16,20 +16,24 @@ export const page: Page = {
         eyebrow: 'Havecirkler',
         h2: 'Haveglæden bliver større, når du deler den.',
         lead: 'Vis hvad der voksede, byt ærlige erfaringer om sorter, og følg med hos venner og familie. En lille, privat kreds. Ingen algoritme.',
+        // Round 2: member cards as on the V4 canvas (names and places are examples from the canvas)
         visual: {
           kind: 'people',
+          style: 'cards',
           items: [
-            { img: deco(img.avLush), badge: 'Gartner' },
-            { img: deco(img.avFreckledCarrot), badge: 'Aspirant' },
-            { img: deco(img.avElderly), badge: 'Gartner' },
-            { img: deco(img.avHarvestSelfie), badge: 'Aspirant' },
+            { img: deco(img.avLush), name: 'Mette', place: 'Haven i Gudhjem' },
+            { img: deco(img.avFreckledCarrot), name: 'Jonas', place: 'Kolonihaven' },
+            { img: deco(img.avHarvestSelfie), name: 'Ane & Per', place: 'Frugtparken' },
+            { img: deco(img.avElderly), name: 'Lis', place: 'Altanen' },
           ],
         },
         points: [
           { lead: 'Del med ét tryk', text: 'Send en plante, din vurdering eller en bedplan — uden en lang forklaring.' },
-          { text: 'Venner går på opdagelse i dine planter, bede og billeder. Intet offentligt feed.' },
-          { text: 'Håneret for årets første tomat, højeste solsikke eller flotteste buket.' },
+          { lead: 'Din egen havecirkel', text: 'Venner går på opdagelse i dine planter, bede og billeder. Intet offentligt feed.' },
+          { lead: 'Venskabelige konkurrencer', text: 'Håneret for årets første tomat, højeste solsikke eller flotteste buket.' },
         ],
+        columns: 3,
+        background: 'mint',
       },
     },
     {

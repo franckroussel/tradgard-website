@@ -61,7 +61,16 @@
   --fs-button: 16px;
   --fs-button-sm: 14px;
   --fs-nav: 15px;
-  --fs-logo: clamp(14px, calc(14px + 2 * (100vw - 768px) / 256), 16px);
+  --fs-logo: clamp(17px, calc(17px + 7 * (100vw - 768px) / 672), 24px);
+  --fs-logo-small: 0.68em;
+  --fs-logo-compact: 15px;
+  /* Header rows: full bar = top + nav; scrolled = compact top only (nav peeks back on scroll up) */
+  --hdr-top: 51px;
+  --hdr-nav: 44px;
+  --hdr-top-compact: 44px;
+  --actions-w: 230px;  /* room the compact menu leaves for Opret din have + Log ind */
+  --logo-ink: #3d4a43;  /* the app's wordmark slate */
+  --logo-soft: #77827c;
 
   --lh-display: 1;
   --lh-h2: 1.05;
@@ -107,7 +116,7 @@
   --radius-card-sm: 20px;
   --radius-card-lg: 28px;
   --radius-round-card: 44px;
-  --radius-device: 34px;
+  --radius-device: 26px;
   --radius-screen: 20px;
   --radius-arch: 140px 140px 18px 18px;
   --rule-width: 1px;
@@ -132,6 +141,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* calm ease-out */
   --dur-micro: 200ms;
   --dur-page: 250ms;
+  --dur-header: 420ms;  /* the header easing between full and compact */
   --dur-crossfade: 1.2s;
   --dur-sway: 4.8s;
   --dur-portrait-cycle: 36s;
@@ -159,7 +169,7 @@
   --fs-chat: clamp(15px, calc(15px + 1 * (100vw - 768px) / 256), 16px);
   --fs-step-number: clamp(40px, calc(40px + 16 * (100vw - 768px) / 256), 56px);
 
-  --device-bezel: 14px;
+  --device-bezel: 6px; /* thin, modern bezel: the screenshot is the point */
   --tag-w: 176px;
   --tag-w-sm: 96px;
   --rope-width: 2px;
@@ -172,4 +182,53 @@
 }
 :root {
   --fs-statement-short: clamp(40px, calc(40px + 32 * (100vw - 768px) / 256), 72px);
+}
+
+/* Phones and tablets on small screens: even thinner bezels */
+@media (max-width: 1023px) {
+  :root { --device-bezel: 4px; --radius-device: 24px; }
+}
+
+/* ---------- Review round 1 (H1–M1b) ---------- */
+:root {
+  --fs-hero-mobile: 34px;
+  --fs-hero-desktop: clamp(56px, calc(56px + 16 * (100vw - 1024px) / 416), 72px);           /* H1 heading on phones: leaves room for the screenshot */
+  --fs-kicker: clamp(34px, calc(34px + 18 * (100vw - 768px) / 256), 52px);
+  --kicker-on-dark: #e0b48a;        /* warm clay that reads on forest (canvas H7) */
+  --crest-mobile: 72px;
+  --wall-pad-y: calc(var(--space-5) + 3.5vw);
+  --wall-card-w: 190px;
+  --phone-w: 300px;
+  --collage-band-h: 260px;
+  --hero-collage-h: 720px;
+  --print: #ffffff;                 /* polaroid paper (canvas) */
+  --hand-ink: #5e4a2e;
+  --peg: #b6a58a;
+  --note-clay: #8a5022;
+  --fs-caption-hand: 20px;
+  --fs-note-hand: 26px;
+  --fs-h2-photo: clamp(44px, 5.4vw, 78px);
+  --pl-h: 440px;
+  --pl-mob-max: 460px;
+  --pl-ropes-w: 680px;
+  --pl-scatter-w: 600px;
+  --pl-scatter-h: 440px;
+  --bq-w: 600px;
+  --split-full-h: 720px;
+  --years-w: 620px;
+  --stripe-a: #ecebe6;
+  --stripe-b: #e4e2db;
+  --shadow-drop: 0 30px 34px rgba(31, 58, 46, 0.38);
+  --month-ghost: rgba(47, 107, 79, 0.2);   /* M7 month column (canvas) */
+  --fs-month-ghost: 40px;
+  --hero-shot-w: 600px;
+  --bleed-tablet-w: 760px;
+  --circle-ring: rgba(251, 247, 236, 0.9);
+}
+
+@media (min-width: 768px) {
+  :root { --hdr-top: 68px; --hdr-top-compact: 56px; --fs-logo-compact: 16px; }
+}
+@media (min-width: 1024px) {
+  :root { --hdr-top: 76px; --hdr-top-compact: 60px; }
 }

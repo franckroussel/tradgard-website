@@ -23,10 +23,9 @@ export const page: Page = {
       slots: {
         theme: 'forest',
         eyebrow: 'Din have + AI',
-        h1: 'Forbind din AI. Og få en mentor, der kender din have bedre end du gør.',
+        h1: 'Forbind din AI. Og få en mentor, der kender din have.',
         lead: 'AI ved næsten alt om haver — bare ikke om din. Ved at koble din foretrukne AI sammen med Trädgård forvandler du en almindelig chat til en havementor, der kender dine planter, dine bede og dit klima.',
         cta: site.cta,
-        secondary: { label: 'Se hvordan det virker →', href: '#m6' },
         visual: {
           kind: 'typing',
           label: 'Du spørger bare …',
@@ -40,16 +39,21 @@ export const page: Page = {
         },
       },
     },
-    { type: 'S5', code: 'M1b', slots: { variant: 'index', background: 'forest', tags: mentorTags } },
+    {
+      type: 'S5', code: 'M1b',
+      slots: {
+        variant: 'index', background: 'forest', mobileList: true,
+        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
+        // Order: Grete, Bjørn, Holger, Vera, Ida — each matches the use case that mentor answers below.
+        tags: mentorTags(['Gode svar gemt på planten', 'Fredagsbriefing med vejret', 'Spørg helt enkelt', 'Skitser af dine bede', 'Bestil før det er udsolgt']),
+      },
+    },
     {
       type: 'S2', code: 'M2',
       slots: {
         eyebrow: 'AI i dag',
         h2: 'Din AI chat er allerede fantastisk.',
-        lead: [
-          'AI er i dag en dygtig sparringspartner, som alle har adgang til. Den har læst alle havebøger, set samtlige Youtube videoer og kan alle encyklopædier udenad.',
-          'Bruger du ikke AI endnu, så prøv det i dag.',
-        ],
+        lead: 'AI er i dag en dygtig sparringspartner, som alle har adgang til. Den har læst alle havebøger, set samtlige Youtube videoer og kan alle encyklopædier udenad.',
         visual: {
           kind: 'bubbles',
           items: [
@@ -66,21 +70,20 @@ export const page: Page = {
       type: 'S9', code: 'M2b',
       slots: {
         theme: 'paper',
-        statement: 'AI kræver, at du er god til at stille spørgsmål.',
-        line: 'Og det sværeste er at spørge om det, du ikke ved, at du ikke ved.',
-        lineStyle: 'accent',
+        // Franck, review round 2: new statement, no subheader
+        statement: 'Men den kræver du er god til at stille spørgsmål.',
       },
     },
     {
       type: 'S2', code: 'M3',
       slots: {
         eyebrow: 'Problemet',
-        h2: 'Men chatten kender ikke din have.',
-        lead: 'Hvor kloge dagens modeller end er, har de aldrig sat en fod i din have — og det giver tre meget konkrete problemer, som enhver haveejer løber ind i:',
+        h2: 'Og den kender ikke din have.',
+        lead: 'AI modeller har aldrig været i netop din have. Det giver 3 konkrete problemer, som enhver haveejer løber ind i:',
         items: [
-          { text: 'Det er udmattende at gentage kontekst. Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over en hel have, og ingen gider.' },
-          { text: 'Du kan ikke stille de bedste spørgsmål. "Hvad skal jeg lave i weekenden?" eller "Har jeg glemt noget?" er svære for en AI, der ikke ved, hvad du dyrker eller allerede har gjort.' },
-          { text: 'Gode svar drukner i uendelige chatforløb. En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Så du stiller de samme svære spørgsmål igen og igen.' },
+          { lead: 'Det er udmattende at gentage kontekst', text: 'Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over en hel have, og ingen gider.' },
+          { lead: 'Du kan ikke stille de bedste spørgsmål', text: '"Hvad skal jeg lave i weekenden?" eller "Har jeg glemt noget?" er svære for en AI, der ikke ved, hvad du dyrker eller allerede har gjort.' },
+          { lead: 'Gode svar drukner i uendelige chatforløb', text: 'En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Så du stiller de samme svære spørgsmål igen og igen.' },
         ],
         check: false,
         visual: {
@@ -93,7 +96,7 @@ export const page: Page = {
             'Jeg har 48 planter. Skal jeg liste dem alle sammen igen?',
           ],
         },
-        flip: true,
+        // Franck, round 2: explanation left, example chats right (desktop); mobile unchanged
         background: 'sand',
       },
     },
@@ -101,15 +104,15 @@ export const page: Page = {
       type: 'S9', code: 'M5',
       slots: {
         theme: 'forest',
-        circles: true,
+        roundels: [deco(img.cDahlia), deco(img.cRose), deco(img.cKrokus), deco(img.cLavendel)],
         eyebrow: 'Hvad din havementor kan hjælpe dig med',
-        statement: 'Et let spørgsmål. Et svar, du ikke selv havde tænkt på.',
+        statement: 'Få gode svar. Også på de spørgsmål du ikke kan stille.',
         line: 'Når din AI kender din have, giver selv de korteste spørgsmål mere tilbage, end du havde regnet med.',
       },
     },
     {
       type: 'S6', code: 'M5a',
-      slots: chat('holger', 'Stil de helt enkle spørgsmål', 'Du behøver ikke forklare hele din have først.',
+      slots: chat('holger', 'Stil de helt enkle spørgsmål', 'Du behøver ikke forklare din have igen og igen',
         '"Hvad skal jeg lave i haven i weekenden?"',
         'Tre ting: Dine dahliaer i bed 2 skal op før frosten torsdag. Rosen ‘Desdemona’ har ikke fået regn i ni dage og trænger til en god vanding. Og tulipanløgene til forbedet ligger stadig i skuret — lørdag er perfekt til at få dem i jorden.'),
     },
@@ -119,7 +122,9 @@ export const page: Page = {
         eyebrow: 'Få en opdatering hver fredag før weekenden',
         h2: 'Vejrudsigt og opgaver samlet, før du overhovedet spørger.',
         lead: 'Hver weekend starter med ro og overblik i stedet for at gå rundt i haven og spekulere på, hvor du skal begynde.',
-        answerLabel: 'Fredag kl. 8 · uden at du spørger',
+        questionLabel: 'Du spørger',
+        question: '"Giv mig en opdatering hver fredag, på hvad jeg skal gøre i weekenden. Tak."',
+        answerLabel: 'Bjørn svarer · fredag kl. 8',
         answer: 'Lun sol lørdag, kraftig blæst søndag. Bind de høje riddersporer i bagbedet op før søndag eftermiddag, høst de første squash før de bliver for store, og vent med at vande lerbedet — der kommer regn mandag.',
         mentor: deco(mentors.bjorn.img),
         flip: true,
@@ -128,7 +133,7 @@ export const page: Page = {
     },
     {
       type: 'S6', code: 'M5c',
-      slots: chat('vera', 'Sparring og planlægning af dine bede', 'Stil et enkelt spørgsmål — og få øje på det, du ikke selv så.',
+      slots: chat('vera', 'Sparring og planlægning af dine bede', 'Få rådgivning fra en specialist i netop din have og præferencer',
         '"Min have er lidt kedelig. Hvad gør jeg?"',
         'Din have topper i juli, men i foråret sker der ikke meget — især i forbedet. Gentagelse er det, der binder en have sammen — du har allerede storkenæb ‘Rozanne’ og lilla salvie, der trives ved terrassen. Gentager du dem langs forbedet og lægger tidlige botaniske tulipaner ind imellem, vågner bedet seks uger tidligere. Skal jeg lave en planteplan til efteråret og lægge den i din kalender?'),
     },
@@ -141,7 +146,8 @@ export const page: Page = {
     },
     {
       type: 'S6', code: 'M5e',
-      slots: chat('grete', 'Gem gode svar direkte på planten', 'Så de venter på dig næste sæson i stedet for at forsvinde i chatten.',
+      // Franck, round 2: the big headline must stand alone (draft wording)
+      slots: chat('grete', 'Gem gode svar', 'Gem gode svar direkte på planten — så de venter på dig næste sæson.',
         '"Hvordan overvintrer jeg mine dahliaer?"',
         'Dine ‘Café au Lait’ og ‘Wizard of Oz’ skal op, når toppen er sortnet af den første frost. Lad knoldene tørre et par dage, og læg dem i kasser med tør spagnum i din uopvarmede kælder — tjek dem for råd i januar. Skal jeg gemme guiden direkte på dine dahliaer og minde dig om det, når første nattefrost nærmer sig?',
         { lead: 'Hvert svar og hver note bygger videre på din mentors hukommelse — med sæsonopsamlinger og “Sidste år gjorde du …”-tips til næste år.' }),
@@ -172,7 +178,7 @@ export const page: Page = {
       slots: chat('holger', 'Hvad er det for en plante?', 'Tag et billede — og få navn, sort og diagnose.',
         '"Hvad er det her for en plante — og hvorfor får bladene brune pletter?"',
         'Det er en dahlia — efter blomsten at dømme ‘Café au Lait’, som du allerede har to af i højbedet. De brune pletter ligner bladplet, som trives i fugtigt vejr. Fjern de angrebne blade, vand ved roden i stedet for over bladene, og giv planten mere luft. Skal jeg lægge den i din planteliste og minde dig om at tjekke den igen om to uger?',
-        { questionPhoto: { src: img.c14, alt: 'Foto af en laksefarvet pompondahlia' } }),
+        { questionPhoto: { src: img.fCafe, alt: 'Foto af en Café au Lait-dahlia i haven' } }),
     },
     {
       type: 'S7', code: 'M6',
@@ -192,7 +198,7 @@ export const page: Page = {
       type: 'S2', code: 'M4',
       slots: {
         eyebrow: 'Når den kender din have, ændrer samtalen sig',
-        h2: 'Ingen lange forklaringer først. Bare spørg.',
+        h2: 'Ingen besværlige spørgsmål. Kun klare svar skrevet til dig',
         lead: [
           'Trädgård klarer selv de grundlæggende sæsonopgaver — klimabaserede sæsonplaner, lokale frostdatoer og korte guides på dit eget sprog. Det giver dig frihed til at bruge din havementor, når du vil i dybden.',
           'Fordi din forbundne AI allerede kan se dine planter, sorter, bede, dit klima og din historik, kan du stille helt simple spørgsmål — og få overraskende skarpe svar tilbage. Og du kan gemme de bedste svar, der hvor du let finder dem om seks måneder.',
@@ -221,7 +227,7 @@ export const page: Page = {
         visual: {
           kind: 'monthnames',
           img: { src: img.noter, alt: 'Noter i Trädgård: 160 noter, sorteret efter måned og plante' },
-          names: ['Januar', 'Februar', 'Marts', 'April', 'Maj', 'Juni', 'Juli'],
+          names: ['Januar', 'Februar', 'Marts', 'April', 'Maj', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'December'],
         },
         flip: true,
         background: 'sand',
@@ -229,12 +235,13 @@ export const page: Page = {
     },
     {
       type: 'S6', code: 'M7b',
-      slots: chat('vera', 'Bede og layouts · sammen med din mentor', 'Du tegner bedet. Din mentor laver layoutet.',
+      slots: chat('vera', 'Bede og layouts · sammen med din mentor', 'Din mentor kan tegne layouts og give rådgivning',
         '"Lav et forårslayout til rundbedet med det, jeg allerede har."',
         'Tulipanerne i midten, storkenæb langs kanten og plads til to nye stauder. Layoutet ligger nu på bedkortet.',
         {
           lead: 'Tegn et bed på få sekunder — form, mål og sol. Bed din mentor om et layout ud fra dine planter, og få forslaget lagt ind plante for plante, klar til at justere.',
           phone: { src: img.bede, alt: 'Rundbedet i Trädgård med billeder, mål og et forårslayout plante for plante' },
+          backdrop: deco(img.bgDrivhusM7b),
         }),
     },
     {
@@ -256,7 +263,7 @@ export const page: Page = {
           { h3: 'Struktureret kontekst fra første sekund', text: 'Din agent får ren adgang til planter, sorter, vurderinger, bede, jord og lys, klimazone, sæsonplaner — og dine noter og historik, når du gemmer dem.' },
           { h3: 'Tydelige rettigheder & privatliv', text: 'Du godkender selv hver agent via standard OAuth og fjerner adgangen med ét klik. Trädgård sælger aldrig dine havedata.' },
           { h3: 'Vælg den AI, du kan lide', text: 'Du vælger frit den AI-leverandør, du foretrækker — og du kan altid skifte. Alle dine data og al din historik bliver på din Trädgård-konto, ikke hos AI-leverandøren.' },
-          { h3: 'Dine data forbliver dine for altid', text: 'Eksportér og download alt når som helst — helt gratis.' },
+          { h3: 'Dine data forbliver dine for altid', text: 'Dine data er ikke låst inde hos et tech selskab' },
           { text: 'Kan en AI tage fejl? Ja. Modellerne er forskellige, og rådene kommer fra den AI, du selv vælger — ikke fra Trädgård. Vi peger gerne på agenter, der fungerer godt, men valget er dit. Og dør dine dahliaer, er det altså ikke vores skyld.', dark: true },
         ],
       },

@@ -15,9 +15,10 @@ export const page: Page = {
       slots: {
         theme: 'mint',
         crest,
-        h1: 'Din personlige havementor.',
+        h1: 'Din personlige',
+        h1Cycle: ['haveliste.', 'havekalender.', 'havementor.'],
         cta: site.cta,
-        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Planteliste i Trädgård med et malet ahornblad øverst og 180 planter i haven' } },
+        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med et blomstrende ferskentræ og genveje til Min have, 88 Billeder og Gartneren' } },
       },
     },
     {
@@ -42,10 +43,11 @@ export const page: Page = {
         h2: 'Det hele starter med en god planteliste.',
         lead: 'Ét samlet overblik: Fra fem planter på altanen til tre hundrede stauder — når listen er inde, klarer Trädgård resten.',
         items: [
-          { text: 'Enkelt at tilføje' },
-          { text: 'Hold styr på alle planter og sorter' },
-          { text: 'Tilfredshed fra år til år' },
-          { text: 'Billeder, der gør det let at huske, hvad der er hvad' },
+          { text: 'Enkelt at holde styr på planter og sorter' },
+          { text: 'Kalender for alle planter' },
+          { text: 'Simple vejledninger, tilpasset din klimazone' },
+          { text: 'Noter, billeder og ratings. Alt er samlet og tilgængeligt' },
+          { text: 'Tilføj nemt ved at søge, skrive en liste eller lade din agent udfylde den' },
         ],
         visual: { kind: 'device', device: 'tablet', bleed: true, img: { src: img.listePlanteliste, alt: 'Plantelisten i Trädgård: agurk, ahorn og prydløg med sorter, antal og billeder' } },
         motion: 'zoom',
@@ -56,8 +58,8 @@ export const page: Page = {
       slots: {
         eyebrow: 'Plantekataloget',
         h2: 'Alle verdens planter. Samlet et sted.',
-        lead: 'Kataloget er enormt — stort set alle verdens planter og sorter*, med billeder og pasning på dansk. Og med AI er det nærmest uendeligt: spørg din havementor om selv den mest sjældne sort.',
-        footnote: '* Mangler en plante, så skriv den ind, eller bed din AI om at tilføje den. Så bliver al informationen udfyldt.',
+        lead: 'Kataloget er enormt — stort set alle verdens planter og sorter*, med billeder og pasning på dansk.',
+        footnote: '* Mangler en plante, så skriv den ind, og information vil blive tilføjet.',
         visual: {
           kind: 'wall',
           rows: [
@@ -72,7 +74,7 @@ export const page: Page = {
       type: 'S3', code: 'H4',
       slots: {
         eyebrow: 'Plantekort',
-        h2: 'En planteliste, der automatisk fyldes med relevant viden',
+        h2: 'En planteliste, der automatisk fyldes med viden',
         lead: 'Pasning, jord, lys og plantetips skrevet til netop dine planter og sorter — tilpasset din klimazone og lokation.',
         items: [
           { lead: 'Beskrivelser & egenskaber', text: 'Sorter, højde, blomstringsvindue og hårdførhed på ét rent kort.' },
@@ -80,12 +82,13 @@ export const page: Page = {
           { lead: 'Plantetips', text: 'Afstand, dybde, timing og typiske faldgruber — før spaden rammer jorden.' },
         ],
         paintings: [deco(img.panAgurk), deco(img.panRidderspore), deco(img.panHortensia)],
+        // Franck, round 2: a phone whose screen changes as you scroll, like H5b. Placeholder screens until his new ones.
         card: {
-          kind: 'plant',
-          cards: [
-            { name: 'Agurk', latin: 'Cucumis sativus', facts: [['Lys', 'Fuld sol'], ['Vand', 'Jævnt, ved roden'], ['Plant ud', 'Efter sidste frost'], ['Oprindelse', 'Foden af Himalaya']] },
-            { name: 'Ridderspore', latin: 'Delphinium elatum', facts: [['Lys', 'Sol'], ['Vand', 'Rigeligt i vækst'], ['Plant ud', 'Forår'], ['Oprindelse', 'Europa og Asien']] },
-            { name: 'Hortensia', latin: 'Hydrangea macrophylla', facts: [['Lys', 'Halvskygge'], ['Vand', 'Altid fugtig jord'], ['Plant ud', 'Forår eller efterår'], ['Oprindelse', 'Japan']] },
+          kind: 'screens',
+          imgs: [
+            { src: img.faktaTomat, alt: 'Plantekortet for tomat: sådybde, såning, plantning, blomstring, høst og korte tips' },
+            { src: img.faktaGrid, alt: 'Plantekortets fakta: lys, højde, vand, jord, planteafstand og blomstring' },
+            { src: img.guideTomat, alt: 'Guide til at så tomater på friland, med tidslinje over året' },
           ],
         },
       },
@@ -111,13 +114,13 @@ export const page: Page = {
         h2: 'Dine planters år. Tilpasset dit klima.',
         items: [
           { text: 'Dine lokale frostdatoer og aktiviteter' },
-          { text: 'En simpel kalender for hver plante. Såning, plantning, beskæring, blomstring og høst.' },
-          { text: 'Guides ét tryk væk. Tryk på en aktivitet, og få klar vejledning.' },
+          { text: 'En simpel kalender for hver plante.' },
+          { text: 'Guides ét tryk væk.' },
         ],
-        visual: { kind: 'device', device: 'phone', img: { src: img.phoneTomat, alt: 'Havekalenderen for tomat: såning, pasning, blomstring, høst og vinter lagt ud over året' } },
-        flip: true,
+        visual: { kind: 'device', device: 'phone', tilt: 'right', img: { src: img.phoneTomat, alt: 'Havekalenderen for tomat: såning, pasning, blomstring, høst og vinter lagt ud over året' } },
         motion: 'zoom',
-        background: 'sand',
+        background: 'paper',
+        backdrop: { img: deco(img.bgDrivhus), style: 'panel' },
       },
     },
     {
@@ -125,7 +128,7 @@ export const page: Page = {
       slots: {
         eyebrow: 'Havekalender',
         h2: 'Alle aktiviter samlet for hver plante',
-        lead: 'Såning, plantning, beskæring, blomstring og høst lagt klart ud over hele året og med korte relevant guides for hver sektion.',
+        lead: 'Såning, plantning, beskæring, blomstring og høst lagt klart ud over hele året og med korte relevante guides for hver sektion og pr. måned.',
         visual: {
           kind: 'devices',
           main: { src: img.kalTomat, alt: 'Tomatens kalender på en tablet med alle aktiviteter over året' },
@@ -148,7 +151,7 @@ export const page: Page = {
       type: 'S2', code: 'H6',
       slots: {
         eyebrow: 'Gøremål',
-        h2: 'To-do lister der skriver sig selv. Skræddersyet til din have.',
+        h2: 'To-do lister der skriver sig selv.',
         lead: 'På tværs af netop dine planter.',
         items: [
           { lead: 'Måneden på et øjeblik', text: 'Dine kalendere samler sig automatisk til én skarp, overskuelig handlingsliste.' },
@@ -156,14 +159,25 @@ export const page: Page = {
           { lead: 'Overskuelige guides lige under overfladen', text: 'Kort og hurtigt på overfladen, med det dybere hvorfor og hvordan ét tryk væk, når du har lyst.' },
         ],
         check: false,
-        visual: { kind: 'device', device: 'none', tilt: true, img: { src: img.todo, alt: 'Gøremål for november med månedsoversigt og opgaver som Beskyt mod frost og Ryd efter sæsonen' } },
+        flip: true,
+        backdrop: { img: deco(img.panHortensia), style: 'full' },
+        visual: { kind: 'device', device: 'tablet', tilt: true, img: { src: img.todo, alt: 'Gøremål for november med månedsoversigt og opgaver som Beskyt mod frost og Ryd efter sæsonen' } },
+      },
+    },
+    {
+      type: 'S9', code: 'H9',
+      slots: {
+        theme: 'forest',
+        // Franck, round 2: new quote; moved up before H7
+        statement: 'Skab noget smukt.',
+        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
       },
     },
     {
       type: 'S9', code: 'H7',
       slots: {
         theme: 'forest',
-        circles: true,
+        roundels: [deco(img.cDahlia), deco(img.cRose), deco(img.cKrokus), deco(img.cLavendel)],
         statement: 'Trädgård er gratis',
         line: 'Det, der før kostede mange timers research eller dyre og besværlige apps, er nu let og gratis. Planteliste, plantekort, klimabaseret kalender og månedens gøremål koster ingenting. For mange haveejere er det alt, hvad der skal til for at få langt mere ud af haven.',
         kicker: 'Men det er kun begyndelsen.',
@@ -174,34 +188,13 @@ export const page: Page = {
       slots: {
         variant: 'index',
         background: 'mint',
-        heading: 'Enhver gartner bør have en god mentor',
-        line: 'Del din have med din foretrukne AI og skab den bedste havementor menneskeheden har set.',
+        heading: 'Enhver gartner bør have en personlig mentor',
+        line: 'Del din have med din foretrukne AI og få adgang til et nyt niveau af sparring',
         link: { label: 'Mød din havementor →', href: '/mentor' },
-        tags: mentorTags,
-      },
-    },
-    {
-      type: 'S9', code: 'H9',
-      slots: {
-        theme: 'forest',
-        statement: 'Skab en have, der gør dig glad og stolt.',
-        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
-      },
-    },
-    {
-      type: 'S7', code: 'H10',
-      slots: {
-        variant: 'tiers',
-        eyebrow: 'Bliv en del af selskabet',
-        h2: 'Trädgård er gratis. The Society of Great Gardens koster 69 kr./år.',
-        lead: 'Din have holder længere end din telefon. Dine havenoter bør gøre det samme.',
-        crest,
-        cards: [
-          { h3: 'Trädgård · Aspirant, gratis for altid', text: 'Planteliste, plantekort, havekalender, månedens gøremål, dine bede — og din egen AI forbundet.' },
-          { h3: 'The Society of Great Gardens · Gartner, 69 kr./år inkl. moms', text: 'Støt bevægelsen. Få personlige noter, op til 10.000 billeder, arkiverede bedplaner, AI-tilbageskrivning og dit medlemsvåbenskjold.', dark: true },
-        ],
-        cta: site.cta,
-        fine: 'Dine data forbliver dine. Eksportér alt gratis — altid.',
+        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
+        // Order: Grete, Bjørn, Holger, Vera, Ida.
+        tags: mentorTags(['En AI der faktisk kender din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),
+        mobileList: true,
       },
     },
   ],
