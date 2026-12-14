@@ -1,64 +1,54 @@
 ---
 /**
  * S2 Split: text + visual. Mobile: text first, visual below (device ≤ 340 px).
- * Scroll (one idea): "zoom" pushes into the screen as you read (calendar deep dive),
- * "rise" brings the device up from below its resting place. Pointer: screen tilt.
+ * The visual carries the motion: a device screen zooms in or rises into place
+ * (`motion`); other visuals (bubbles, polaroids, flow …) have their own.
+ * Pointer: device screens tilt.
  */
 import Section from './Section.astro';
-import Device from '../ui/Device.astro';
 import RichList from '../ui/RichList.astro';
+import Visual from '../visuals/Visual.astro';
 import type { S2Split } from '../../content/sections';
 
 interface Props { code: string; slots: S2Split }
 const { code, slots } = Astro.props;
-const { eyebrow, h2, lead, items, link, visual, device, flip, motion, background = 'paper' } = slots;
+const { eyebrow, h2, lead, items, check = true, line, link, visual, flip, motion = 'rise', background = 'paper' } = slots;
+const leads = lead === undefined ? [] : Array.isArray(lead) ? lead : [lead];
+const bleed = visual.kind === 'device' && visual.bleed;
 ---
-<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', `split--${motion}`]}>
+<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', bleed && 'split--bleed']}>
   <div class="split__inner container">
     <div class="split__text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h2>{h2}</h2>
-      {lead && <p class="lead">{lead}</p>}
-      {items && <RichList items={items} check />}
+      {leads.map((p, i) => <p class:list={[i === 0 && 'lead', i === 0 && p.length > 220 && 'lead--long']}>{p}</p>)}
+      {items && <RichList items={items} check={check} />}
+      {line && <p class="split__line small">{line}</p>}
       {link && <a class="text-link" href={link.href}>{link.label}</a>}
     </div>
     <div class="split__visual">
-      <Device kind={device} img={visual} sizes="(min-width: 1024px) 300px, 260px" class="split__device" />
+      <Visual visual={visual} motion={motion} />
     </div>
   </div>
 </Section>
 
 <style>
   .split__inner { display: grid; gap: var(--space-7); align-items: center; }
-  .split__text { display: grid; gap: var(--space-5); max-width: 520px; }
-  .split__visual { display: flex; justify-content: center; overflow: clip; overflow-clip-margin: var(--space-8); }
+  .split__text { display: grid; gap: var(--space-4); max-width: 540px; }
+  .split__visual { min-width: 0; }
+  .split--bleed { overflow-x: clip; }
+  .split__line { color: var(--text-soft); }
+  /* A long first paragraph reads at body size on desktop, so the split stays one screen */
+  @media (min-width: 1024px) {
+    .lead--long { font-size: var(--fs-body); line-height: var(--lh-body); }
+  }
 
   @media (min-width: 1024px) {
-    .split__inner { grid-template-columns: 1fr 1fr; gap: var(--space-9); }
+    .split__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+    .split--flip .split__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .split__text { max-width: 640px; }
+    /* A screen never runs taller than the section: crop it from the bottom */
+    .split :global(.device__screen) { max-height: 560px; }
     .split--flip .split__text { order: 2; }
   }
-
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      /* zoom: the screen pushes in towards the plant rows while the section is read */
-      .split--zoom .split__visual :global(.device__screen img) {
-        transform-origin: 50% 45%;
-        animation-name: split-zoom;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: contain 0% contain 100%;
-      }
-      /* rise: the device comes up into place as the section enters */
-      .split--rise .split__visual :global(.device) {
-        animation-name: split-rise;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 45%;
-      }
-    }
-  }
-  @keyframes split-zoom { from { scale: 1; } to { scale: 1.18; } }
-  @keyframes split-rise { from { translate: 0 80px; rotate: 3deg; } to { translate: 0 0; rotate: 0deg; } }
 </style>

@@ -13,12 +13,12 @@ import { ui } from '../../content/ui';
 
 interface Props { code: string; slots: S8aChooser }
 const { code, slots } = Astro.props;
-const { h2, lead, personas } = slots;
+const { h2, lead, personas, first = false } = slots;
 ---
 <Section code={code} type="S8a" background="paper" class="chooser">
   <div class="container chooser__layout">
     <div class="chooser__head">
-      <h2>{h2}</h2>
+      {first ? <h1 class="chooser__h">{h2}</h1> : <h2>{h2}</h2>}
       {lead && <p class="lead">{lead}</p>}
     </div>
     <ul class="chooser__grid" role="list">
@@ -26,8 +26,11 @@ const { h2, lead, personas } = slots;
         <li style={`--i: ${i}`}>
           <a class="window" href={p.href}>
             <span class="arch">
-              <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 140px, 45vw" loading="lazy" />
-              <Picture class="arch__img arch__img--alt" src={p.alt.src} alt="" formats={['avif', 'webp']} widths={[200, 280, 400, 560]} sizes="(min-width: 1024px) 140px, 45vw" loading="lazy" />
+              <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']}
+  fallbackFormat="webp" widths={[180, 280, 360, 480]} sizes="(min-width: 1024px) 140px, 180px"
+  loading={first && i < 2 ? 'eager' : 'lazy'} fetchpriority={first && i < 2 ? 'high' : 'low'} />
+              <Picture class="arch__img arch__img--alt" src={p.alt.src} alt="" formats={['avif', 'webp']}
+  fallbackFormat="webp" widths={[180, 280, 360, 480]} sizes="(min-width: 1024px) 140px, 180px" loading="lazy" fetchpriority="low" />
             </span>
             <span class="window__name">{p.name}</span>
             <span class="window__line">{p.line}</span>
@@ -40,6 +43,7 @@ const { h2, lead, personas } = slots;
 </Section>
 
 <style>
+  .chooser__h { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
   .chooser__head { display: grid; justify-items: center; gap: var(--space-4); max-width: 760px; margin: 0 auto var(--space-7); text-align: center; }
   .chooser__grid {
     display: grid;

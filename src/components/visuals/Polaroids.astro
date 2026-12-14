@@ -1,0 +1,80 @@
+---
+/**
+ * Polaroids pegged to a line. Mobile: the line scrolls sideways. Motion: the
+ * polaroids swing on their pegs and come to rest as the section crosses the
+ * screen (scroll-linked, staggered).
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'polaroids' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+const angles = [-4, 3, -2, 4, -3, 2, -4, 3];
+---
+<div class="pol">
+  <div class="pol__row" tabindex="0" role="group" aria-label={v.note ?? 'Billeder'}>
+    {v.items.map((p, i) => (
+      <figure class="pol__card" style={`--i: ${i}; --r: ${angles[i % angles.length]}deg`}>
+        <span class="pol__peg" aria-hidden="true"></span>
+        <Pic img={p.img} w={160} sizes="(min-width: 1024px) 160px, 132px" />
+        {p.caption && <figcaption class="pol__caption hand">{p.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  {v.note && <p class="pol__note hand">{v.note}</p>}
+</div>
+
+<style>
+  .pol { display: grid; gap: var(--space-4); min-width: 0; }
+  .pol__row {
+    display: flex;
+    gap: var(--space-4);
+    margin-inline: calc(-1 * var(--section-pad-x));
+    padding: var(--space-5) var(--section-pad-x) var(--space-6);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    background: linear-gradient(var(--rope), var(--rope)) 0 var(--space-5) / 100% var(--rope-width) no-repeat;
+  }
+  .pol__row::-webkit-scrollbar { display: none; }
+  .pol__card {
+    position: relative;
+    flex: none;
+    width: 148px;
+    margin: 0;
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    scroll-snap-align: center;
+    transform-origin: 50% 0;
+    rotate: var(--r);
+  }
+  .pol__card :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .pol__peg { position: absolute; top: calc(-1 * var(--space-2)); left: 50%; width: 10px; height: 18px; margin-left: -5px; border-radius: 3px; background: var(--rope); }
+  .pol__caption { margin-top: var(--space-2); color: var(--ink); text-align: center; }
+  .pol__note { margin: 0; color: var(--text-soft); text-align: center; }
+
+  @media (min-width: 1024px) {
+    .pol__row { flex-wrap: wrap; justify-content: center; margin-inline: 0; padding-inline: 0; overflow: visible; }
+    .pol__card { width: 160px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .pol { view-timeline: --pol block; }
+      .pol__card {
+        animation-name: pol-swing;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --pol;
+        animation-range: entry calc(20% + var(--i) * 6%) cover calc(45% + var(--i) * 3%);
+      }
+    }
+  }
+  @keyframes pol-swing {
+    0% { rotate: calc(var(--r) * -3); }
+    60% { rotate: calc(var(--r) * 1.6); }
+    100% { rotate: var(--r); }
+  }
+</style>

@@ -9,22 +9,25 @@
 import { Picture } from 'astro:assets';
 import Section from './Section.astro';
 import RichList from '../ui/RichList.astro';
+import Pic from '../ui/Pic.astro';
 import type { S3Watercolour } from '../../content/sections';
 
 interface Props { code: string; slots: S3Watercolour }
 const { code, slots } = Astro.props;
-const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper' } = slots;
+const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly = false } = slots;
 ---
-<Section code={code} type="S3" background="paper" pad={false} class="wc" style={`--bleed: var(--${bleedTo})`}>
+<Section code={code} type="S3" background="paper" pad={false} class:list={['wc', card && `wc--${card.kind}`, lineOnly && 'wc--line']} style={`--bleed: var(--${bleedTo})`}>
   <div class="wc__art" aria-hidden={paintings.every((p) => !p.alt) ? 'true' : undefined}>
     <div class="wc__drift">
       {paintings.map((p, k) => (
         <Picture
           class="wc__layer"
+          data-k={k}
           style={`--k: ${k}`}
           src={p.src}
           alt={k === 0 ? p.alt : ''}
           formats={['avif', 'webp']}
+  fallbackFormat="webp"
           widths={[640, 960, 1440, 1920].filter((w) => w <= p.src.width * 1.25)}
           sizes="100vw"
           loading="lazy"
@@ -39,11 +42,50 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper' } = slots;
       {lead && <p class="lead">{lead}</p>}
       {items && <RichList items={items} class="wc__list" />}
     </div>
+    {card?.kind === 'plant' && (
+      <div class="pcard" aria-hidden="true">
+        {card.cards.map((c, k) => (
+          <article class="pcard__card" style={`--k: ${k}`}>
+            <div class="pcard__art">
+              <Pic img={{ src: paintings[k % paintings.length].src, alt: '' }} w={420} sizes="420px" />
+              <p class="pcard__name">{c.name}<span class="pcard__latin">{c.latin}</span></p>
+            </div>
+            <dl class="pcard__facts">
+              {c.facts.map(([k2, v]) => <div><dt>{k2}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </article>
+        ))}
+      </div>
+    )}
+    {card?.kind === 'game' && (
+      <article class="game">
+        <div class="game__art">
+          <Pic img={card.img} w={440} sizes="(min-width: 1024px) 440px, 90vw" />
+          <div class="game__head">
+            <p class="game__title hand">{card.title}</p>
+            <p class="game__name">{card.name}</p>
+            <p class="game__meta small">{card.meta}</p>
+          </div>
+        </div>
+        <div class="game__body">
+          <p class="eyebrow">{card.standingsLabel}</p>
+          <ol class="game__standings" role="list">
+            {card.standings.map(([who, val], i) => (
+              <li style={`--i: ${i}; --w: ${100 - i * 22}%`}><span class="game__who">{who}</span><span class="game__val">{val}</span><span class="game__bar" aria-hidden="true"></span></li>
+            ))}
+          </ol>
+          <p class="game__note small">{card.note}</p>
+        </div>
+      </article>
+    )}
   </div>
 </Section>
 
 <style>
   .wc {
+    /* Own stacking context, so the painting (z-index -1 on desktop) paints above the section background */
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     overflow: clip;
@@ -81,8 +123,9 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper' } = slots;
     object-fit: cover;
     object-position: 78% 50%;
   }
-  /* Without scroll-driven animation (or with reduced motion) only the first painting shows */
-  .wc__layer:not(:first-child) { opacity: 0; }
+  /* Without scroll-driven animation (or with reduced motion) only the first painting shows.
+     (Each layer is the <img> inside a <picture>, after its <source>s, so :first-child never matches.) */
+  .wc__layer:not([data-k="0"]) { opacity: 0; }
 
   @media (min-width: 1024px) {
     .wc { display: block; min-height: 640px; }
@@ -98,10 +141,69 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper' } = slots;
     .wc__text { min-height: 420px; align-content: center; }
   }
 
+  /* H6a: a painted lead line only — big text, the painting carries the rest */
+  .wc--line .wc__text { max-width: 620px; }
+  .wc--line h2 { font-size: var(--fs-statement); line-height: var(--lh-statement); }
+  @media (min-width: 1024px) {
+    .wc--line { min-height: 520px; }
+    .wc--line .wc__text { min-height: 300px; }
+  }
+
+  /* H4: a tilted plant card that changes with the painting. Desktop only. */
+  .pcard { display: none; }
+  @media (min-width: 1024px) {
+    .wc--plant .wc__inner, .wc--game .wc__inner { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: var(--space-8); }
+    .pcard { position: relative; display: block; width: 400px; height: 470px; rotate: 3deg; }
+    .pcard__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
+    .pcard__card:not(:first-child) { opacity: 0; }
+  }
+  .pcard__art { position: relative; height: 290px; }
+  .pcard__art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pcard__name { position: absolute; left: var(--space-5); bottom: var(--space-4); display: grid; margin: 0; color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-h3); line-height: var(--lh-h3); text-shadow: 0 0 18px var(--paper); }
+  .pcard__latin { color: var(--text); font-family: var(--font-sans); font-size: var(--fs-small); font-style: italic; }
+  .pcard__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); margin: 0; padding: var(--space-5); }
+  .pcard__facts dt { color: var(--text-soft); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-eyebrow); text-transform: uppercase; }
+  .pcard__facts dd { margin: 0; color: var(--ink); font-size: var(--fs-small); font-weight: 600; }
+
+  /* Havelegene: the competition card. Mobile: under the text. */
+  .game { order: 1; width: min(calc(100% - 2 * var(--section-pad-x)), 420px); margin: 0 auto var(--section-pad-y); overflow: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); }
+  .game__art { position: relative; height: 180px; }
+  .game__art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .game__head { position: absolute; inset: auto 0 0; padding: var(--space-4) var(--space-5); background: linear-gradient(0deg, var(--scrim-paper), var(--scrim-paper-0)); }
+  .game__head p { margin: 0; }
+  .game__title { color: var(--answer-name); }
+  .game__name { color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  .game__meta { color: var(--text); }
+  .game__body { display: grid; gap: var(--space-3); padding: var(--space-5); }
+  .game__body .eyebrow { margin: 0; }
+  .game__standings { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .game__standings li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1); }
+  .game__who { color: var(--ink); font-weight: 600; }
+  .game__val { color: var(--green); font-weight: 600; }
+  .game__bar { grid-column: 1 / -1; height: 6px; border-radius: var(--radius-pill); background: linear-gradient(var(--green), var(--green)) 0 0 / var(--w) 100% no-repeat, var(--sand); }
+  .game__note { margin: 0; color: var(--text-soft); }
+  @media (min-width: 1024px) {
+    .game { order: 0; width: 420px; margin: 0; }
+  }
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
+      .pcard__card:not(:first-child) {
+        animation-name: wc-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --wc;
+        animation-range: cover calc(22% + var(--k) * 13%) cover calc(30% + var(--k) * 13%);
+      }
+      .game__bar {
+        animation-name: game-grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --wc;
+        animation-range: cover calc(25% + var(--i) * 6%) cover calc(45% + var(--i) * 6%);
+      }
       /* Crossfade: each later painting fades in over its own step of the scroll */
-      .wc__layer:not(:first-child) {
+      .wc__layer:not([data-k="0"]) {
         animation-name: wc-in;
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -122,5 +224,6 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper' } = slots;
     }
   }
   @keyframes wc-in { to { opacity: 1; } }
+  @keyframes game-grow { from { background-size: 0% 100%, auto; } }
   @keyframes wc-drift { from { translate: 0 -6%; } to { translate: 0 6%; } }
 </style>

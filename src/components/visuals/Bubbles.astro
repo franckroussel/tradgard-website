@@ -1,0 +1,49 @@
+---
+/**
+ * M2: question bubbles floating at slight angles. Mobile: they stack, alternating
+ * sides. Motion: each bubble drifts up into place and settles its angle as the
+ * section crosses the screen, staggered (scroll-linked, no fade).
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'bubbles' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+const angles = [-1.5, 1, -0.8, 1.5, -1];
+---
+<ul class="bubbles" role="list">
+  {v.items.map((q, i) => (
+    <li class="bubble" style={`--i: ${i}; --r: ${angles[i % angles.length]}deg`}>{q}</li>
+  ))}
+</ul>
+
+<style>
+  .bubbles { display: grid; gap: var(--space-5); width: min(100%, 560px); margin: 0 auto; padding: 0; list-style: none; }
+  .bubble {
+    max-width: 88%;
+    padding: var(--space-4) var(--space-5);
+    border-radius: 20px 20px 6px 20px;
+    background: var(--question-bg);
+    color: var(--question-text);
+    font-size: var(--fs-chat);
+    line-height: var(--lh-small);
+    box-shadow: var(--shadow-card);
+    rotate: var(--r);
+  }
+  .bubble:nth-child(odd) { justify-self: start; }
+  .bubble:nth-child(even) { justify-self: end; border-radius: 20px 20px 20px 6px; background: var(--card); color: var(--ink); }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bubbles { view-timeline: --bubbles block; }
+      .bubble {
+        animation-name: bubble-float;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --bubbles;
+        animation-range: entry calc(10% + var(--i) * 10%) cover calc(35% + var(--i) * 6%);
+      }
+    }
+  }
+  @keyframes bubble-float { from { translate: 0 48px; rotate: calc(var(--r) * -2); } to { translate: 0 0; rotate: var(--r); } }
+</style>

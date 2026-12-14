@@ -1,0 +1,77 @@
+---
+/**
+ * H3: a tilted wall of painted plant cards (3 rows on desktop). Mobile: 2 rows
+ * that scroll sideways, no tilt. Motion: the rows slide in opposite directions
+ * as the section crosses the screen, so the wall seems endless.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'wall' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<div class="wall" aria-hidden="true">
+  <div class="wall__tilt">
+    {v.rows.map((row, r) => (
+      <ul class="wall__row" role="list" style={`--dir: ${r % 2 === 0 ? -1 : 1}`}>
+        {row.map((card) => (
+          <li class="wall__card">
+            <Pic img={card.img} w={210} sizes="(min-width: 1024px) 210px, 132px" />
+            <span class="wall__label">{card.label}</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wall { margin-inline: calc(-1 * var(--section-pad-x)); overflow: hidden; }
+  .wall__tilt { display: grid; gap: var(--space-3); padding-block: var(--space-2); }
+  .wall__row { display: flex; gap: var(--space-3); margin: 0; padding: 0 var(--section-pad-x); list-style: none; }
+  .wall__row:nth-child(3) { display: none; }
+  .wall__card {
+    position: relative;
+    flex: none;
+    width: 132px;
+    overflow: hidden;
+    border-radius: var(--radius-card-sm);
+    background: var(--placeholder);
+    box-shadow: var(--shadow-card);
+  }
+  .wall__card :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .wall__label {
+    position: absolute;
+    left: var(--space-2);
+    bottom: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--scrim-paper);
+    color: var(--ink);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  @media (min-width: 1024px) {
+    /* Desktop: a cropped band of the wall, tilted */
+    .wall { display: grid; align-content: center; height: 340px; margin-inline: 0; overflow: clip; }
+    .wall__tilt { width: 150%; margin-left: -25%; rotate: -6deg; }
+    .wall__row:nth-child(3) { display: flex; }
+    .wall__row { justify-content: center; padding: 0; }
+    .wall__card { width: 150px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wall__row {
+        animation-name: wall-slide;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes wall-slide { from { translate: calc(var(--dir) * -8%) 0; } to { translate: calc(var(--dir) * 8%) 0; } }
+</style>

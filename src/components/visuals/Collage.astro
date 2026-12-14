@@ -1,0 +1,80 @@
+---
+/**
+ * B1 hero: real photos mixed with plant paintings, scattered behind the centred
+ * text card (desktop) or in a loose band above it (mobile). Motion: as the hero
+ * scrolls away the prints drift outwards, away from the card.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'collage' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+// Desktop positions (% of the hero), angle; mobile shows the first six in a band.
+const spots: [number, number, number][] = [
+  [3, 6, -6], [17, 2, 4], [2, 44, 3], [14, 64, -4], [30, 74, 5], [70, 70, -3],
+  [83, 58, 6], [86, 20, -5], [72, 4, 3], [55, 80, -2], [44, 2, -4], [92, 82, 4],
+];
+---
+<div class="collage" aria-hidden="true">
+  {v.imgs.slice(0, spots.length).map((img, i) => {
+    const [x, y, r] = spots[i];
+    return (
+      <figure class="collage__print" style={`--x: ${x}%; --y: ${y}%; --r: ${r}deg; --i: ${i}; --dx: ${x < 50 ? -1 : 1}`}>
+        <Pic img={img} w={150} sizes="(min-width: 1024px) 150px, 96px" />
+      </figure>
+    );
+  })}
+</div>
+
+<style>
+  .collage {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    overflow: hidden;
+    padding: var(--space-4) 0 var(--space-5);
+  }
+  .collage__print {
+    flex: none;
+    width: 96px;
+    margin: 0;
+    padding: var(--space-1) var(--space-1) var(--space-3);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    rotate: var(--r);
+  }
+  .collage__print:nth-child(n + 5) { display: none; }
+  .collage__print :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+  @media (min-width: 768px) {
+    .collage__print:nth-child(n + 5) { display: block; }
+    .collage__print:nth-child(n + 7) { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .collage { position: absolute; inset: 0; display: block; padding: 0; }
+    .collage__print, .collage__print:nth-child(n + 5), .collage__print:nth-child(n + 7) {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      display: block;
+      width: 150px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .collage__print {
+        animation-name: collage-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @keyframes collage-drift { to { translate: calc(var(--dx) * 40px) -40px; rotate: calc(var(--r) * 2); } }
+  @media (min-width: 1024px) {
+    @keyframes collage-drift { to { translate: calc(var(--dx) * 80px) -40px; rotate: calc(var(--r) * 2); } }
+  }
+</style>

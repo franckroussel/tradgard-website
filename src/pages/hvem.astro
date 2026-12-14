@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StubSection from '../components/sections/StubSection.astro';
+import SectionRenderer from '../components/sections/SectionRenderer.astro';
 import { page } from '../content/pages/hvem';
 ---
 <BaseLayout title={page.title}>
-  {page.sections.map((section) => <StubSection section={section} />)}
+  {page.sections.map((section) => <SectionRenderer section={section} />)}
 </BaseLayout>

@@ -7,17 +7,19 @@
  */
 import { Picture } from 'astro:assets';
 import Section from './Section.astro';
+import Pic from '../ui/Pic.astro';
+import Device from '../ui/Device.astro';
 import type { S6Chat } from '../../content/sections';
 import { ui } from '../../content/ui';
 
 interface Props { code: string; slots: S6Chat }
 const { code, slots } = Astro.props;
-const { eyebrow, h2, lead, questionLabel, question, answerLabel, answer, mentor, flip, background = 'paper' } = slots;
+const { eyebrow, h2, lead, questionLabel, question, questionPhoto, answerLabel, answer, mentor, phone, flip, background = 'paper' } = slots;
 // ~8 lines at 15 px in a ~290 px bubble ≈ 300 characters
 const long = answer.length > 300;
 const answerId = `answer-${code.replace(/\W/g, '')}`;
 ---
-<Section code={code} type="S6" background={background} class:list={['chat', flip && 'chat--flip']}>
+<Section code={code} type="S6" background={background} class:list={['chat', flip && 'chat--flip', phone && 'chat--phone']}>
   <div class="chat__inner container">
     <div class="chat__text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -26,13 +28,17 @@ const answerId = `answer-${code.replace(/\W/g, '')}`;
     </div>
 
     <div class="chat__thread" data-chat data-state="answered">
-      <figure class="q">
-        <figcaption class="q__label hand">{questionLabel}</figcaption>
-        <blockquote class="q__bubble"><p>{question}</p></blockquote>
-      </figure>
+      {question && (
+        <figure class="q">
+          {questionLabel && <figcaption class="q__label hand">{questionLabel}</figcaption>}
+          {questionPhoto && <Pic img={questionPhoto} w={150} class="q__photo" />}
+          <blockquote class="q__bubble"><p>{question}</p></blockquote>
+        </figure>
+      )}
 
       <figure class="a">
-        <Picture class="a__avatar" src={mentor.src} alt={mentor.alt} formats={['avif', 'webp']} widths={[64, 128, 256]} sizes="(min-width: 1024px) 128px, 64px" loading="lazy" />
+        <Picture class="a__avatar" src={mentor.src} alt={mentor.alt} formats={['avif', 'webp']}
+  fallbackFormat="webp" widths={[64, 128, 256]} sizes="(min-width: 1024px) 128px, 64px" loading="lazy" />
         <div class="a__body">
           <figcaption class="a__label hand">{answerLabel}</figcaption>
           <div class="a__bubble">
@@ -47,6 +53,7 @@ const answerId = `answer-${code.replace(/\W/g, '')}`;
         </div>
       </figure>
     </div>
+    {phone && <Device kind="phone" img={phone} sizes="(min-width: 1024px) 270px, 260px" class="chat__phone" />}
   </div>
 </Section>
 
@@ -57,6 +64,8 @@ const answerId = `answer-${code.replace(/\W/g, '')}`;
 
   .q { display: grid; justify-items: end; gap: var(--space-1); margin: 0; }
   .q__label { color: var(--text-soft); }
+  .q :global(.q__photo) { width: 150px; height: auto; border: 6px solid var(--card); border-bottom-width: 18px; box-shadow: var(--shadow-card); rotate: 3deg; }
+  .chat__inner :global(.chat__phone) { justify-self: center; }
   .q__bubble {
     max-width: 92%;
     margin: 0;
@@ -113,6 +122,7 @@ const answerId = `answer-${code.replace(/\W/g, '')}`;
   @media (min-width: 1024px) {
     .chat__inner { grid-template-columns: 5fr 6fr; gap: var(--space-9); }
     .chat--flip .chat__text { order: 2; }
+    .chat--phone .chat__inner { grid-template-columns: 4fr 5fr 3fr; gap: var(--space-7); }
   }
 
   @media (prefers-reduced-motion: no-preference) {

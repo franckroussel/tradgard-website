@@ -1,0 +1,56 @@
+---
+/**
+ * M10: painted plant cards fanned out above the CTA. Mobile: scaled to ≤ 350 px.
+ * Motion: the cards open from a stack into a fan as the band enters.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'fan' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+const n = v.imgs.length;
+---
+<div class="fan" aria-hidden="true">
+  {v.imgs.map((img, i) => (
+    <span class="fan__card" style={`--o: ${i - (n - 1) / 2}`}>
+      <Pic img={img} w={92} sizes="92px" />
+    </span>
+  ))}
+</div>
+
+<style>
+  .fan { position: relative; width: min(100%, 350px); height: 150px; margin: 0 auto var(--space-5); }
+  .fan__card {
+    --r: calc(var(--o) * 9deg);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 80px;
+    margin-left: -40px;
+    overflow: hidden;
+    border: 4px solid var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transform-origin: 50% 140%;
+    rotate: var(--r);
+  }
+  .fan__card :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  @media (min-width: 1024px) {
+    .fan { height: 170px; }
+    .fan__card { width: 92px; margin-left: -46px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fan__card {
+        animation-name: fan-open;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+  @keyframes fan-open { from { rotate: 0deg; } to { rotate: var(--r); } }
+</style>

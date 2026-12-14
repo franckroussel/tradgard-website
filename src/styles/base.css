@@ -185,3 +185,6 @@ p { text-wrap: pretty; }
 }
 
 [hidden] { display: none !important; }
+
+/* A page whose first section is not a hero: its h1 is set at h2 size. */
+.h1-as-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }

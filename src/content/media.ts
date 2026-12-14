@@ -1,0 +1,137 @@
+/**
+ * Every image the pages use, imported once. Alt text is set where an image is
+ * placed (src/content/pages/*.ts); decorative images get alt="".
+ */
+import type { ImageMetadata } from 'astro';
+import type { Img } from './sections';
+
+// Crest (localized: Danish)
+import crestDa from '../assets/img/crest/crest-da.webp';
+// Screens
+import heroPlanteliste from '../assets/img/screens/hero-planteliste.webp';
+import listePlanteliste from '../assets/img/screens/liste-planteliste-hi.webp';
+import phoneTomat from '../assets/img/screens/kal-phone-hero.webp';
+import kalTomat from '../assets/img/screens/kal-kal-tomat.webp';
+import kalTomatHost from '../assets/img/screens/kal-tomat-host.webp';
+import kalDahlia from '../assets/img/screens/kal-drill-down-watering-dahlia.webp';
+import todo from '../assets/img/screens/todo-hero-full.webp';
+import noter from '../assets/img/screens/noter-hero2.webp';
+import bede from '../assets/img/screens/bede-rundbedet.jpg';
+import delFrugtparken from '../assets/img/screens/del-frugtparken.webp';
+import delDahlia from '../assets/img/screens/del-dahlia-journal.webp';
+// Paintings
+import panAgurk from '../assets/img/paintings/pan-agurk.webp';
+import panRidderspore from '../assets/img/paintings/pan-ridderspore.webp';
+import panHortensia from '../assets/img/paintings/pan-hortensia.webp';
+import panKosmos from '../assets/img/paintings/pan-kosmos.webp';
+import bgSolsikke from '../assets/img/paintings/bg-solsikke.webp';
+import haveSolnedgang from '../assets/img/paintings/have-solnedgang.webp';
+import tomatH4 from '../assets/img/paintings/h4-tomat.webp';
+// Mentors
+import grete from '../assets/img/mentors/mentor-grete.webp';
+import bjorn from '../assets/img/mentors/mentor-bjorn.webp';
+import holger from '../assets/img/mentors/mentor-holger.webp';
+import vera from '../assets/img/mentors/mentor-vera.webp';
+import ida from '../assets/img/mentors/mentor-ida.webp';
+// Months
+import jan from '../assets/img/months/jan.webp';
+import feb from '../assets/img/months/feb.webp';
+import mar from '../assets/img/months/mar.webp';
+import apr from '../assets/img/months/apr.webp';
+import maj from '../assets/img/months/maj.webp';
+import jun from '../assets/img/months/jun.webp';
+import jul from '../assets/img/months/jul.webp';
+import aug from '../assets/img/months/aug.webp';
+import sep from '../assets/img/months/sep.webp';
+import okt from '../assets/img/months/okt.webp';
+import nov from '../assets/img/months/nov.webp';
+import dec from '../assets/img/months/dec.webp';
+// Personas
+import avNy from '../assets/img/personas/av-ny.webp';
+import avSeedling from '../assets/img/personas/av-seedling.webp';
+import avFamilie from '../assets/img/personas/av-familie.webp';
+import avFreckledCarrot from '../assets/img/personas/av-freckled-carrot.webp';
+import avElderly from '../assets/img/personas/av-elderly.webp';
+import avBasketGran from '../assets/img/personas/av-basket-gran.webp';
+import avNord from '../assets/img/personas/av-nord.webp';
+import avHarvestSelfie from '../assets/img/personas/av-harvest-selfie.webp';
+import avLush from '../assets/img/personas/av-lush.webp';
+import avFreckledWater from '../assets/img/personas/av-freckled-water.webp';
+import avHerbs from '../assets/img/personas/av-herbs.webp';
+import avBouquet from '../assets/img/personas/av-bouquet.webp';
+// Tag images (painted)
+import tagPlanteliste from '../assets/img/tags/planteliste.jpg';
+import tagKalender from '../assets/img/tags/kalender.jpg';
+import tagHavementor from '../assets/img/tags/havementor.jpg';
+import tagNoter from '../assets/img/tags/noter.jpg';
+import tagBede from '../assets/img/tags/bede.jpg';
+import tagBilleder from '../assets/img/tags/billeder.jpg';
+import tagVenner from '../assets/img/tags/venner.jpg';
+// Painted plants
+import pAert from '../assets/img/plants/p-aert.webp';
+import pAgurk from '../assets/img/plants/p-agurk.webp';
+import pAubergine from '../assets/img/plants/p-aubergine.webp';
+import pBasilikum from '../assets/img/plants/p-basilikum.webp';
+import pBoegehaek from '../assets/img/plants/p-boegehaek.webp';
+import pLavendel from '../assets/img/plants/p-lavendel.webp';
+import pSolsikke from '../assets/img/plants/p-solsikke.webp';
+import pTomat from '../assets/img/plants/p-tomat.webp';
+import pVintergaek from '../assets/img/plants/p-vintergaek.webp';
+import mTimian from '../assets/img/plants/m-timian.webp';
+import mAert from '../assets/img/plants/m-aert.webp';
+import mAeble from '../assets/img/plants/m-aeble.webp';
+import pkTomat from '../assets/img/plants/pk-tomat.webp';
+import pkAert from '../assets/img/plants/pk-aert.webp';
+import pkSyren from '../assets/img/plants/pk-syren.webp';
+import pkTulipan from '../assets/img/plants/pk-tulipan.webp';
+import tomater from '../assets/img/plants/tomater.jpg';
+import jordbaer from '../assets/img/plants/jordbaer.jpg';
+import graeskar from '../assets/img/plants/graeskar.jpg';
+// Photos
+import buket from '../assets/img/photos/buket.webp';
+import c06 from '../assets/img/photos/c-06.webp';
+import c13 from '../assets/img/photos/c-13.webp';
+import c14 from '../assets/img/photos/c-14.webp';
+import c21 from '../assets/img/photos/c-21.webp';
+import c27 from '../assets/img/photos/c-27.webp';
+import fCafe from '../assets/img/photos/f-cafe.webp';
+import fCognac from '../assets/img/photos/f-cognac.webp';
+import fCopperboy from '../assets/img/photos/f-copperboy.webp';
+import fLou from '../assets/img/photos/f-lou.webp';
+import fSommerfloks from '../assets/img/photos/f-sommerfloks.webp';
+import fWizard from '../assets/img/photos/f-wizard.webp';
+
+export const img = {
+  crestDa,
+  heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia,
+  panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, tomatH4,
+  grete, bjorn, holger, vera, ida,
+  jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
+  avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet,
+  tagPlanteliste, tagKalender, tagHavementor, tagNoter, tagBede, tagBilleder, tagVenner,
+  pAert, pAgurk, pAubergine, pBasilikum, pBoegehaek, pLavendel, pSolsikke, pTomat, pVintergaek, mTimian, mAert, mAeble,
+  pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar,
+  buket, c06, c13, c14, c21, c27, fCafe, fCognac, fCopperboy, fLou, fSommerfloks, fWizard,
+} satisfies Record<string, ImageMetadata>;
+
+/** A decorative image: it adds nothing a screen reader user would miss. */
+export const deco = (src: ImageMetadata): Img => ({ src, alt: '' });
+
+/** The Danish crest, as the spec allows: localized, upright. */
+export const crest: Img = { src: crestDa, alt: 'Trädgård Danmark-våbenskjoldet' };
+
+export const mentors = {
+  grete: { name: 'Grete', img: grete },
+  bjorn: { name: 'Bjørn', img: bjorn },
+  holger: { name: 'Holger', img: holger },
+  vera: { name: 'Vera', img: vera },
+  ida: { name: 'Ida', img: ida },
+};
+
+export const months = [
+  ['Jan', jan], ['Feb', feb], ['Mar', mar], ['Apr', apr], ['Maj', maj], ['Jun', jun],
+  ['Jul', jul], ['Aug', aug], ['Sep', sep], ['Okt', okt], ['Nov', nov], ['Dec', dec],
+].map(([label, src]) => ({ label: label as string, img: deco(src as ImageMetadata) }));
+
+/** The five mentor tags (H8, M1b). */
+export const mentorTags = Object.values(mentors).map((m) => ({ label: m.name, img: deco(m.img) }));

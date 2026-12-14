@@ -15,7 +15,8 @@ const TEXT_SELECTORS = [
 
 async function overlaps(page: Page) {
   return page.evaluate((sel) => {
-    const els = [...document.querySelectorAll<HTMLElement>(sel)];
+    // Decorative visuals (aria-hidden: the tilted plant wall, stacked plant cards) are art, not text to read
+    const els = [...document.querySelectorAll<HTMLElement>(sel)].filter((el) => !el.closest('[aria-hidden="true"]'));
     const visible = (el: HTMLElement) => {
       const r = el.getBoundingClientRect();
       // ignore nav links scrolled out of the sideways nav
@@ -76,7 +77,7 @@ for (const width of widths) {
 
       // Active nav link is marked and in view (the patterns page is not in the nav)
       const active = page.locator('.nav__link[aria-current="page"]');
-      if (route.slug === 'patterns') return void (await page.screenshot({ path: `${SHOT_DIR}/step-2/${route.slug}-${width}.png`, fullPage: true }));
+      if (route.slug === 'patterns') return void (await page.screenshot({ path: `${SHOT_DIR}/step-3/${route.slug}-${width}.png`, fullPage: true }));
       await expect(active).toHaveCount(1);
       const inView = await active.evaluate((el) => {
         const r = el.getBoundingClientRect();
@@ -99,7 +100,7 @@ for (const width of widths) {
       );
       expect(small, 'links under 44 px').toEqual([]);
 
-      await page.screenshot({ path: `${SHOT_DIR}/step-1/${route.slug}-${width}.png`, fullPage: true, animations: 'disabled' });
+      await page.screenshot({ path: `${SHOT_DIR}/step-3/${route.slug}-${width}.png`, fullPage: true, animations: 'disabled' });
     });
   }
 }

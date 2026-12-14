@@ -1,0 +1,30 @@
+---
+/** One photo in a white print border, tilted; it straightens a little as you scroll. */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'photo' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<figure class="photo">
+  <Pic img={v.img} w={480} sizes="(min-width: 1024px) 480px, 90vw" />
+</figure>
+
+<style>
+  .photo { width: min(100%, 480px); margin: 0 auto; padding: var(--space-3); background: var(--card); box-shadow: var(--shadow-float); rotate: -2deg; }
+  .photo :global(img) { width: 100%; height: auto; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo {
+        animation-name: photo-settle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+  @keyframes photo-settle { from { rotate: 5deg; translate: 0 40px; } to { rotate: -2deg; translate: 0 0; } }
+</style>

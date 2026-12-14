@@ -1,0 +1,35 @@
+---
+/** Renders a section's one visual by kind. See `Visual` in src/content/sections.ts. */
+import type { Visual } from '../../content/sections';
+import DeviceVisual from './DeviceVisual.astro';
+import Devices from './Devices.astro';
+import Typing from './Typing.astro';
+import Lines from './Lines.astro';
+import Bubbles from './Bubbles.astro';
+import Flow from './Flow.astro';
+import Polaroids from './Polaroids.astro';
+import Photo from './Photo.astro';
+import Years from './Years.astro';
+import MonthNames from './MonthNames.astro';
+import Collage from './Collage.astro';
+import Wall from './Wall.astro';
+import People from './People.astro';
+import Fan from './Fan.astro';
+
+interface Props { visual: Visual; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
+const { visual: v, sizes, eager, motion } = Astro.props;
+---
+{v.kind === 'device' && <DeviceVisual v={v} sizes={sizes} eager={eager} motion={motion} />}
+{v.kind === 'devices' && <Devices v={v} />}
+{v.kind === 'typing' && <Typing v={v} />}
+{v.kind === 'lines' && <Lines v={v} />}
+{v.kind === 'bubbles' && <Bubbles v={v} />}
+{v.kind === 'flow' && <Flow v={v} />}
+{v.kind === 'polaroids' && <Polaroids v={v} />}
+{v.kind === 'photo' && <Photo v={v} />}
+{v.kind === 'years' && <Years v={v} />}
+{v.kind === 'monthnames' && <MonthNames v={v} />}
+{v.kind === 'collage' && <Collage v={v} />}
+{v.kind === 'wall' && <Wall v={v} />}
+{v.kind === 'people' && <People v={v} />}
+{v.kind === 'fan' && <Fan v={v} />}
