@@ -10,14 +10,17 @@ import type { Visual } from '../../content/sections';
 type V = Extract<Visual, { kind: 'people' }>;
 interface Props { v: V }
 const { v } = Astro.props;
+const style = v.style ?? 'round';
+const tilt = [-3, 3, -2, 4, -3, 2];
 ---
-<ul class:list={['people', v.items.length > 4 && 'people--many']} role="list">
+<ul class:list={['people', `people--${style}`, v.items.length > 4 && 'people--many']} role="list">
   {v.items.map((p, i) => (
-    <li class="person" style={`--i: ${i}`}>
+    <li class="person" style={`--i: ${i}; --r: ${tilt[i % tilt.length]}deg`}>
       <span class="person__photo">
         <Pic img={p.img} w={180} sizes="(min-width: 1024px) 180px, 140px" />
         {p.badge && <span class:list={['person__badge', p.badge === 'Gartner' && 'person__badge--dark']}>{p.badge}</span>}
       </span>
+      {style === 'cards' && p.name && <span class="person__initial" aria-hidden="true">{p.name.charAt(0)}</span>}
       {p.name && <span class="person__name">{p.name}</span>}
       {p.place && <span class="person__place small">{p.place}</span>}
     </li>
@@ -47,12 +50,35 @@ const { v } = Astro.props;
   .person__name { margin-top: var(--space-3); color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-lead); }
   .person__place { color: var(--text-soft); }
 
+  /* ---------- Round 2 (canvas) ---------- */
+  .people--tilted .person__name { margin-top: var(--space-2); color: var(--hand-ink); font-family: var(--font-hand); font-size: var(--fs-caption-hand); }
+  @media (min-width: 1024px) {
+    /* B1 share: tilted portrait prints with a handwritten name */
+    .people--tilted { gap: var(--space-6); max-width: 600px; margin-inline: auto; }
+    .people--tilted .person { rotate: var(--r); }
+    .people--tilted .person:nth-child(even) { margin-top: var(--space-6); }
+    .people--tilted .person__photo { width: 100%; }
+    .people--tilted .person__photo :global(img) { aspect-ratio: 6 / 7; border: 0; border-radius: 6px; }
+  }
+  /* D2: member cards — photo with badge, initial, name and garden */
+  .people--cards { gap: var(--space-5); }
+  .people--cards .person { position: relative; justify-items: start; gap: 0; padding: var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-float); text-align: left; rotate: var(--r); }
+  .people--cards .person__photo { width: 100%; }
+  .people--cards .person__photo :global(img) { aspect-ratio: 23 / 20; border: 0; border-radius: var(--radius-card-sm); object-position: 50% 25%; box-shadow: none; }
+  .people--cards .person__badge { left: auto; right: var(--space-2); top: var(--space-2); bottom: auto; translate: none; background: var(--green); color: var(--on-dark-head); }
+  .people--cards .person__badge--dark { background: var(--clay); }
+  .people--cards .person__initial { display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 var(--space-3); border-radius: 50%; background: var(--sand); box-shadow: 0 0 0 4px var(--card); color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-lead); position: relative; }
+  .people--cards .person__name { margin: var(--space-2) var(--space-2) 0; font-weight: 600; }
+  .people--cards .person__place { margin-inline: var(--space-2); }
+
   @media (min-width: 768px) {
     .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .people--many { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
     .person__photo { width: 150px; max-width: 100%; }
+    .people--cards { gap: var(--space-6); max-width: 800px; margin-inline: auto; }
+    .people--cards .person__photo { width: 100%; }
   }
 
   @supports (animation-timeline: view()) {

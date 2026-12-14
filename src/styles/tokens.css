@@ -186,6 +186,31 @@
   --fs-kicker: clamp(34px, calc(34px + 18 * (100vw - 768px) / 256), 52px);
   --kicker-on-dark: #e0b48a;        /* warm clay that reads on forest (canvas H7) */
   --crest-mobile: 72px;
+  --wall-h: 400px;
+  --wall-card-w: 190px;
+  --phone-w: 300px;
+  --collage-band-h: 260px;
+  --hero-collage-h: 720px;
+  --print: #ffffff;                 /* polaroid paper (canvas) */
+  --hand-ink: #5e4a2e;
+  --peg: #b6a58a;
+  --note-clay: #8a5022;
+  --fs-caption-hand: 20px;
+  --fs-note-hand: 26px;
+  --fs-h2-photo: clamp(44px, 5.4vw, 78px);
+  --pl-h: 440px;
+  --pl-mob-max: 460px;
+  --pl-ropes-w: 680px;
+  --pl-scatter-w: 600px;
+  --pl-scatter-h: 440px;
+  --bq-w: 600px;
+  --split-full-h: 720px;
+  --years-w: 620px;
+  --stripe-a: #ecebe6;
+  --stripe-b: #e4e2db;
+  --shadow-drop: 0 30px 34px rgba(31, 58, 46, 0.38);
+  --month-ghost: rgba(47, 107, 79, 0.2);   /* M7 month column (canvas) */
+  --fs-month-ghost: 40px;
   --hero-shot-w: 600px;
   --bleed-tablet-w: 760px;
   --circle-ring: rgba(251, 247, 236, 0.9);

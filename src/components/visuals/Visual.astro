@@ -15,6 +15,7 @@ import Collage from './Collage.astro';
 import Wall from './Wall.astro';
 import People from './People.astro';
 import Fan from './Fan.astro';
+import Bouquet from './Bouquet.astro';
 
 interface Props { visual: Visual; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
 const { visual: v, sizes, eager, motion } = Astro.props;
@@ -33,3 +34,4 @@ const { visual: v, sizes, eager, motion } = Astro.props;
 {v.kind === 'wall' && <Wall v={v} />}
 {v.kind === 'people' && <People v={v} />}
 {v.kind === 'fan' && <Fan v={v} />}
+{v.kind === 'bouquet' && <Bouquet v={v} />}

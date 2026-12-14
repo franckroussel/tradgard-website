@@ -80,12 +80,13 @@ export const page: Page = {
           { lead: 'Plantetips', text: 'Afstand, dybde, timing og typiske faldgruber — før spaden rammer jorden.' },
         ],
         paintings: [deco(img.panAgurk), deco(img.panRidderspore), deco(img.panHortensia)],
+        // Franck, round 2: a phone whose screen changes as you scroll, like H5b. Placeholder screens until his new ones.
         card: {
-          kind: 'plant',
-          cards: [
-            { name: 'Agurk', latin: 'Cucumis sativus', facts: [['Lys', 'Fuld sol'], ['Vand', 'Jævnt, ved roden'], ['Plant ud', 'Efter sidste frost'], ['Oprindelse', 'Foden af Himalaya']] },
-            { name: 'Ridderspore', latin: 'Delphinium elatum', facts: [['Lys', 'Sol'], ['Vand', 'Rigeligt i vækst'], ['Plant ud', 'Forår'], ['Oprindelse', 'Europa og Asien']] },
-            { name: 'Hortensia', latin: 'Hydrangea macrophylla', facts: [['Lys', 'Halvskygge'], ['Vand', 'Altid fugtig jord'], ['Plant ud', 'Forår eller efterår'], ['Oprindelse', 'Japan']] },
+          kind: 'screens',
+          imgs: [
+            { src: img.faktaTomat, alt: 'Plantekortet for tomat: sådybde, såning, plantning, blomstring, høst og korte tips' },
+            { src: img.faktaGrid, alt: 'Plantekortets fakta: lys, højde, vand, jord, planteafstand og blomstring' },
+            { src: img.guideTomat, alt: 'Guide til at så tomater på friland, med tidslinje over året' },
           ],
         },
       },
@@ -162,6 +163,18 @@ export const page: Page = {
       },
     },
     {
+      type: 'S9', code: 'H9',
+      slots: {
+        theme: 'forest',
+        // Franck, round 2: new quote; moved up before H7; the painting fades to another as you scroll
+        statement: 'Skab noget smukt.',
+        photos: [
+          { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
+          { src: img.panKosmos, alt: 'Malet bed med kosmos i blomst' },
+        ],
+      },
+    },
+    {
       type: 'S9', code: 'H7',
       slots: {
         theme: 'forest',
@@ -183,30 +196,6 @@ export const page: Page = {
         // Order: Grete, Bjørn, Holger, Vera, Ida.
         tags: mentorTags(['Husker alt om din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),
         mobileList: true,
-      },
-    },
-    {
-      type: 'S9', code: 'H9',
-      slots: {
-        theme: 'forest',
-        statement: 'Skab en have, der gør dig glad og stolt.',
-        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
-      },
-    },
-    {
-      type: 'S7', code: 'H10',
-      slots: {
-        variant: 'tiers',
-        eyebrow: 'Bliv en del af selskabet',
-        h2: 'Trädgård er gratis. The Society of Great Gardens koster 69 kr./år.',
-        lead: 'Din have holder længere end din telefon. Dine havenoter bør gøre det samme.',
-        crest,
-        cards: [
-          { h3: 'Trädgård · Aspirant, gratis for altid', text: 'Planteliste, plantekort, havekalender, månedens gøremål, dine bede — og din egen AI forbundet.' },
-          { h3: 'The Society of Great Gardens · Gartner, 69 kr./år inkl. moms', text: 'Støt bevægelsen. Få personlige noter, op til 10.000 billeder, arkiverede bedplaner, AI-tilbageskrivning og dit medlemsvåbenskjold.', dark: true },
-        ],
-        cta: site.cta,
-        fine: 'Dine data forbliver dine. Eksportér alt gratis — altid.',
       },
     },
   ],

@@ -15,8 +15,8 @@ const { v } = Astro.props;
   <div class="wall__tilt">
     {v.rows.map((row, r) => (
       <ul class="wall__row" role="list" style={`--dir: ${r % 2 === 0 ? -1 : 1}`}>
-        {row.map((card) => (
-          <li class="wall__card">
+        {[...row, ...row].map((card, c) => (
+          <li class:list={['wall__card', c >= row.length && 'wall__card--repeat']}>
             <Pic img={card.img} w={210} sizes="(min-width: 1024px) 210px, 132px" />
             <span class="wall__label">{card.label}</span>
           </li>
@@ -53,13 +53,17 @@ const { v } = Astro.props;
     font-weight: 600;
   }
 
+  .wall__card--repeat { display: none; }
+
   @media (min-width: 1024px) {
-    /* Desktop: a cropped band of the wall, tilted */
-    .wall { display: grid; align-content: center; height: 340px; margin-inline: 0; overflow: clip; }
-    .wall__tilt { width: 150%; margin-left: -25%; rotate: -6deg; }
+    /* Desktop: a cropped band of the wall, tilted, running edge to edge (Franck, round 2) */
+    .wall { display: grid; align-content: center; width: 100vw; height: var(--wall-h); margin-inline: calc(50% - 50vw); overflow: clip; }
+    .wall__tilt { width: 160%; margin-left: -30%; rotate: -4deg; }
     .wall__row:nth-child(3) { display: flex; }
     .wall__row { justify-content: center; padding: 0; }
-    .wall__card { width: 150px; }
+    .wall__card { width: var(--wall-card-w); }
+    .wall__card :global(img) { aspect-ratio: 1; }
+    .wall__card--repeat { display: block; }
   }
 
   @supports (animation-timeline: view()) {

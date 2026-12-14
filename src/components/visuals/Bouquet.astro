@@ -1,0 +1,61 @@
+---
+/**
+ * B1 Buketter (round 2, from the V4 canvas): the bouquet photo with a tilted
+ * "I buketten" card listing the plants in it. Motion: the card slides up onto
+ * the photo as the section crosses the screen.
+ */
+import Pic from '../ui/Pic.astro';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'bouquet' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<div class="bq">
+  <Pic img={v.photo} w={470} sizes="(min-width: 1024px) 470px, 80vw" class="bq__photo" />
+  <div class="bq__card">
+    <p class="bq__title hand">{v.title}</p>
+    <ul class="bq__list" role="list">
+      {v.items.map((it) => (
+        <li><Pic img={{ src: it.img.src, alt: '' }} w={32} class="bq__thumb" /><span>{it.label}</span></li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .bq { position: relative; width: min(100%, var(--bq-w)); margin-inline: auto; padding-bottom: var(--space-9); }
+  .bq :global(.bq__photo) { display: block; width: 80%; height: auto; filter: drop-shadow(var(--shadow-drop)); }
+  .bq__card {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(62%, 250px);
+    padding: var(--space-4) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-float);
+    rotate: 4deg;
+  }
+  .bq__title { margin: 0 0 var(--space-1); color: var(--green); font-size: var(--fs-h3); line-height: 1.1; }
+  .bq__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .bq__list li { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); font-size: var(--fs-small); font-weight: 600; }
+  .bq :global(.bq__thumb) { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+
+  @media (min-width: 1024px) {
+    .bq { height: 470px; padding-bottom: 0; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bq__card {
+        animation-name: bq-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+  @keyframes bq-in { from { translate: 0 60px; rotate: 10deg; } to { translate: 0 0; rotate: 4deg; } }
+</style>

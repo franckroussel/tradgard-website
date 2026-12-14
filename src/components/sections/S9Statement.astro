@@ -10,14 +10,15 @@ import type { S9Statement } from '../../content/sections';
 
 interface Props { code: string; slots: S9Statement }
 const { code, slots } = Astro.props;
-const { eyebrow, statement, line, kicker, theme, circles, photo, lineStyle, roundels } = slots;
+const { eyebrow, statement, line, kicker, theme, circles, photo, photos: photoList, lineStyle, roundels } = slots;
+const photos = photoList ?? (photo ? [photo] : []);
 const short = statement.length <= 26;
 ---
-<Section code={code} type="S9" background="none" pad={false} class:list={['stmt', short && 'stmt--short', photo && 'stmt--photo']} data-theme={theme}>
+<Section code={code} type="S9" background="none" pad={false} class:list={['stmt', short && 'stmt--short', photos.length > 0 && 'stmt--photo', photos.length > 1 && 'stmt--fade']} data-theme={theme}>
   <div class:list={['stmt__panel', `bg-${theme}`]}>
-    {photo && (
+    {photos.length > 0 && (
       <div class="stmt__photo">
-        <Pic img={photo} w={1440} sizes="100vw" class="stmt__photo-img" />
+        {photos.map((p, i) => <Pic img={p} w={1440} sizes="100vw" class:list={['stmt__photo-img', i > 0 && 'stmt__photo-img--next']} />)}
       </div>
     )}
     {circles && (
@@ -59,6 +60,7 @@ const short = statement.length <= 26;
   /* H9: a full-bleed painting, the statement bottom-left on a soft dark scrim */
   .stmt__photo { position: absolute; inset: 0; overflow: hidden; }
   .stmt__photo :global(.stmt__photo-img) { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+  .stmt__photo :global(.stmt__photo-img--next) { opacity: 0; }
   .stmt__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--forest) 0%, transparent 60%); }
   .stmt--photo .stmt__panel { display: grid; align-items: end; aspect-ratio: 4 / 5; max-height: 100svh; }
   .stmt--photo .stmt__inner { justify-items: start; text-align: left; }
@@ -107,7 +109,7 @@ const short = statement.length <= 26;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: view();
-        animation-range: entry 90% cover 55%;
+        animation-range: entry 100% cover 25%;
       }
       .stmt__photo :global(.stmt__photo-img) {
         animation-name: stmt-parallax;
@@ -115,6 +117,11 @@ const short = statement.length <= 26;
         animation-fill-mode: both;
         animation-timeline: view();
         animation-range: cover 0% cover 100%;
+      }
+      /* H9: the second painting fades in over the first as the section crosses the screen */
+      .stmt__photo :global(.stmt__photo-img--next) {
+        animation-name: stmt-parallax, stmt-fade;
+        animation-range: cover 0% cover 100%, cover 35% cover 60%;
       }
       .stmt__circles {
         animation-name: stmt-circles;
@@ -130,6 +137,7 @@ const short = statement.length <= 26;
     to { clip-path: inset(0 0 0 0 round 0); }
   }
   @keyframes stmt-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes stmt-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes stmt-parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
   @keyframes stmt-circles { from { scale: 0.9; rotate: -6deg; } to { scale: 1.06; rotate: 6deg; } }
 </style>

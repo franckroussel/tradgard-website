@@ -19,6 +19,9 @@ import noter from '../assets/img/screens/noter-hero2.webp';
 import bede from '../assets/img/screens/bede-rundbedet.jpg';
 import delFrugtparken from '../assets/img/screens/del-frugtparken.webp';
 import delDahlia from '../assets/img/screens/del-dahlia-journal.webp';
+import faktaTomat from '../assets/img/screens/fakta-tomat.webp';
+import faktaGrid from '../assets/img/screens/fakta-grid.webp';
+import guideTomat from '../assets/img/screens/guide-tomat-spiring.webp';
 // Paintings
 import panAgurk from '../assets/img/paintings/pan-agurk.webp';
 import panRidderspore from '../assets/img/paintings/pan-ridderspore.webp';
@@ -32,6 +35,11 @@ import cDahlia from '../assets/img/paintings/c-dahlia.jpg';
 import cRose from '../assets/img/paintings/c-rose.jpg';
 import cKrokus from '../assets/img/paintings/c-krokus.jpg';
 import cLavendel from '../assets/img/paintings/c-lavendel.jpg';
+import bgFloks from '../assets/img/paintings/bg-floks.webp';
+import bgPaeon from '../assets/img/paintings/bg-paeon.webp';
+import bgGraeskar from '../assets/img/paintings/bg-graeskar.webp';
+import bgRoser from '../assets/img/paintings/bg-roser.webp';
+import bgDrivhusM7b from '../assets/img/paintings/bg-drivhus-m7b.webp';
 // Mentors
 import grete from '../assets/img/mentors/mentor-grete.webp';
 import bjorn from '../assets/img/mentors/mentor-bjorn.webp';
@@ -92,8 +100,12 @@ import pkTulipan from '../assets/img/plants/pk-tulipan.webp';
 import tomater from '../assets/img/plants/tomater.jpg';
 import jordbaer from '../assets/img/plants/jordbaer.jpg';
 import graeskar from '../assets/img/plants/graeskar.jpg';
+import tZinnia from '../assets/img/plants/t-zinnia.jpg';
+import tCosmos from '../assets/img/plants/t-cosmos.jpg';
 // Photos
 import buket from '../assets/img/photos/buket.webp';
+import buketCut from '../assets/img/photos/buket-cut.webp';
+import b1Collage from '../assets/img/photos/b1-collage.webp';
 import c06 from '../assets/img/photos/c-06.webp';
 import c13 from '../assets/img/photos/c-13.webp';
 import c14 from '../assets/img/photos/c-14.webp';
@@ -108,15 +120,16 @@ import fWizard from '../assets/img/photos/f-wizard.webp';
 
 export const img = {
   crestDa,
-  heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia,
+  heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia, faktaTomat, faktaGrid, guideTomat,
   panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
+  bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b,
   grete, bjorn, holger, vera, ida,
   jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
   avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet,
   tagPlanteliste, tagKalender, tagHavementor, tagNoter, tagBede, tagBilleder, tagVenner,
   pAert, pAgurk, pAubergine, pBasilikum, pBoegehaek, pLavendel, pSolsikke, pTomat, pVintergaek, mTimian, mAert, mAeble,
-  pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar,
-  buket, c06, c13, c14, c21, c27, fCafe, fCognac, fCopperboy, fLou, fSommerfloks, fWizard,
+  pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar, tZinnia, tCosmos,
+  buket, buketCut, b1Collage, c06, c13, c14, c21, c27, fCafe, fCognac, fCopperboy, fLou, fSommerfloks, fWizard,
 } satisfies Record<string, ImageMetadata>;
 
 /** A decorative image: it adds nothing a screen reader user would miss. */
