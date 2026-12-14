@@ -1,0 +1,10 @@
+# Netlify builds a live preview of the site:
+# - main            -> the site's stable URL
+# - every pull request (stacked ones too) -> its own Deploy Preview URL
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node >= 22.23.4
+  NODE_VERSION = "22"
