@@ -117,10 +117,35 @@ function readMore() {
   });
 }
 
+/** Hang-tag detail: clicking a tag reveals its short description underneath. */
+function tagDetails() {
+  document.querySelectorAll<HTMLElement>('.tags').forEach((section) => {
+    const panel = section.querySelector<HTMLElement>('[data-tag-panel]');
+    const text = section.querySelector<HTMLElement>('[data-tag-text]');
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-tag-detail]')];
+    if (!panel || !text || !buttons.length) return;
+    buttons.forEach((btn) => {
+      on(btn, 'click', () => {
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        if (active) {
+          panel.hidden = true;
+          text.textContent = '';
+          return;
+        }
+        btn.setAttribute('aria-pressed', 'true');
+        text.textContent = btn.dataset.tagDetail ?? '';
+        panel.hidden = false;
+      });
+    });
+  });
+}
+
 function init() {
   cleanups.forEach((fn) => fn());
   cleanups = [];
   readMore();
+  tagDetails();
   if (reduce()) return;
   swing();
   typing();

@@ -4,7 +4,6 @@
  * the V4 canvas (not V5 copy); they are aria-hidden.
  */
 import type { Page } from '../sections';
-import { site } from '../site';
 import { img, deco, crest, months, mentorTags } from '../media';
 
 export const page: Page = {
@@ -16,8 +15,7 @@ export const page: Page = {
         theme: 'mint',
         crest,
         h1: 'Din personlige',
-        h1Cycle: ['haveliste.', 'havekalender.', 'havementor.'],
-        cta: site.cta,
+        h1Cycle: ['planteliste.', 'havekalender.', 'havementor.', 'Gratis.'],
         visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med et blomstrende ferskentræ og genveje til Min have, 88 Billeder og Gartneren' } },
       },
     },
@@ -26,13 +24,13 @@ export const page: Page = {
       slots: {
         variant: 'index',
         tags: [
-          { label: 'Planteliste', img: deco(img.tagPlanteliste), href: '#h2' },
-          { label: 'Kalender', img: deco(img.tagKalender), href: '#h5a' },
-          { label: 'Noter', img: deco(img.tagNoter), href: '/mentor#m7' },
-          { label: 'Bede', img: deco(img.tagBede), href: '/mentor#m7b' },
-          { label: 'Billeder', img: deco(img.tagBilleder), href: '/billeder' },
-          { label: 'Mentor', img: deco(img.tagHavementor), href: '#h8' },
-          { label: 'Venner', img: deco(img.tagVenner), href: '/deling' },
+          { label: 'Planteliste', img: deco(img.tagPlanteliste), detail: 'Ét samlet overblik over alle dine planter og sorter — med billeder, kalender og pasning.' },
+          { label: 'Kalender', img: deco(img.tagKalender), detail: 'Såning, plantning, beskæring, blomstring og høst tilpasset dine lokale frostdatoer.' },
+          { label: 'Noter', img: deco(img.tagNoter), detail: 'Gem korte observationer med foto og dato på den enkelte plante og find dem altid igen.' },
+          { label: 'Bede', img: deco(img.tagBede), detail: 'Tegn dine bede med mål og solforhold, og se hvilke planter der står hvor.' },
+          { label: 'Billeder', img: deco(img.tagBilleder), detail: 'Dine havebilleder knyttet direkte til plante, bed og dato — slut med at scrolle kamerarullen.' },
+          { label: 'Mentor', img: deco(img.tagHavementor), detail: 'Forbind din foretrukne AI til din have og få konkrete svar ud fra dine egne planter.' },
+          { label: 'Venner', img: deco(img.tagVenner), detail: 'Del din have, dine billeder og små sæsonkonkurrencer i en lille, privat kreds.' },
         ],
       },
     },

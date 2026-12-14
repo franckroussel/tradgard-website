@@ -81,7 +81,7 @@ export interface S4Strip {
   /** Points in three or four columns on desktop (D2, B1 share). */
   columns?: 3 | 4;
 }
-export interface HangTag { label: string; line?: string; img: Img; href?: string }
+export interface HangTag { label: string; line?: string; detail?: string; img: Img; href?: string }
 export interface S5HangTags {
   heading?: string; sub?: string; line?: string; link?: Link; tags: HangTag[];
   /** index: rope + scroll row on mobile. grid: benefit string, 2-column grid on mobile. */
