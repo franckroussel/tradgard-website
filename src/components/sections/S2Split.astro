@@ -59,6 +59,7 @@ const bleed = visual.kind === 'device' && visual.bleed;
   @media (min-width: 1024px) {
     .split--full .split__backdrop::after { background: linear-gradient(270deg, var(--scrim-paper) 0%, var(--scrim-paper) 38%, var(--scrim-paper-0) 62%); }
     .split--full:not(.split--flip) .split__backdrop::after { background: linear-gradient(90deg, var(--scrim-paper) 0%, var(--scrim-paper) 38%, var(--scrim-paper-0) 62%); }
+    .split--full:not(.split--photo) .split__text { padding: var(--space-6); border-radius: var(--radius-card); background: var(--scrim-paper); box-shadow: var(--shadow-card); }
     .split--photo { min-height: var(--split-full-h); display: grid; align-items: center; }
     /* Photo sections (B1): a narrow text column with a big headline, the prints get the room */
     .split--photo .split__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }

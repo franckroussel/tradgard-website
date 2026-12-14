@@ -21,10 +21,10 @@ export const page: Page = {
           kind: 'people',
           style: 'cards',
           items: [
-            { img: deco(img.avLush), badge: 'Gartner', name: 'Mette', place: 'Haven i Gudhjem' },
-            { img: deco(img.avFreckledCarrot), badge: 'Aspirant', name: 'Jonas', place: 'Kolonihaven' },
-            { img: deco(img.avHarvestSelfie), badge: 'Gartner', name: 'Ane & Per', place: 'Frugtparken' },
-            { img: deco(img.avElderly), badge: 'Aspirant', name: 'Lis', place: 'Altanen' },
+            { img: deco(img.avLush), name: 'Mette', place: 'Haven i Gudhjem' },
+            { img: deco(img.avFreckledCarrot), name: 'Jonas', place: 'Kolonihaven' },
+            { img: deco(img.avHarvestSelfie), name: 'Ane & Per', place: 'Frugtparken' },
+            { img: deco(img.avElderly), name: 'Lis', place: 'Altanen' },
           ],
         },
         points: [

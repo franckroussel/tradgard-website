@@ -196,7 +196,7 @@
   --fs-kicker: clamp(34px, calc(34px + 18 * (100vw - 768px) / 256), 52px);
   --kicker-on-dark: #e0b48a;        /* warm clay that reads on forest (canvas H7) */
   --crest-mobile: 72px;
-  --wall-h: 400px;
+  --wall-pad-y: calc(var(--space-5) + 3.5vw);
   --wall-card-w: 190px;
   --phone-w: 300px;
   --collage-band-h: 260px;

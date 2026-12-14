@@ -73,7 +73,7 @@ export const page: Page = {
     }),
     ...persona({
       code: 'W3', id: 'familie', portrait: img.avFreckledCarrot,
-      quote: 'Jeg elsker at få jord under neglene. Jeg gider bare ikke lave lektier i haven.',
+      quote: 'Jeg elsker at få jord under neglene. Men jeg har ikke tid til at skulle studere havevidenskab for at komme igang. Vi har allerede lektier nok for i familien.',
       name: 'Den travle familiehave',
       subline: 'Brug tiden i haven i stedet for at planlægge den.',
       intro: 'Du elsker at få jord under neglene. Det er researchen og projektstyringen oven i arbejde, børn og weekendfødselsdage, der tager lysten.',

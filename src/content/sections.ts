@@ -51,7 +51,7 @@ export type PaintingCard =
   | { kind: 'game'; img: Img; title: string; name: string; meta: string; standingsLabel: string; standings: [string, string][]; note: string };
 
 export interface S1Hero {
-  eyebrow?: string; h1: string; lead?: string; cta?: Link; secondary?: Link;
+  eyebrow?: string; h1: string; h1Cycle?: string[]; lead?: string; cta?: Link; secondary?: Link;
   crest?: Img; visual: Visual;
   /** mint/forest: text left, visual right. paper: centred text card over a collage. */
   theme: 'mint' | 'forest' | 'paper';
