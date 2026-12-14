@@ -68,6 +68,7 @@
   --hdr-top: 51px;
   --hdr-nav: 44px;
   --hdr-top-compact: 44px;
+  --actions-w: 230px;  /* room the compact menu leaves for Opret din have + Log ind */
   --logo-ink: #3d4a43;  /* the app's wordmark slate */
   --logo-soft: #77827c;
 
@@ -140,6 +141,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);  /* calm ease-out */
   --dur-micro: 200ms;
   --dur-page: 250ms;
+  --dur-header: 420ms;  /* the header easing between full and compact */
   --dur-crossfade: 1.2s;
   --dur-sway: 4.8s;
   --dur-portrait-cycle: 36s;
