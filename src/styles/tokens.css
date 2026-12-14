@@ -61,7 +61,10 @@
   --fs-button: 16px;
   --fs-button-sm: 14px;
   --fs-nav: 15px;
-  --fs-logo: clamp(14px, calc(14px + 2 * (100vw - 768px) / 256), 16px);
+  --fs-logo: clamp(17px, calc(17px + 7 * (100vw - 768px) / 672), 24px);
+  --fs-logo-small: 0.68em;
+  --logo-ink: #3d4a43;  /* the app's wordmark slate */
+  --logo-soft: #77827c;
 
   --lh-display: 1;
   --lh-h2: 1.05;

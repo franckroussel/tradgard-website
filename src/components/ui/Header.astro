@@ -2,15 +2,15 @@
 import { site } from '../../content/site';
 import { normalisePath } from '../../content/path';
 import Button from './Button.astro';
+import Wordmark from './Wordmark.astro';
 
 const path = normalisePath(Astro.url.pathname);
 const isActive = (href: string) => href === path;
 ---
 <header class="site-header" transition:name="site-header" transition:animate="none">
   <div class="site-header__bar container">
-    <a class="logo tap-area" href="/">
-      <span>{site.logo[0]}</span>
-      <span>{site.logo[1]}</span>
+    <a class="logo tap-area" href="/" aria-label={site.logo.join(' ')}>
+      <Wordmark />
     </a>
 
     <nav class="nav" aria-label={site.navLabel} data-nav>
@@ -86,11 +86,11 @@ const isActive = (href: string) => href === path;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    color: var(--ink);
+    color: var(--logo-ink);
     font-family: var(--font-serif);
     font-size: var(--fs-logo);
     font-weight: 600;
-    line-height: 1.05;
+    line-height: 1.02;
     letter-spacing: -0.01em;
     text-decoration: none;
     white-space: nowrap;
@@ -175,28 +175,31 @@ const isActive = (href: string) => href === path;
     .nav__link::after { transition: transform var(--dur-micro) var(--ease-out); }
   }
 
-  /* Tablet: nav row centred, no scroll needed */
+  /* Tablet and up: a taller, permanent two-tier bar — wordmark left, actions right,
+     menu centred on its own row under a hairline, so nothing is squeezed at any width */
   @media (min-width: 768px) {
-    .site-header__bar { row-gap: 0; }
+    .site-header__bar {
+      row-gap: 0;
+      padding-top: var(--space-3);
+    }
+    .actions { gap: var(--space-4); }
     .nav {
       margin-inline: 0;
+      margin-top: var(--space-3);
+      border-top: var(--rule-width) solid var(--rule);
       -webkit-mask-image: none;
       mask-image: none;
     }
     .nav ul {
       width: auto;
       justify-content: center;
+      gap: var(--space-6);
       padding-inline: 0;
     }
   }
-
-  /* Wide: one row — logo left, links centre, pill right */
-  @media (min-width: 1280px) {
-    .site-header__bar {
-      grid-template-columns: 1fr auto 1fr;
-      grid-template-areas: 'logo nav actions';
-      padding-block: var(--space-3);
-    }
-    .nav ul { gap: var(--space-6); }
+  @media (min-width: 1024px) {
+    /* the bar spans the window, so the wordmark and actions sit at the edges */
+    .site-header__bar { max-width: none; padding-inline: var(--space-7); }
+    .nav ul { gap: var(--space-7); }
   }
 </style>
