@@ -67,7 +67,7 @@
   /* Header rows: full bar = top + nav; scrolled = compact top only (nav peeks back on scroll up) */
   --hdr-top: 51px;
   --hdr-nav: 44px;
-  --hdr-top-compact: 52px;
+  --hdr-top-compact: 44px;
   --logo-ink: #3d4a43;  /* the app's wordmark slate */
   --logo-soft: #77827c;
 

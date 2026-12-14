@@ -57,35 +57,25 @@ const isActive = (href: string) => href === path;
   document.addEventListener('astro:after-swap', () => centreActive(true));
   centreActive(false);
 
-  // Compact bar: past the first screenful the bar slims down; the menu row tucks away while
-  // scrolling down and slides back on any scroll up. The header is fixed over a spacer of its
-  // full height, so none of this moves the page (no layout shift).
+  // Compact bar: once scrolled, the big wordmark tier folds away and the menu + actions stay
+  // pinned in one slim row; back at the top the full bar returns. The header is fixed over a
+  // spacer of its full height, so the change never moves the page (no layout shift).
   const COMPACT_AT = 80;
-  const NUDGE = 6;
-  let lastY = window.scrollY;
   let ticking = false;
 
   function updateHeader() {
     ticking = false;
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!header) return;
-    const y = window.scrollY;
-    const compact = y > COMPACT_AT;
+    const compact = window.scrollY > COMPACT_AT;
+    if (compact === header.hasAttribute('data-compact')) return;
     header.toggleAttribute('data-compact', compact);
-    if (!compact) header.removeAttribute('data-peek');
-    else if (y < lastY - NUDGE) header.setAttribute('data-peek', '');
-    else if (y > lastY + NUDGE) header.removeAttribute('data-peek');
-    if (Math.abs(y - lastY) > NUDGE || !compact) lastY = y;
+    centreActive(false);
   }
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); }
   }, { passive: true });
-  document.addEventListener('astro:page-load', () => { lastY = window.scrollY; updateHeader(); });
-  // keyboard users: a focused menu link always shows the menu row
-  document.addEventListener('focusin', (e) => {
-    const header = document.querySelector<HTMLElement>('[data-header]');
-    if (header && e.target instanceof Node && header.querySelector('[data-nav]')?.contains(e.target)) header.setAttribute('data-peek', '');
-  });
+  document.addEventListener('astro:page-load', updateHeader);
   updateHeader();
 </script>
 
@@ -115,10 +105,9 @@ const isActive = (href: string) => href === path;
     align-items: center;
     column-gap: var(--space-3);
   }
-  .site-header[data-compact] .site-header__bar { grid-template-rows: var(--hdr-top-compact) 0; }
-  .site-header[data-compact][data-peek] .site-header__bar { grid-template-rows: var(--hdr-top-compact) var(--hdr-nav); }
+  /* Mobile compact: a smaller wordmark row, the menu row stays */
+  .site-header[data-compact] .site-header__bar { grid-template-rows: var(--hdr-top-compact) var(--hdr-nav); }
   .site-header[data-compact] .logo { font-size: var(--fs-logo-compact); }
-  .site-header[data-compact]:not([data-peek]) .nav { visibility: hidden; opacity: 0; }
 
   .logo {
     grid-area: logo;
@@ -243,5 +232,22 @@ const isActive = (href: string) => href === path;
     /* the bar spans the window, so the wordmark and actions sit at the edges */
     .site-header__bar { max-width: none; padding-inline: var(--space-7); }
     .nav ul { gap: var(--space-7); }
+  }
+  /* Tablet and up, compact: one slim row — menu, then Opret din have + Log ind at the right.
+     The wordmark tier folds away; the menu scrolls sideways only if it can't fit. */
+  @media (min-width: 768px) {
+    .site-header[data-compact] .site-header__bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: var(--hdr-top-compact);
+      grid-template-areas: 'nav actions';
+    }
+    .site-header[data-compact] .logo { display: none; }
+    .site-header[data-compact] .nav {
+      border-top: 0;
+      margin-inline-start: calc(-1 * var(--space-2));
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--space-2), var(--ink) calc(100% - var(--space-6)), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, var(--ink) var(--space-2), var(--ink) calc(100% - var(--space-6)), transparent 100%);
+    }
+    .site-header[data-compact] .nav ul { width: max-content; margin-inline: auto; padding-inline: var(--space-2) var(--space-6); gap: var(--space-5); }
   }
 </style>
