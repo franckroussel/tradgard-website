@@ -63,6 +63,11 @@
   --fs-nav: 15px;
   --fs-logo: clamp(17px, calc(17px + 7 * (100vw - 768px) / 672), 24px);
   --fs-logo-small: 0.68em;
+  --fs-logo-compact: 15px;
+  /* Header rows: full bar = top + nav; scrolled = compact top only (nav peeks back on scroll up) */
+  --hdr-top: 51px;
+  --hdr-nav: 44px;
+  --hdr-top-compact: 52px;
   --logo-ink: #3d4a43;  /* the app's wordmark slate */
   --logo-soft: #77827c;
 
@@ -217,4 +222,11 @@
   --hero-shot-w: 600px;
   --bleed-tablet-w: 760px;
   --circle-ring: rgba(251, 247, 236, 0.9);
+}
+
+@media (min-width: 768px) {
+  :root { --hdr-top: 68px; --hdr-top-compact: 56px; --fs-logo-compact: 16px; }
+}
+@media (min-width: 1024px) {
+  :root { --hdr-top: 76px; --hdr-top-compact: 60px; }
 }

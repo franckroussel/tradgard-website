@@ -7,7 +7,8 @@ import Wordmark from './Wordmark.astro';
 const path = normalisePath(Astro.url.pathname);
 const isActive = (href: string) => href === path;
 ---
-<header class="site-header" transition:name="site-header" transition:animate="none">
+<div class="site-header-space" aria-hidden="true"></div>
+<header class="site-header" data-header transition:name="site-header" transition:animate="none">
   <div class="site-header__bar container">
     <a class="logo tap-area" href="/" aria-label={site.logo.join(' ')}>
       <Wordmark />
@@ -55,11 +56,45 @@ const isActive = (href: string) => href === path;
   });
   document.addEventListener('astro:after-swap', () => centreActive(true));
   centreActive(false);
+
+  // Compact bar: past the first screenful the bar slims down; the menu row tucks away while
+  // scrolling down and slides back on any scroll up. The header is fixed over a spacer of its
+  // full height, so none of this moves the page (no layout shift).
+  const COMPACT_AT = 80;
+  const NUDGE = 6;
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function updateHeader() {
+    ticking = false;
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (!header) return;
+    const y = window.scrollY;
+    const compact = y > COMPACT_AT;
+    header.toggleAttribute('data-compact', compact);
+    if (!compact) header.removeAttribute('data-peek');
+    else if (y < lastY - NUDGE) header.setAttribute('data-peek', '');
+    else if (y > lastY + NUDGE) header.removeAttribute('data-peek');
+    if (Math.abs(y - lastY) > NUDGE || !compact) lastY = y;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); }
+  }, { passive: true });
+  document.addEventListener('astro:page-load', () => { lastY = window.scrollY; updateHeader(); });
+  // keyboard users: a focused menu link always shows the menu row
+  document.addEventListener('focusin', (e) => {
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (header && e.target instanceof Node && header.querySelector('[data-nav]')?.contains(e.target)) header.setAttribute('data-peek', '');
+  });
+  updateHeader();
 </script>
 
 <style>
+  /* The spacer holds the full bar's height in the flow; the bar itself is fixed over it */
+  .site-header-space { height: calc(var(--hdr-top) + var(--hdr-nav)); }
   .site-header {
-    position: sticky;
+    position: fixed;
+    inset: 0 0 auto;
     top: 0;
     z-index: 50;
     background: var(--header-bg);
@@ -68,18 +103,22 @@ const isActive = (href: string) => href === path;
     border-bottom: var(--rule-width) solid var(--rule);
   }
 
-  /* Mobile first: logo + actions on row 1, nav scrolls sideways on row 2 */
+  /* Mobile first: logo + actions on row 1, nav scrolls sideways on row 2.
+     Row heights are fixed tokens so the spacer always matches the full bar. */
   .site-header__bar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: var(--hdr-top) var(--hdr-nav);
     grid-template-areas:
       'logo actions'
       'nav nav';
     align-items: center;
     column-gap: var(--space-3);
-    row-gap: var(--space-1);
-    padding-top: var(--space-2);
   }
+  .site-header[data-compact] .site-header__bar { grid-template-rows: var(--hdr-top-compact) 0; }
+  .site-header[data-compact][data-peek] .site-header__bar { grid-template-rows: var(--hdr-top-compact) var(--hdr-nav); }
+  .site-header[data-compact] .logo { font-size: var(--fs-logo-compact); }
+  .site-header[data-compact]:not([data-peek]) .nav { visibility: hidden; opacity: 0; }
 
   .logo {
     grid-area: logo;
@@ -119,6 +158,9 @@ const isActive = (href: string) => href === path;
 
   .nav {
     grid-area: nav;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
     /* bleed to the screen edges so links scroll under the padding */
     margin-inline: calc(-1 * var(--section-pad-x));
     overflow-x: auto;
@@ -170,6 +212,9 @@ const isActive = (href: string) => href === path;
   .nav__link:active { color: var(--green); }
 
   @media (prefers-reduced-motion: no-preference) {
+    .site-header__bar { transition: grid-template-rows var(--dur-micro) var(--ease-out); }
+    .logo { transition: font-size var(--dur-micro) var(--ease-out); }
+    .nav { transition: opacity var(--dur-micro) var(--ease-out), visibility var(--dur-micro); }
     .nav__link,
     .login { transition: color var(--dur-micro) var(--ease-out); }
     .nav__link::after { transition: transform var(--dur-micro) var(--ease-out); }
@@ -178,14 +223,11 @@ const isActive = (href: string) => href === path;
   /* Tablet and up: a taller, permanent two-tier bar — wordmark left, actions right,
      menu centred on its own row under a hairline, so nothing is squeezed at any width */
   @media (min-width: 768px) {
-    .site-header__bar {
-      row-gap: 0;
-      padding-top: var(--space-3);
-    }
+
     .actions { gap: var(--space-4); }
     .nav {
+      justify-content: center;
       margin-inline: 0;
-      margin-top: var(--space-3);
       border-top: var(--rule-width) solid var(--rule);
       -webkit-mask-image: none;
       mask-image: none;
