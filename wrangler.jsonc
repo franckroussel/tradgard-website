@@ -11,8 +11,8 @@
   // Required by `wrangler preview` (can stay empty)
   "previews": {},
   // With a custom domain, wrangler turns workers.dev and preview URLs off on every deploy
-  // unless they are set here. Keep production on the domain only, but keep PR preview links.
-  "workers_dev": false,
+  // unless they are set here. PR preview links live on workers.dev, so both stay on.
+  "workers_dev": true,
   "preview_urls": true,
   "routes": [
     { "pattern": "www.societyofgreatgardens.com", "custom_domain": true }
