@@ -198,6 +198,11 @@
   --crest-mobile: 72px;
   --wall-pad-y: calc(var(--space-5) + 3.5vw);
   --wall-card-w: 190px;
+  /* H1 backdrop hero */
+  --hero-backdrop-h: clamp(560px, 82svh, 760px);
+  --dur-hero-fade: 1400ms;
+  --hero-backdrop-wash: linear-gradient(180deg, rgba(251, 247, 236, 0.82) 0%, rgba(251, 247, 236, 0.62) 55%, rgba(251, 247, 236, 0.35) 100%);
+  --hero-backdrop-wash-desktop: linear-gradient(90deg, rgba(251, 247, 236, 0.85) 0%, rgba(251, 247, 236, 0.6) 45%, rgba(251, 247, 236, 0.32) 100%);
   --phone-w: 300px;
   --collage-band-h: 260px;
   --hero-collage-h: 720px;

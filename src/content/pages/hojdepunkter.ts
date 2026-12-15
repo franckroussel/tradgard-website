@@ -3,7 +3,7 @@
  * Plant names on the H3 wall and the H4 plant cards are visual annotation from
  * the V4 canvas (not V5 copy); they are aria-hidden.
  */
-import type { Page } from '../sections';
+import type { Page, PageSection } from '../sections';
 import { img, deco, crest, months, mentorTags } from '../media';
 
 export const page: Page = {
@@ -12,11 +12,13 @@ export const page: Page = {
     {
       type: 'S1', code: 'H1',
       slots: {
+        // Round 3 (Franck): no hero card. Large paintings behind the crest and the typed line,
+        // crossfading to the next painting each time a new line is typed. The old H1 is saved below.
         theme: 'mint',
         crest,
         h1: 'Din personlige planteliste.',
         h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
-        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med anemoner og genveje til Min have, 88 Billeder og Gartneren' } },
+        backdrops: [deco(img.bgPaeon), deco(img.panRidderspore), deco(img.panHortensia), deco(img.bgRoser)],
       },
     },
     {
@@ -197,4 +199,16 @@ export const page: Page = {
       },
     },
   ],
+};
+
+/** H1 as it was before round 3 (hero card on mint), kept on /patterns. */
+export const h1Saved: PageSection = {
+  type: 'S1', code: 'H1-v1',
+  slots: {
+    theme: 'mint',
+    crest,
+    h1: 'Din personlige planteliste.',
+    h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
+    visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med anemoner og genveje til Min have, 88 Billeder og Gartneren' } },
+  },
 };

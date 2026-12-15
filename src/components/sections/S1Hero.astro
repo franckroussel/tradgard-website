@@ -12,13 +12,22 @@ import type { S1Hero } from '../../content/sections';
 
 interface Props { code: string; slots: S1Hero }
 const { code, slots } = Astro.props;
-const { eyebrow, h1, h1Cycle, lead, cta, secondary, crest, visual, theme } = slots;
+const { eyebrow, h1, h1Cycle, lead, cta, secondary, crest, visual, theme, backdrops } = slots;
 const background = theme === 'forest' ? 'forest' : theme === 'paper' ? 'paper' : 'mint';
 // A screenshot runs into the next section; other visuals sit inside the hero.
-const overhang = visual.kind === 'device';
+const overhang = !backdrops && visual?.kind === 'device';
 ---
-<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang']}>
-  {theme === 'paper' && <Visual visual={visual} />}
+<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang', backdrops && 'hero--backdrop']}>
+  {backdrops && (
+    <div class="hero__slides" aria-hidden="true">
+      {backdrops.map((b, i) => (
+        <div class:list={['hero__slide', i === 0 && 'is-active']} data-hero-slide>
+          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))}
+    </div>
+  )}
+  {theme === 'paper' && visual && <Visual visual={visual} />}
   <div class="hero__inner container">
     <div class="hero__text">
       {crest && (
@@ -41,7 +50,7 @@ const overhang = visual.kind === 'device';
         </div>
       )}
     </div>
-    {theme !== 'paper' && (
+    {theme !== 'paper' && visual && (
       <div class="hero__visual">
         <Visual visual={visual} sizes="(min-width: 1024px) 600px, 440px" eager />
       </div>
@@ -154,6 +163,34 @@ const overhang = visual.kind === 'device';
     .hero--mint .hero__visual :global(.dv__device) { width: 100%; }
     .hero--mint h1 { font-size: var(--fs-hero-desktop); }
   }
+
+  /* ---------- Backdrop hero (H1): paintings behind the crest and the typed line ---------- */
+  .hero--backdrop { display: grid; align-items: center; min-height: var(--hero-backdrop-h); overflow: clip; }
+  .hero__slides { position: absolute; inset: 0; z-index: 0; }
+  .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-hero-fade) ease-in-out; }
+  .hero__slide.is-active { opacity: 1; }
+  .hero__slide :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; }
+  /* A soft wash so the paintings stay subtle and the line stays readable */
+  .hero__slides::after { content: ''; position: absolute; inset: 0; background: var(--hero-backdrop-wash); }
+  .hero--backdrop .hero__inner { position: relative; z-index: 1; }
+  .hero--backdrop .hero__text { padding-bottom: 0; }
+  @media (max-width: 1023px) {
+    .hero--backdrop .hero__text { gap: var(--space-4); }
+    .hero--backdrop .hero__crest { width: var(--crest-mobile); }
+    .hero--backdrop h1 { font-size: var(--fs-hero-mobile); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+  }
+  @media (min-width: 1024px) {
+    .hero.hero--backdrop { padding-block: var(--space-8); }
+    .hero--backdrop .hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .hero--backdrop .hero__text { justify-self: start; justify-items: center; max-width: 620px; text-align: center; }
+    .hero--backdrop h1 { font-size: var(--fs-hero-desktop); }
+    .hero--backdrop .hero__slides::after { background: var(--hero-backdrop-wash-desktop); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The painting on show drifts in very slowly */
+    .hero__slide.is-active :global(img) { animation: hero-drift 9s ease-out both; }
+  }
+  @keyframes hero-drift { from { scale: 1.06; } to { scale: 1; } }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) and (min-width: 390px) {

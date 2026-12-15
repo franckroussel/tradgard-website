@@ -121,6 +121,9 @@ function typingLoop() {
     const lines: string[] = JSON.parse(el.dataset.typing ?? '[]');
     const out = el.querySelector<HTMLElement>('[data-typing-text]');
     if (!out || lines.length < 2) return;
+    // H1: the painting behind the line crossfades to the next one when a new line starts
+    const slides = [...(el.closest('[data-section]')?.querySelectorAll<HTMLElement>('[data-hero-slide]') ?? [])];
+    const show = (i: number) => slides.forEach((s, k) => s.classList.toggle('is-active', k === i % slides.length));
     let line = 0, pos = lines[0].length, dir = -1, timer = 0;
     const step = () => {
       const text = lines[line];
@@ -130,7 +133,7 @@ function typingLoop() {
       out.textContent = text.slice(0, Math.max(0, pos));
       let wait = dir > 0 ? 55 : 22;
       if (dir > 0 && pos >= text.length) { dir = -1; wait = 2400; }
-      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; }
+      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; if (slides.length) show(line); }
       timer = window.setTimeout(step, wait);
     };
     timer = window.setTimeout(step, 2400);

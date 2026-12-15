@@ -56,7 +56,9 @@ export type PaintingCard =
 
 export interface S1Hero {
   eyebrow?: string; h1: string; h1Cycle?: string[]; lead?: string; cta?: Link; secondary?: Link;
-  crest?: Img; visual: Visual;
+  crest?: Img; visual?: Visual;
+  /** Large paintings behind the text, crossfading to the next one with each typed line (H1). Replaces `visual`. */
+  backdrops?: Img[];
   /** mint/forest: text left, visual right. paper: centred text card over a collage. */
   theme: 'mint' | 'forest' | 'paper';
 }
