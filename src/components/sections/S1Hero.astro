@@ -38,7 +38,10 @@ const overhang = !backdrops && visual?.kind === 'device';
       <h1>
         {h1Cycle ? (
           <span class="hero__cycle" data-typing={JSON.stringify(h1Cycle)}>
-            <span data-typing-text>{h1Cycle[0]}</span><span class="hero__caret" aria-hidden="true"></span>
+            {/* Every line laid out invisibly in the same spot, so the box is as tall as the longest */}
+            {h1Cycle.map((l) => <span class="hero__sizer" aria-hidden="true">{l}</span>)}
+            {/* The live line: typed part, caret, then the rest kept invisible so words never re-wrap */}
+            <span class="hero__live"><span data-typing-text>{h1Cycle[0]}</span><span class="hero__caret" aria-hidden="true"></span><span class="hero__rest" data-typing-rest aria-hidden="true"></span></span>
           </span>
         ) : h1}
       </h1>
@@ -88,6 +91,13 @@ const overhang = !backdrops && visual?.kind === 'device';
     vertical-align: -0.06em;
     background: var(--green);
   }
+  /* Backdrop hero (H1): the box never changes size while typing; the caret takes no width */
+  .hero--backdrop .hero__cycle { display: inline-grid; min-height: 0; }
+  .hero--backdrop .hero__cycle > * { grid-area: 1 / 1; }
+  .hero__sizer { visibility: hidden; }
+  .hero__rest { visibility: hidden; }
+  .hero--backdrop .hero__caret { position: relative; width: 0; margin: 0; background: none; }
+  .hero--backdrop .hero__caret::after { content: ''; position: absolute; left: 0.03em; top: 0; width: 0.06em; height: 100%; background: var(--green); }
   @media (prefers-reduced-motion: no-preference) {
     .hero__cycle { display: inline-block; white-space: pre-line; min-height: calc(2 * var(--lh-display) * 1em); }
   .hero__caret { animation: hero-caret 1s steps(1) infinite; }
@@ -174,8 +184,6 @@ const overhang = !backdrops && visual?.kind === 'device';
   .hero__slides::after { content: ''; position: absolute; inset: 0; background: var(--hero-backdrop-wash); }
   .hero--backdrop .hero__inner { position: relative; z-index: 1; }
   .hero--backdrop .hero__text { padding-bottom: 0; }
-  /* Questions run up to three lines: hold that room so nothing below moves while typing */
-  .hero--backdrop .hero__cycle { min-height: calc(3 * 1lh); }
   @media (max-width: 1023px) {
     .hero--backdrop .hero__text { gap: var(--space-4); }
     .hero--backdrop .hero__crest { width: var(--crest-mobile); }

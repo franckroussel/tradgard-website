@@ -120,6 +120,7 @@ function typingLoop() {
   document.querySelectorAll<HTMLElement>('[data-typing]').forEach((el) => {
     const lines: string[] = JSON.parse(el.dataset.typing ?? '[]');
     const out = el.querySelector<HTMLElement>('[data-typing-text]');
+    const rest = el.querySelector<HTMLElement>('[data-typing-rest]');
     if (!out || lines.length < 2) return;
     // H1: the painting behind the line crossfades to the next one when a new line starts
     const slides = [...(el.closest('[data-section]')?.querySelectorAll<HTMLElement>('[data-hero-slide]') ?? [])];
@@ -131,9 +132,11 @@ function typingLoop() {
       const stopAt = commonPrefix(text, lines[next]);
       pos += dir;
       out.textContent = text.slice(0, Math.max(0, pos));
-      let wait = dir > 0 ? 30 : 9;
+      // H1 keeps the untyped rest in place (invisible), so the line is laid out once and never jumps
+      if (rest) rest.textContent = text.slice(Math.max(0, pos));
+      let wait = dir > 0 ? 55 : 22;
       if (dir > 0 && pos >= text.length) { dir = -1; wait = 2400; }
-      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; if (slides.length) show(line); }
+      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; if (rest) rest.textContent = lines[next].slice(pos); if (slides.length) show(line); }
       timer = window.setTimeout(step, wait);
     };
     timer = window.setTimeout(step, 2400);
