@@ -35,10 +35,10 @@ const spots: [number, number, number][] = [
 
 <style>
   /* Round 2: one big composed graphic instead of many small prints (B1) */
-  .collage--one { display: block; height: var(--collage-band-h); padding: 0; }
+  .collage--one { display: block; height: var(--collage-band-h); padding: 0; overflow: clip; }
   .collage--one :global(.collage__one) { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 1024px) {
-    .collage--one { position: absolute; inset: 0; height: auto; }
+    .collage--one { position: absolute; inset: 0; height: auto; overflow: clip; }
   }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

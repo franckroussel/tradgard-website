@@ -136,9 +136,9 @@ const overhang = !backdrops && visual?.kind === 'device';
     .hero.hero--forest { padding-block: var(--space-8); }
     .hero.hero--forest .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
     .hero.hero--forest .hero__text { max-width: 720px; padding-bottom: 0; }
-    .hero--paper { display: grid; align-items: center; min-height: var(--hero-collage-h); padding-block: var(--space-8); overflow: clip; }
+    .hero--paper { display: grid; align-items: end; min-height: var(--hero-collage-h); padding-top: var(--hero-collage-top); padding-bottom: 0; }
     .hero--paper .hero__inner { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-    .hero--paper .hero__text { justify-items: center; align-self: center; padding: var(--space-7) var(--space-8); rotate: -1.5deg; }
+    .hero--paper .hero__text { justify-items: center; align-self: end; padding: var(--space-7) var(--space-8); margin-bottom: calc(-1 * var(--space-8)); rotate: -1.5deg; }
     .hero--paper h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
     .hero__inner {
       grid-template-columns: 470px minmax(0, 1fr);
