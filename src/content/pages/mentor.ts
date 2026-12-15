@@ -79,24 +79,15 @@ export const page: Page = {
       slots: {
         eyebrow: 'Problemet',
         h2: 'Og den kender ikke din have.',
-        lead: 'AI modeller har aldrig været i netop din have. Det giver 3 konkrete problemer, som enhver haveejer løber ind i:',
-        items: [
-          { lead: 'Det er udmattende at gentage kontekst', text: 'Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over en hel have, og ingen gider.' },
-          { lead: 'Du kan ikke stille de bedste spørgsmål', text: '"Hvad skal jeg lave i weekenden?" eller "Har jeg glemt noget?" er svære for en AI, der ikke ved, hvad du dyrker eller allerede har gjort.' },
-          { lead: 'Gode svar drukner i uendelige chatforløb', text: 'En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Så du stiller de samme svære spørgsmål igen og igen.' },
-        ],
-        check: false,
+        // Round 3 (Franck): headline left + the three problems as big numbered points; no chat examples.
         visual: {
-          kind: 'lines',
-          label: 'Du forklarer … igen',
-          lines: [
-            'Jeg har lerjord, middagsskygge fra kl. 13, og sidste år fik tomaterne skimmel …',
-            'Min ‘White Beauty’ står i det uopvarmede drivhus mod syd. Som jeg skrev i går …',
-            'Hvad var det nu, du sagde om dahliaerne i foråret?',
-            'Jeg har 48 planter. Skal jeg liste dem alle sammen igen?',
+          kind: 'points',
+          items: [
+            { lead: 'Det er udmattende at gentage kontekst', text: 'Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over en hel have, og ingen gider.' },
+            { lead: 'Du kan ikke stille de bedste spørgsmål', text: '"Hvad skal jeg lave i weekenden?" eller "Har jeg glemt noget?" er svære for en AI, der ikke ved, hvad du dyrker eller allerede har gjort.' },
+            { lead: 'Gode svar drukner i uendelige chatforløb', text: 'En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Så du stiller de samme svære spørgsmål igen og igen.' },
           ],
         },
-        // Franck, round 2: explanation left, example chats right (desktop); mobile unchanged
         background: 'sand',
       },
     },

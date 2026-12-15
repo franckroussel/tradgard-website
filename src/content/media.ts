@@ -97,6 +97,17 @@ import pkTomat from '../assets/img/plants/pk-tomat.webp';
 import pkAert from '../assets/img/plants/pk-aert.webp';
 import pkSyren from '../assets/img/plants/pk-syren.webp';
 import pkTulipan from '../assets/img/plants/pk-tulipan.webp';
+import wSyren from '../assets/img/plants/w-syren.webp';
+import wStorkenaeb from '../assets/img/plants/w-storkenaeb.webp';
+import wYuzu from '../assets/img/plants/w-yuzu.webp';
+import wVedbend from '../assets/img/plants/w-vedbend.webp';
+import wTulipan from '../assets/img/plants/w-tulipan.webp';
+import wAebletrae from '../assets/img/plants/w-aebletrae.webp';
+import wSyriskRose from '../assets/img/plants/w-syrisk-rose.webp';
+import wTimian from '../assets/img/plants/w-timian.webp';
+import wTomat from '../assets/img/plants/w-tomat.webp';
+import wAert from '../assets/img/plants/w-aert.webp';
+import wViol from '../assets/img/plants/w-viol.webp';
 import tomater from '../assets/img/plants/tomater.jpg';
 import jordbaer from '../assets/img/plants/jordbaer.jpg';
 import graeskar from '../assets/img/plants/graeskar.jpg';
@@ -129,6 +140,7 @@ export const img = {
   tagPlanteliste, tagKalender, tagHavementor, tagNoter, tagBede, tagBilleder, tagVenner,
   pAert, pAgurk, pAubergine, pBasilikum, pBoegehaek, pLavendel, pSolsikke, pTomat, pVintergaek, mTimian, mAert, mAeble,
   pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar, tZinnia, tCosmos,
+  wSyren, wStorkenaeb, wYuzu, wVedbend, wTulipan, wAebletrae, wSyriskRose, wTimian, wTomat, wAert, wViol,
   buket, buketCut, b1Collage, c06, c13, c14, c21, c27, fCafe, fCognac, fCopperboy, fLou, fSommerfloks, fWizard,
 } satisfies Record<string, ImageMetadata>;
 
