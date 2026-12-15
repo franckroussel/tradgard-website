@@ -3,7 +3,7 @@
  * Plant names on the H3 wall and the H4 plant cards are visual annotation from
  * the V4 canvas (not V5 copy); they are aria-hidden.
  */
-import type { Page } from '../sections';
+import type { Page, PageSection } from '../sections';
 import { img, deco, crest, months, mentorTags } from '../media';
 
 export const page: Page = {
@@ -12,11 +12,29 @@ export const page: Page = {
     {
       type: 'S1', code: 'H1',
       slots: {
+        // Round 3 (Franck): no hero card. Large paintings behind the crest and the typed line,
+        // crossfading to the next painting each time a new line is typed. The old H1 is saved below.
         theme: 'mint',
         crest,
-        h1: 'Din personlige planteliste.',
-        h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
-        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med anemoner og genveje til Min have, 88 Billeder og Gartneren' } },
+        // Franck, 2026-12-15: the hero types questions you can ask your havementor
+        h1: 'Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?',
+        h1Cycle: ['Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?', 'Hvordan skal jeg indrette mit bed?', 'Noget jeg skal være opmærksom på de næste par uger?', 'Giv mig nogle gode råd der passer til mig.'],
+        backdrops: [deco(img.bgPaeon), deco(img.panRidderspore), deco(img.panHortensia), deco(img.bgRoser)],
+      },
+    },
+    {
+      type: 'S5', code: 'H1b',
+      slots: {
+        variant: 'index',
+        tags: [
+          { label: 'Planteliste', img: deco(img.tagPlanteliste), detail: 'Ét samlet overblik over alle dine planter og sorter — med billeder, kalender og pasning.' },
+          { label: 'Kalender', img: deco(img.tagKalender), detail: 'Såning, plantning, beskæring, blomstring og høst tilpasset dine lokale frostdatoer.' },
+          { label: 'Noter', img: deco(img.tagNoter), detail: 'Gem korte observationer med foto og dato på den enkelte plante og find dem altid igen.' },
+          { label: 'Bede', img: deco(img.tagBede), detail: 'Tegn dine bede med mål og solforhold, og se hvilke planter der står hvor.' },
+          { label: 'Billeder', img: deco(img.tagBilleder), detail: 'Dine havebilleder knyttet direkte til plante, bed og dato — slut med at scrolle kamerarullen.' },
+          { label: 'Mentor', img: deco(img.tagHavementor), detail: 'Forbind din foretrukne AI til din have og få konkrete svar ud fra dine egne planter.' },
+          { label: 'Venner', img: deco(img.tagVenner), detail: 'Del din have, dine billeder og små sæsonkonkurrencer i en lille, privat kreds.' },
+        ],
       },
     },
     {
@@ -181,20 +199,17 @@ export const page: Page = {
         mobileList: true,
       },
     },
-    {
-      type: 'S5', code: 'H1b',
-      slots: {
-        variant: 'index',
-        tags: [
-          { label: 'Planteliste', img: deco(img.tagPlanteliste), detail: 'Ét samlet overblik over alle dine planter og sorter — med billeder, kalender og pasning.' },
-          { label: 'Kalender', img: deco(img.tagKalender), detail: 'Såning, plantning, beskæring, blomstring og høst tilpasset dine lokale frostdatoer.' },
-          { label: 'Noter', img: deco(img.tagNoter), detail: 'Gem korte observationer med foto og dato på den enkelte plante og find dem altid igen.' },
-          { label: 'Bede', img: deco(img.tagBede), detail: 'Tegn dine bede med mål og solforhold, og se hvilke planter der står hvor.' },
-          { label: 'Billeder', img: deco(img.tagBilleder), detail: 'Dine havebilleder knyttet direkte til plante, bed og dato — slut med at scrolle kamerarullen.' },
-          { label: 'Mentor', img: deco(img.tagHavementor), detail: 'Forbind din foretrukne AI til din have og få konkrete svar ud fra dine egne planter.' },
-          { label: 'Venner', img: deco(img.tagVenner), detail: 'Del din have, dine billeder og små sæsonkonkurrencer i en lille, privat kreds.' },
-        ],
-      },
-    },
   ],
+};
+
+/** H1 as it was before round 3 (hero card on mint), kept on /patterns. */
+export const h1Saved: PageSection = {
+  type: 'S1', code: 'H1-v1',
+  slots: {
+    theme: 'mint',
+    crest,
+    h1: 'Din personlige planteliste.',
+    h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
+    visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med anemoner og genveje til Min have, 88 Billeder og Gartneren' } },
+  },
 };

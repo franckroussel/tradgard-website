@@ -40,6 +40,8 @@ export type Visual =
   | { kind: 'people'; items: { img: Img; name?: string; place?: string; badge?: string }[]; style?: 'round' | 'tilted' | 'cards' }
   /** Three big numbered points beside the headline (M3). */
   | { kind: 'points'; items: Rich[] }
+  /** A spec table: rows grouped under headings, one column per tier (P2). `true` = included. */
+  | { kind: 'table'; columns: string[]; groups: { heading: string; rows: { label: string; cells: (string | boolean)[] }[] }[]; note?: string }
   /** A fan of painted plant cards (M10). */
   | { kind: 'fan'; imgs: Img[] };
 
@@ -54,7 +56,9 @@ export type PaintingCard =
 
 export interface S1Hero {
   eyebrow?: string; h1: string; h1Cycle?: string[]; lead?: string; cta?: Link; secondary?: Link;
-  crest?: Img; visual: Visual;
+  crest?: Img; visual?: Visual;
+  /** Large paintings behind the text, crossfading to the next one with each typed line (H1). Replaces `visual`. */
+  backdrops?: Img[];
   /** mint/forest: text left, visual right. paper: centred text card over a collage. */
   theme: 'mint' | 'forest' | 'paper';
 }
@@ -103,13 +107,17 @@ export interface S6Chat {
   flip?: boolean; background?: Background;
 }
 export interface Card { number?: string; h3?: string; text: string; img?: Img; dark?: boolean }
+/** One membership tier card (P1): name, price, a short line. `look` sets the card's colour. */
+export interface Tier { name: string; price: string; per?: string; text: string; look: 'paper' | 'mint' | 'forest'; crest?: boolean; draft?: boolean }
 export interface S7Cards {
   /** First section of the page: the heading is the page's h1, set at h2 size. */
   first?: boolean;
   eyebrow?: string; h2: string; lead?: string;
   cards: Card[];
-  /** tiers: Aspirant light + Gartner dark with the crest (H10, P1). */
+  /** tiers: Aspirant light + Gartner dark with the crest (H10). */
   variant?: 'text' | 'tiers' | 'pictures';
+  /** P1: three membership cards that tilt under the finger or pointer (replaces `cards`). */
+  membership?: Tier[];
   crest?: Img; cta?: Link; fine?: string; background?: Background;
 }
 export interface Persona { name: string; line: string; img: Img; alt: Img; href: string }

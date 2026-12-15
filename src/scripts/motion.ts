@@ -30,6 +30,34 @@ function tilt() {
   });
 }
 
+/**
+ * Membership cards (P1) tilt in 3D, up to 8°, towards the pointer, with a soft
+ * light following it. On touch, the card leans under the finger while pressed.
+ */
+function tierTilt() {
+  document.querySelectorAll<HTMLElement>('[data-tier]').forEach((el) => {
+    const set = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      el.style.setProperty('--tilt-y', `${((x - 0.5) * 16).toFixed(2)}deg`);
+      el.style.setProperty('--tilt-x', `${((0.5 - y) * 16).toFixed(2)}deg`);
+      el.style.setProperty('--sx', `${(x * 100).toFixed(0)}%`);
+      el.style.setProperty('--sy', `${(y * 100).toFixed(0)}%`);
+    };
+    const reset = () => {
+      el.classList.remove('is-touched');
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+    };
+    on(el, 'pointermove', (e) => { if (e.pointerType === 'mouse' || el.classList.contains('is-touched')) set(e); });
+    on(el, 'pointerdown', (e) => { el.classList.add('is-touched'); set(e); });
+    on(el, 'pointerup', reset);
+    on(el, 'pointercancel', reset);
+    on(el, 'pointerleave', reset);
+  });
+}
+
 /** Hang tags lean towards the pointer (up to 4°, nearer tags lean more). */
 function lean() {
   document.querySelectorAll<HTMLElement>('.tags__track').forEach((track) => {
@@ -92,7 +120,11 @@ function typingLoop() {
   document.querySelectorAll<HTMLElement>('[data-typing]').forEach((el) => {
     const lines: string[] = JSON.parse(el.dataset.typing ?? '[]');
     const out = el.querySelector<HTMLElement>('[data-typing-text]');
+    const rest = el.querySelector<HTMLElement>('[data-typing-rest]');
     if (!out || lines.length < 2) return;
+    // H1: the painting behind the line crossfades to the next one when a new line starts
+    const slides = [...(el.closest('[data-section]')?.querySelectorAll<HTMLElement>('[data-hero-slide]') ?? [])];
+    const show = (i: number) => slides.forEach((s, k) => s.classList.toggle('is-active', k === i % slides.length));
     let line = 0, pos = lines[0].length, dir = -1, timer = 0;
     const step = () => {
       const text = lines[line];
@@ -100,9 +132,11 @@ function typingLoop() {
       const stopAt = commonPrefix(text, lines[next]);
       pos += dir;
       out.textContent = text.slice(0, Math.max(0, pos));
+      // H1 keeps the untyped rest in place (invisible), so the line is laid out once and never jumps
+      if (rest) rest.textContent = text.slice(Math.max(0, pos));
       let wait = dir > 0 ? 55 : 22;
       if (dir > 0 && pos >= text.length) { dir = -1; wait = 2400; }
-      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; }
+      else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; if (rest) rest.textContent = lines[next].slice(pos); if (slides.length) show(line); }
       timer = window.setTimeout(step, wait);
     };
     timer = window.setTimeout(step, 2400);
@@ -155,6 +189,7 @@ function init() {
   tagDetails();
   if (reduce()) return;
   swing();
+  tierTilt();
   typing();
   typingLoop();
   if (finePointer()) {
