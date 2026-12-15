@@ -1,0 +1,93 @@
+---
+/**
+ * P1: three membership cards, like cards on a table. They fan in from the
+ * stack as the section scrolls in, tilt in 3D under the pointer (desktop),
+ * and lean under the finger when pressed (touch).
+ */
+import Pic from './Pic.astro';
+import type { Img, Tier } from '../../content/sections';
+
+interface Props { tiers: Tier[]; crest?: Img }
+const { tiers, crest } = Astro.props;
+---
+<ol class="tiers" role="list">
+  {tiers.map((t, i) => (
+    <li class:list={['tier', `tier--${t.look}`]} style={`--i: ${i}; --n: ${tiers.length}`} data-tier tabindex="0">
+      <div class="tier__face">
+        <span class="tier__sheen" aria-hidden="true"></span>
+        <h2 class="tier__name">{t.name}</h2>
+        {t.crest && crest && <span class="tier__crest"><Pic img={crest} w={40} sizes="40px" /></span>}
+        <p class="tier__price">{t.price}{t.per && <span class="tier__per">{t.per}</span>}</p>
+        <p class:list={['tier__text', t.draft && 'tier__text--draft']}>{t.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tiers { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; perspective: 1200px; }
+  .tier { --tilt-x: 0deg; --tilt-y: 0deg; --fan: 0deg; outline: none; }
+  .tier__face {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    min-height: 100%;
+    padding: var(--space-5);
+    overflow: hidden;
+    border-radius: var(--radius-card-lg);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    transform: rotate(var(--fan)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .tier:focus-visible .tier__face { box-shadow: var(--shadow-float), 0 0 0 3px var(--green); }
+  .tier--mint .tier__face { background: var(--mint); }
+  .tier--forest .tier__face { background: var(--forest); box-shadow: var(--shadow-float); }
+  .tier__name { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: normal; }
+  /* The crest sits in the bottom corner, like a seal on a membership card */
+  .tier__face > .tier__crest { position: absolute; right: var(--space-4); bottom: var(--space-4); width: 40px; }
+  .tier__crest :global(img) { width: 100%; height: auto; }
+  .tier__face { padding-bottom: calc(var(--space-4) + 44px); }
+  .tier__price { margin: 0; color: var(--green); font-family: var(--font-serif); font-size: var(--fs-step-number); line-height: 1; }
+  .tier__per { display: block; margin-top: var(--space-1); color: var(--text-soft); font-family: var(--font-sans); font-size: var(--fs-small); }
+  .tier__text { margin: 0; }
+  .tier__text--draft { color: var(--text-soft); font-style: italic; }
+  .tier--forest :is(.tier__name) { color: var(--on-dark-head); }
+  .tier--forest .tier__price { color: var(--on-dark-eyebrow); }
+  .tier--forest :is(.tier__per, .tier__text) { color: var(--on-dark-body); }
+  /* A soft light that follows the pointer across the card */
+  .tier__sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.35), transparent 55%);
+    opacity: 0;
+    transition: opacity var(--dur-micro) ease-out;
+    pointer-events: none;
+  }
+  .tier.is-touched .tier__sheen, .tier:hover .tier__sheen { opacity: 1; }
+  .tier.is-touched .tier__face, .tier:hover .tier__face { box-shadow: var(--shadow-float); }
+  .tier__face > :not(.tier__sheen, .tier__crest) { position: relative; }
+
+  @media (min-width: 1024px) {
+    .tiers { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-5); }
+    .tier { --fan: calc((var(--i) - 1) * 2deg); }
+    .tier__face { padding: var(--space-6) var(--space-6) calc(var(--space-5) + 44px); }
+    .tier:nth-child(2) .tier__face { translate: 0 calc(-1 * var(--space-3)); }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tiers { view-timeline: --tiers block; }
+      .tier {
+        animation-name: tier-deal;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --tiers;
+        animation-range: entry calc(10% + var(--i) * 12%) cover calc(30% + var(--i) * 6%);
+      }
+    }
+  }
+  @keyframes tier-deal { from { opacity: 0; translate: 0 var(--space-7); rotate: calc((var(--i) - 1) * -6deg); } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+</style>

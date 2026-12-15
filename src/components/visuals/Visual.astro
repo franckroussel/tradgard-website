@@ -17,6 +17,7 @@ import People from './People.astro';
 import Fan from './Fan.astro';
 import Bouquet from './Bouquet.astro';
 import Points from './Points.astro';
+import SpecTable from './SpecTable.astro';
 
 interface Props { visual: Visual; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
 const { visual: v, sizes, eager, motion } = Astro.props;
@@ -37,3 +38,4 @@ const { visual: v, sizes, eager, motion } = Astro.props;
 {v.kind === 'fan' && <Fan v={v} />}
 {v.kind === 'bouquet' && <Bouquet v={v} />}
 {v.kind === 'points' && <Points v={v} />}
+{v.kind === 'table' && <SpecTable v={v} />}

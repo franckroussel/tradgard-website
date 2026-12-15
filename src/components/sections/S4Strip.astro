@@ -15,7 +15,7 @@ interface Props { code: string; slots: S4Strip }
 const { code, slots } = Astro.props;
 const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper', columns } = slots;
 ---
-<Section code={code} type="S4" background={background} class="strip">
+<Section code={code} type="S4" background={background} class:list={['strip', visual?.kind === 'table' && 'strip--table']}>
   <div class="strip__intro container">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     {first ? <h1 class="h1-as-h2">{h2}</h1> : <h2>{h2}</h2>}
@@ -50,6 +50,13 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
 
 <style>
   .strip { overflow-x: clip; }
+  /* P2 spec table, desktop: the heading on the left, the table beside it, so it stays one screen */
+  @media (min-width: 1024px) {
+    .strip--table { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; column-gap: var(--space-7); padding-inline: max(var(--section-pad-x), (100% - var(--content-max)) / 2); }
+    .strip--table > :global(*) { padding-inline: 0; max-width: none; }
+    .strip--table .strip__intro { justify-items: start; text-align: left; position: sticky; top: var(--space-9); }
+    .strip--table .strip__visual { margin-top: 0; }
+  }
   .strip__intro { display: grid; justify-items: center; gap: var(--space-4); max-width: calc(1040px + 2 * var(--section-pad-x)); text-align: center; }
 
   .strip__row-wrap { margin-top: var(--space-6); }
