@@ -94,8 +94,9 @@ const overhang = !backdrops && visual?.kind === 'device';
   /* Backdrop hero (H1): the box never changes size while typing; the caret takes no width */
   .hero--backdrop .hero__cycle { display: inline-grid; min-height: 0; }
   .hero--backdrop .hero__cycle > * { grid-area: 1 / 1; }
-  .hero__sizer { visibility: hidden; }
-  .hero__rest { visibility: hidden; }
+  .hero__sizer, .hero__rest { display: none; }
+  .hero--backdrop .hero__sizer { display: block; visibility: hidden; }
+  .hero--backdrop .hero__rest { display: inline; visibility: hidden; }
   .hero--backdrop .hero__caret { position: relative; width: 0; margin: 0; background: none; }
   .hero--backdrop .hero__caret::after { content: ''; position: absolute; left: 0.03em; top: 0; width: 0.06em; height: 100%; background: var(--green); }
   @media (prefers-reduced-motion: no-preference) {
