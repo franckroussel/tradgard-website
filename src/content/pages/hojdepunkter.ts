@@ -16,8 +16,9 @@ export const page: Page = {
         // crossfading to the next painting each time a new line is typed. The old H1 is saved below.
         theme: 'mint',
         crest,
-        h1: 'Din personlige planteliste.',
-        h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
+        // Franck, 2026-12-15: the hero types questions you can ask your havementor
+        h1: 'Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?',
+        h1Cycle: ['Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?', 'Hvordan skal jeg indrette mit bed?', 'Noget jeg skal være opmærksom på de næste par uger?', 'Giv mig nogle gode råd der passer til mig.'],
         backdrops: [deco(img.bgPaeon), deco(img.panRidderspore), deco(img.panHortensia), deco(img.bgRoser)],
       },
     },

@@ -174,10 +174,12 @@ const overhang = !backdrops && visual?.kind === 'device';
   .hero__slides::after { content: ''; position: absolute; inset: 0; background: var(--hero-backdrop-wash); }
   .hero--backdrop .hero__inner { position: relative; z-index: 1; }
   .hero--backdrop .hero__text { padding-bottom: 0; }
+  /* Questions run up to three lines: hold that room so nothing below moves while typing */
+  .hero--backdrop .hero__cycle { min-height: calc(3 * 1lh); }
   @media (max-width: 1023px) {
     .hero--backdrop .hero__text { gap: var(--space-4); }
     .hero--backdrop .hero__crest { width: var(--crest-mobile); }
-    .hero--backdrop h1 { font-size: var(--fs-hero-mobile); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+    .hero--backdrop h1 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
   }
   @media (min-width: 1024px) {
     .hero.hero--backdrop { padding-block: var(--space-8); }
@@ -185,8 +187,8 @@ const overhang = !backdrops && visual?.kind === 'device';
     /* Crest steady on the left, the typed line on the right */
     .hero--backdrop .hero__text { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-7); max-width: 860px; text-align: left; }
     .hero--backdrop .hero__text > :global(picture) { grid-row: 1 / span 2; }
-    .hero--backdrop h1 { min-width: 11ch; }
-    .hero--backdrop h1 { font-size: var(--fs-hero-desktop); }
+    .hero--backdrop h1 { width: 18ch; }
+    .hero--backdrop h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
     .hero--backdrop .hero__slides::after { background: var(--hero-backdrop-wash-desktop); }
   }
   @media (prefers-reduced-motion: no-preference) {
