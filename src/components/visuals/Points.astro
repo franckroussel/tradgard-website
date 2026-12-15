@@ -1,0 +1,72 @@
+---
+/**
+ * M3: three big numbered points beside the headline. Motion: as the section
+ * scrolls in, each point rises into place after the one before, and its
+ * number draws in from soft to full colour.
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'points' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<ol class="points" role="list">
+  {v.items.map((item, i) => (
+    <li class="points__item" style={`--i: ${i}`}>
+      <span class="points__num" aria-hidden="true">{i + 1}</span>
+      <div class="points__body">
+        {item.lead && <h3 class="points__lead">{item.lead}</h3>}
+        <p class="points__text">{item.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .points { display: grid; margin: 0; padding: 0; list-style: none; }
+  .points__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-5);
+    border-top: var(--rule-width) solid var(--rule);
+  }
+  .points__item:last-child { border-bottom: var(--rule-width) solid var(--rule); }
+  .points__num {
+    min-width: 1ch;
+    color: var(--green);
+    font-family: var(--font-serif);
+    font-size: var(--fs-display);
+    line-height: 0.9;
+  }
+  .points__body { display: grid; gap: var(--space-2); }
+  .points__lead { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  .points__text { margin: 0; color: var(--text-soft); }
+
+  @media (min-width: 1024px) {
+    .points__item { gap: var(--space-6); }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .points { view-timeline: --points block; }
+      .points__item {
+        animation-name: point-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --points;
+        animation-range: entry calc(20% + var(--i) * 18%) cover calc(35% + var(--i) * 8%);
+      }
+      .points__num {
+        animation-name: point-num;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --points;
+        animation-range: entry calc(20% + var(--i) * 18%) cover calc(35% + var(--i) * 8%);
+      }
+    }
+  }
+  @keyframes point-rise { from { opacity: 0; translate: 0 var(--space-6); } to { opacity: 1; translate: 0 0; } }
+  @keyframes point-num { from { opacity: 0.25; scale: 0.8; } to { opacity: 1; scale: 1; } }
+</style>

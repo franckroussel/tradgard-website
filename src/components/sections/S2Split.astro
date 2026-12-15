@@ -17,7 +17,7 @@ const { eyebrow, h2, lead, items, check = true, line, link, visual, flip, motion
 const leads = lead === undefined ? [] : Array.isArray(lead) ? lead : [lead];
 const bleed = visual.kind === 'device' && visual.bleed;
 ---
-<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', bleed && 'split--bleed', backdrop && `split--backdrop split--${backdrop.style}`, backdrop?.style === 'full' && !items && 'split--photo']}>
+<Section code={code} type="S2" background={background} class:list={['split', flip && 'split--flip', bleed && 'split--bleed', backdrop && `split--backdrop split--${backdrop.style}`, backdrop?.style === 'full' && !items && 'split--photo', visual.kind === 'points' && 'split--points']}>
   {backdrop && (
     <div class:list={['split__backdrop', backdrop.mirror && 'split__backdrop--mirror']} aria-hidden="true">
       <Pic img={backdrop.img} w={1440} sizes="100vw" class="split__backdrop-img" />
@@ -83,5 +83,8 @@ const bleed = visual.kind === 'device' && visual.bleed;
     .split :global(.device__screen) { max-height: 560px; }
     .split--bleed :global(.device__screen) { max-height: 640px; }
     .split--flip .split__text { order: 2; }
+    /* M3: a short headline column, the numbered points get the room */
+    .split--points .split__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+    .split--points h2 { font-size: var(--fs-display); line-height: 1; }
   }
 </style>

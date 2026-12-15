@@ -20,6 +20,15 @@ export const page: Page = {
       },
     },
     {
+      type: 'S9', code: 'H9',
+      slots: {
+        theme: 'forest',
+        // Franck, round 2: new quote. Round 3: moved up to follow the hero
+        statement: 'Skab noget smukt.',
+        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
+      },
+    },
+    {
       type: 'S2', code: 'H2',
       slots: {
         eyebrow: 'Fundamentet',
@@ -46,9 +55,10 @@ export const page: Page = {
         visual: {
           kind: 'wall',
           rows: [
-            [[img.tagPlanteliste, 'Dahlia'], [img.pTomat, 'Tomat'], [img.pAert, 'Ært'], [img.pSolsikke, 'Solsikke'], [img.pLavendel, 'Lavendel'], [img.pAgurk, 'Agurk'], [img.pBasilikum, 'Basilikum']],
-            [[img.pBoegehaek, 'Bøgehæk'], [img.pAubergine, 'Aubergine'], [img.tagVenner, 'Lavendel'], [img.pkTulipan, 'Tulipan'], [img.pkSyren, 'Syren'], [img.tagBede, 'Rose'], [img.pkAert, 'Ært']],
-            [[img.pSolsikke, 'Solsikke'], [img.pkTomat, 'Tomat'], [img.tagBilleder, 'Asters'], [img.pAgurk, 'Agurk'], [img.pBasilikum, 'Basilikum'], [img.pAubergine, 'Aubergine'], [img.pLavendel, 'Lavendel']],
+            // Round 3: 10 different paintings per row, so a row never runs out while it slides.
+            [[img.tagPlanteliste, 'Dahlia'], [img.wSyren, 'Syren'], [img.pTomat, 'Tomat'], [img.wYuzu, 'Yuzu'], [img.pSolsikke, 'Solsikke'], [img.wStorkenaeb, 'Storkenæb'], [img.pLavendel, 'Lavendel'], [img.jordbaer, 'Jordbær'], [img.pAgurk, 'Agurk'], [img.wAert, 'Ært']],
+            [[img.pBoegehaek, 'Bøgehæk'], [img.wSyriskRose, 'Syrisk rose'], [img.pAubergine, 'Aubergine'], [img.wTulipan, 'Tulipan'], [img.pBasilikum, 'Basilikum'], [img.wVedbend, 'Vedbend'], [img.tagBede, 'Rose'], [img.graeskar, 'Græskar'], [img.wTimian, 'Timian'], [img.tZinnia, 'Zinnia']],
+            [[img.wAebletrae, 'Æbletræ'], [img.pkTomat, 'Tomat'], [img.tagBilleder, 'Asters'], [img.wViol, 'Viol'], [img.pkSyren, 'Syren'], [img.tCosmos, 'Kosmos'], [img.pkAert, 'Ært'], [img.wTomat, 'Tomat'], [img.pkTulipan, 'Tulipan'], [img.tagVenner, 'Lavendel']],
           ].map((row) => row.map(([src, label]) => ({ img: deco(src as ImageMetadata), label: label as string }))),
         },
       },
@@ -145,15 +155,6 @@ export const page: Page = {
         flip: true,
         backdrop: { img: deco(img.panHortensia), style: 'full' },
         visual: { kind: 'device', device: 'tablet', tilt: true, img: { src: img.todo, alt: 'Gøremål for november med månedsoversigt og opgaver som Beskyt mod frost og Ryd efter sæsonen' } },
-      },
-    },
-    {
-      type: 'S9', code: 'H9',
-      slots: {
-        theme: 'forest',
-        // Franck, round 2: new quote; moved up before H7
-        statement: 'Skab noget smukt.',
-        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
       },
     },
     {

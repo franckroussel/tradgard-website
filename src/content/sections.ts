@@ -38,6 +38,8 @@ export type Visual =
   | { kind: 'wall'; rows: { img: Img; label: string }[][] }
   /** Round persona cards, optionally with a name, place and tier badge. */
   | { kind: 'people'; items: { img: Img; name?: string; place?: string; badge?: string }[]; style?: 'round' | 'tilted' | 'cards' }
+  /** Three big numbered points beside the headline (M3). */
+  | { kind: 'points'; items: Rich[] }
   /** A fan of painted plant cards (M10). */
   | { kind: 'fan'; imgs: Img[] };
 
