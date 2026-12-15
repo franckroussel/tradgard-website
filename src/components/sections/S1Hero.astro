@@ -22,7 +22,7 @@ const overhang = !backdrops && visual?.kind === 'device';
     <div class="hero__slides" aria-hidden="true">
       {backdrops.map((b, i) => (
         <div class:list={['hero__slide', i === 0 && 'is-active']} data-hero-slide>
-          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600, b.src.width]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600, b.src.width]} sizes="100vw" loading={i < 2 ? 'eager' : 'lazy'} />
         </div>
       ))}
     </div>
@@ -190,10 +190,11 @@ const overhang = !backdrops && visual?.kind === 'device';
     .hero--backdrop .hero__slides::after { background: var(--hero-backdrop-wash-desktop); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* The painting on show drifts in very slowly */
-    .hero__slide.is-active :global(img) { animation: hero-drift 9s ease-out both; }
+    /* The painting on show settles very slowly; the one leaving drifts back as it fades,
+       so nothing snaps when the line changes */
+    .hero__slide :global(img) { scale: 1.05; transition: scale var(--dur-hero-drift) ease-out; }
+    .hero__slide.is-active :global(img) { scale: 1; }
   }
-  @keyframes hero-drift { from { scale: 1.06; } to { scale: 1; } }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) and (min-width: 390px) {
