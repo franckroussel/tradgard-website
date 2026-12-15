@@ -14,24 +14,9 @@ export const page: Page = {
       slots: {
         theme: 'mint',
         crest,
-        h1: 'Din personlige',
-        h1Cycle: ['planteliste.', 'havekalender.', 'havementor.', 'Gratis.'],
-        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med et blomstrende ferskentræ og genveje til Min have, 88 Billeder og Gartneren' } },
-      },
-    },
-    {
-      type: 'S5', code: 'H1b',
-      slots: {
-        variant: 'index',
-        tags: [
-          { label: 'Planteliste', img: deco(img.tagPlanteliste), detail: 'Ét samlet overblik over alle dine planter og sorter — med billeder, kalender og pasning.' },
-          { label: 'Kalender', img: deco(img.tagKalender), detail: 'Såning, plantning, beskæring, blomstring og høst tilpasset dine lokale frostdatoer.' },
-          { label: 'Noter', img: deco(img.tagNoter), detail: 'Gem korte observationer med foto og dato på den enkelte plante og find dem altid igen.' },
-          { label: 'Bede', img: deco(img.tagBede), detail: 'Tegn dine bede med mål og solforhold, og se hvilke planter der står hvor.' },
-          { label: 'Billeder', img: deco(img.tagBilleder), detail: 'Dine havebilleder knyttet direkte til plante, bed og dato — slut med at scrolle kamerarullen.' },
-          { label: 'Mentor', img: deco(img.tagHavementor), detail: 'Forbind din foretrukne AI til din have og få konkrete svar ud fra dine egne planter.' },
-          { label: 'Venner', img: deco(img.tagVenner), detail: 'Del din have, dine billeder og små sæsonkonkurrencer i en lille, privat kreds.' },
-        ],
+        h1: 'Din personlige planteliste.',
+        h1Cycle: ['Din personlige\nplanteliste.', 'Din personlige\nhavekalender.', 'Din personlige\nhavementor.', 'Gratis.'],
+        visual: { kind: 'device', device: 'none', img: { src: img.heroPlanteliste, alt: 'Frugtparken i Trädgård med anemoner og genveje til Min have, 88 Billeder og Gartneren' } },
       },
     },
     {
@@ -193,6 +178,21 @@ export const page: Page = {
         // Order: Grete, Bjørn, Holger, Vera, Ida.
         tags: mentorTags(['En AI der faktisk kender din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),
         mobileList: true,
+      },
+    },
+    {
+      type: 'S5', code: 'H1b',
+      slots: {
+        variant: 'index',
+        tags: [
+          { label: 'Planteliste', img: deco(img.tagPlanteliste), detail: 'Ét samlet overblik over alle dine planter og sorter — med billeder, kalender og pasning.' },
+          { label: 'Kalender', img: deco(img.tagKalender), detail: 'Såning, plantning, beskæring, blomstring og høst tilpasset dine lokale frostdatoer.' },
+          { label: 'Noter', img: deco(img.tagNoter), detail: 'Gem korte observationer med foto og dato på den enkelte plante og find dem altid igen.' },
+          { label: 'Bede', img: deco(img.tagBede), detail: 'Tegn dine bede med mål og solforhold, og se hvilke planter der står hvor.' },
+          { label: 'Billeder', img: deco(img.tagBilleder), detail: 'Dine havebilleder knyttet direkte til plante, bed og dato — slut med at scrolle kamerarullen.' },
+          { label: 'Mentor', img: deco(img.tagHavementor), detail: 'Forbind din foretrukne AI til din have og få konkrete svar ud fra dine egne planter.' },
+          { label: 'Venner', img: deco(img.tagVenner), detail: 'Del din have, dine billeder og små sæsonkonkurrencer i en lille, privat kreds.' },
+        ],
       },
     },
   ],

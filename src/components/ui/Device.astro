@@ -11,7 +11,7 @@ interface Props {
   class?: string;
 }
 const { kind, img, sizes, eager = false, class: className } = Astro.props;
-const widths = [320, 480, 640, 960, 1280].filter((w) => w <= img.src.width * 1.01);
+const widths = [...new Set([...[320, 480, 640, 960, 1280].filter((w) => w < img.src.width), img.src.width])];
 ---
 <figure class:list={['device', `device--${kind}`, className]} data-tilt>
   <div class="device__screen">
@@ -20,6 +20,7 @@ const widths = [320, 480, 640, 960, 1280].filter((w) => w <= img.src.width * 1.0
       alt={img.alt}
       formats={['avif', 'webp']}
   fallbackFormat="webp"
+      quality={95}
       widths={widths.length ? widths : [img.src.width]}
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}

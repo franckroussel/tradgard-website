@@ -28,13 +28,9 @@ const overhang = visual.kind === 'device';
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1>
         {h1Cycle ? (
-          <>
-            {h1}
-            <br />
-            <span class="hero__cycle" data-typing={JSON.stringify(h1Cycle)}>
-              <span data-typing-text>{h1Cycle[0]}</span><span class="hero__caret" aria-hidden="true"></span>
-            </span>
-          </>
+          <span class="hero__cycle" data-typing={JSON.stringify(h1Cycle)}>
+            <span data-typing-text>{h1Cycle[0]}</span><span class="hero__caret" aria-hidden="true"></span>
+          </span>
         ) : h1}
       </h1>
       {lead && <p class="lead">{lead}</p>}
@@ -74,6 +70,7 @@ const overhang = visual.kind === 'device';
   .hero__actions { display: grid; justify-items: center; gap: var(--space-2); width: 100%; }
   .hero__actions :global(.hero__cta) { width: 100%; max-width: 320px; }
 
+  .hero__cycle { display: inline-block; white-space: pre-line; min-height: calc(2 * var(--lh-display) * 1em); }
   .hero__caret {
     display: inline-block;
     width: 0.06em;
@@ -83,10 +80,12 @@ const overhang = visual.kind === 'device';
     background: var(--green);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__caret { animation: hero-caret 1s steps(1) infinite; }
+    .hero__cycle { display: inline-block; white-space: pre-line; min-height: calc(2 * var(--lh-display) * 1em); }
+  .hero__caret { animation: hero-caret 1s steps(1) infinite; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__caret { display: none; }
+    .hero__cycle { display: inline-block; white-space: pre-line; min-height: calc(2 * var(--lh-display) * 1em); }
+  .hero__caret { display: none; }
   }
   @keyframes hero-caret { 50% { opacity: 0; } }
 
