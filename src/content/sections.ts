@@ -16,6 +16,8 @@ export type Visual =
   | { kind: 'devices'; main: Img; side: Img[] }
   /** Questions typed out one after another in large type (M1). */
   | { kind: 'typing'; label: string; lines: string[] }
+  /** A mentor quote card updated by clicking hang-tags (M1). */
+  | { kind: 'quote'; label: string; text: string }
   /** A card of lines that write themselves in as you scroll (M3). */
   | { kind: 'lines'; label: string; lines: string[] }
   /** Floating question bubbles (M2). */
@@ -57,6 +59,8 @@ export type PaintingCard =
 export interface S1Hero {
   eyebrow?: string; h1: string; h1Cycle?: string[]; lead?: string; cta?: Link; secondary?: Link;
   crest?: Img; visual?: Visual;
+  /** Optional hang-tag string integrated at the bottom of the hero (M1). */
+  tags?: HangTag[];
   /** Large paintings behind the text, crossfading to the next one with each typed line (H1). Replaces `visual`. */
   backdrops?: Img[];
   /** mint/forest: text left, visual right. paper: centred text card over a collage. */
@@ -84,12 +88,16 @@ export interface S4Strip {
   eyebrow?: string; h2: string; lead?: string; footnote?: string; link?: Link;
   months?: { label: string; img: Img }[]; visual?: Visual;
   points?: Rich[]; background?: Background;
+  /** Render `points` as a simple numbered 1-2-3-4 list. */
+  numbered?: boolean;
   /** Points in three or four columns on desktop (D2, B1 share). */
   columns?: 3 | 4;
 }
 export interface HangTag { label: string; line?: string; detail?: string; img: Img; href?: string }
 export interface S5HangTags {
   heading?: string; sub?: string; line?: string; link?: Link; tags: HangTag[];
+  /** Centre the heading block above the string. */
+  center?: boolean;
   /** index: rope + scroll row on mobile. grid: benefit string, 2-column grid on mobile. */
   variant: 'index' | 'grid'; background?: Background;
   /** Mobile: drop the rope and show a calm list, portrait beside its line (H8, M1b). */

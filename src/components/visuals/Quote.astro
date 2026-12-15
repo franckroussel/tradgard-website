@@ -1,0 +1,42 @@
+---
+/**
+ * M1: A selected mentor's quote in Fraunces inside a card that bridges the
+ * hero and the next section. Clicking any hang-tag updates the label and quote
+ * text via src/scripts/motion.ts → tagDetails().
+ */
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'quote' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+---
+<figure class="mquote" data-quote-card>
+  <figcaption class="mquote__label hand" data-quote-label>{v.label}</figcaption>
+  <blockquote class="mquote__text" data-quote-text>{v.text}</blockquote>
+</figure>
+
+<style>
+  .mquote {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 720px;
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    background: var(--forest);
+    border: var(--rule-width) solid var(--rule-on-dark);
+    border-radius: var(--radius-card-lg);
+    box-shadow: var(--shadow-float);
+    text-align: center;
+  }
+  .mquote__label { color: var(--on-dark-eyebrow); }
+  .mquote__text {
+    margin: 0;
+    color: var(--on-dark-head);
+    font-family: var(--font-serif);
+    font-size: var(--fs-quote);
+    line-height: var(--lh-quote);
+    text-wrap: balance;
+  }
+</style>

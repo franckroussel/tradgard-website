@@ -15,7 +15,7 @@ export const site = {
   /** Nav labels, spec: Global components → Nav labels. */
   nav: [
     { label: 'Højdepunkter', href: '/' },
-    { label: 'Få en mentor', href: '/mentor' },
+    { label: 'Dit havehold', href: '/mentor' },
     { label: 'Billeder', href: '/billeder' },
     { label: 'Deling', href: '/deling' },
     { label: 'Hvem er det til', href: '/hvem' },

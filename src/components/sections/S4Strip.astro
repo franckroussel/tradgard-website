@@ -13,7 +13,7 @@ import type { S4Strip } from '../../content/sections';
 
 interface Props { code: string; slots: S4Strip }
 const { code, slots } = Astro.props;
-const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper', columns } = slots;
+const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper', columns, numbered = false } = slots;
 ---
 <Section code={code} type="S4" background={background} class:list={['strip', visual?.kind === 'table' && 'strip--table']}>
   <div class="strip__intro container">
@@ -29,7 +29,7 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
           <li class="month" style={`--i: ${i}`} data-tall={i % 3 === 1 ? '' : undefined}>
             <div class="month__art">
               <Picture src={m.img.src} alt={m.img.alt} formats={['avif', 'webp']}
-  fallbackFormat="webp" widths={[96, 192]} sizes="96px" loading="lazy" />
+  fallbackFormat="webp" widths={[220, m.img.src.width].filter((v, i, a) => v <= m.img.src.width && a.indexOf(v) === i)} sizes="(min-width: 1024px) 160px, 96px" quality="high" loading="lazy" />
             </div>
             <span class="month__label">{m.label}</span>
           </li>
@@ -41,7 +41,15 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
 
   {points && (
     <div class="container">
-      <RichList items={points} class:list={['strip__points', columns && `strip__points--${columns}`]} />
+      {numbered ? (
+        <ul role="list" class="strip__points strip__points--plain">
+          {points.map((item) => (
+            <li>{item.lead ?? item.text}</li>
+          ))}
+        </ul>
+      ) : (
+        <RichList items={points} class:list={['strip__points', columns && `strip__points--${columns}`]} />
+      )}
     </div>
   )}
   {footnote && <p class="strip__foot small container">{footnote}</p>}
@@ -104,6 +112,7 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
   }
   .strip :global(.strip__points li) { max-width: 46ch; }
   .strip :global(.strip__points b) { display: block; margin-bottom: var(--space-1); }
+  .strip__points--plain li { font-size: var(--fs-lead); font-weight: 500; color: var(--ink); }
   .strip__foot { margin-top: var(--space-6); text-align: center; color: var(--text-soft); }
 
   @media (min-width: 768px) {

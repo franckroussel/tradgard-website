@@ -29,6 +29,7 @@ import panHortensia from '../assets/img/paintings/pan-hortensia.webp';
 import panKosmos from '../assets/img/paintings/pan-kosmos.webp';
 import bgSolsikke from '../assets/img/paintings/bg-solsikke.webp';
 import haveSolnedgang from '../assets/img/paintings/have-solnedgang.webp';
+import haveBaenk from '../assets/img/paintings/have-baenk.png';
 import tomatH4 from '../assets/img/paintings/h4-tomat.webp';
 import bgDrivhus from '../assets/img/paintings/bg-drivhus.webp';
 import cDahlia from '../assets/img/paintings/c-dahlia.jpg';
@@ -46,6 +47,7 @@ import bjorn from '../assets/img/mentors/mentor-bjorn.webp';
 import holger from '../assets/img/mentors/mentor-holger.webp';
 import vera from '../assets/img/mentors/mentor-vera.webp';
 import ida from '../assets/img/mentors/mentor-ida.webp';
+import hulemanden from '../assets/img/mentors/mentor-hulemanden.webp';
 // Months
 import jan from '../assets/img/months/jan.webp';
 import feb from '../assets/img/months/feb.webp';
@@ -132,7 +134,7 @@ import fWizard from '../assets/img/photos/f-wizard.webp';
 export const img = {
   crestDa,
   heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia, faktaTomat, faktaGrid, guideTomat,
-  panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
+  panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, haveBaenk, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
   bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b,
   grete, bjorn, holger, vera, ida,
   jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
@@ -163,6 +165,14 @@ export const months = [
   ['Jul', jul], ['Aug', aug], ['Sep', sep], ['Okt', okt], ['Nov', nov], ['Dec', dec],
 ].map(([label, src]) => ({ label: label as string, img: deco(src as ImageMetadata) }));
 
-/** The five mentor tags (H8, M1b): each mentor's portrait with a label set per page. */
+/** The five mentor tags (H8): each mentor's portrait with a label set per page. */
 export const mentorTags = (labels: [string, string, string, string, string]) =>
   Object.values(mentors).map((m, i) => ({ label: labels[i], img: deco(m.img) }));
+
+/** The core garden team shown in M1 (Gartneren + Kerneholdet). */
+export const coreTeamTags = [
+  { label: 'Gartneren', img: deco(bjorn), detail: '“Ugens tre opgaver, i den rækkefølge haven har brug for dem.”' },
+  { label: 'Mentoren', img: deco(holger), detail: '“Frost tirsdag, min ven. Figenen skal ind.”' },
+  { label: 'Hulemanden', img: deco(hulemanden), detail: '“Vand. Nu. Ikke i morgen.”' },
+  { label: 'Arkitekten', img: deco(vera), detail: '“Bar jord fra november til maj er spild af et godt bed.”' },
+];

@@ -26,7 +26,8 @@ export const page: Page = {
       type: 'S5', code: 'H1b',
       slots: {
         variant: 'index',
-        heading: 'Hvad er Trädgård?',
+        heading: 'Alle haver har brug for en gartner',
+        center: true,
         mobileList: true,
         tags: [
           { label: 'Planteliste', img: deco(img.tagPlanteliste) },
@@ -34,7 +35,7 @@ export const page: Page = {
           { label: 'Noter', img: deco(img.tagNoter) },
           { label: 'Bede', img: deco(img.tagBede) },
           { label: 'Billeder', img: deco(img.tagBilleder) },
-          { label: 'Mentor', img: deco(img.tagHavementor) },
+          { label: 'Haveholdet', img: deco(img.tagHavementor) },
           { label: 'Venner', img: deco(img.tagVenner) },
         ],
       },
@@ -45,7 +46,7 @@ export const page: Page = {
         theme: 'forest',
         // Franck, round 2: new quote. Round 3: moved up to follow the hero
         statement: 'Skab noget smukt i 2027',
-        photo: { src: img.haveSolnedgang, alt: 'Malet have i solnedgang med terrasse, lavendelbede og et gult hus' },
+        photo: { src: img.haveBaenk, alt: 'Akvarel af en have med blomstrende æbletræ, tulipaner, højbede og en pige på en grøn bænk' },
       },
     },
     {
@@ -53,13 +54,12 @@ export const page: Page = {
       slots: {
         eyebrow: 'Fundamentet',
         h2: 'Det hele starter med en god planteliste.',
-        lead: 'Ét samlet overblik: Fra fem planter på altanen til tre hundrede stauder — når listen er inde, klarer Trädgård resten.',
         items: [
-          { text: 'Enkelt at holde styr på planter og sorter' },
-          { text: 'Kalender for alle planter' },
+          { text: 'Nemt at holde styr på planter og sorter' },
+          { text: 'Personlig kalender for alle dine planter' },
           { text: 'Simple vejledninger, tilpasset din klimazone' },
           { text: 'Noter, billeder og ratings. Alt er samlet og tilgængeligt' },
-          { text: 'Tilføj nemt ved at søge, skrive en liste eller lade din agent udfylde den' },
+          { text: 'Tilføj planter nemt ved at søge eller skrive en liste' },
         ],
         visual: { kind: 'device', device: 'tablet', bleed: true, img: { src: img.listePlanteliste, alt: 'Plantelisten i Trädgård: agurk, ahorn og prydløg med sorter, antal og billeder' } },
         motion: 'zoom',
@@ -70,7 +70,7 @@ export const page: Page = {
       slots: {
         eyebrow: 'Plantekataloget',
         h2: 'Alle verdens planter. Samlet et sted.',
-        lead: 'Kataloget er enormt — stort set alle verdens planter og sorter*, med billeder og pasning på dansk.',
+        lead: 'Plantekataloget er nærmest uendeligt, med indhold skrevet på dansk',
         footnote: '* Mangler en plante, så skriv den ind, og information vil blive tilføjet.',
         visual: {
           kind: 'wall',
@@ -112,11 +112,12 @@ export const page: Page = {
         eyebrow: 'Havekalender',
         h2: 'Den ultimative kalender',
         months,
+        numbered: true,
         points: [
-          { lead: 'Aktivitetsspor for hver plante', text: 'Såning, plantning, beskæring, blomstring og høst lagt klart ud over hele året.' },
-          { lead: 'Forankret i dine lokale frostdatoer', text: 'Hvert vindue rykker sig efter dit virkelige klima. "Grav dahliaknoldene op" kommer før frosten, ikke bagefter.' },
-          { lead: 'Skræddersyet til netop dine planter', text: 'Råd til de planter, du faktisk har — i stedet for dem, havecenteret gerne vil sælge dig.' },
-          { lead: 'Dybdegående danske guides ét tryk væk', text: 'Tryk på en hvilken som helst aktivitet og få klar, lokalt tilpasset vejledning på dit eget sprog.' },
+          { text: 'Aktivitetsspor for hver plante' },
+          { text: 'Forankret i dine lokale frostdatoer' },
+          { text: 'Skræddersyet til netop dine planter' },
+          { text: 'Dybdegående danske guides ét tryk væk' },
         ],
       },
     },
@@ -192,9 +193,9 @@ export const page: Page = {
       slots: {
         variant: 'index',
         background: 'mint',
-        heading: 'Enhver gartner bør have en personlig mentor',
-        line: 'Del din have med din foretrukne AI og få adgang til et nyt niveau af sparring',
-        link: { label: 'Mød din havementor →', href: '/mentor' },
+        heading: 'Nu kan alle få et verdensklasse havehold',
+        line: 'Gartneren, Mentoren, Hulemanden og Arkitekten kender dine planter, dine bede og dit klima — og giver dig præcis de svar, din have har brug for.',
+        link: { label: 'Mød dit nye havehold →', href: '/mentor' },
         // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
         // Order: Grete, Bjørn, Holger, Vera, Ida.
         tags: mentorTags(['En AI der faktisk kender din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),

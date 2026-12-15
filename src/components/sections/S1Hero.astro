@@ -7,22 +7,23 @@
 import { Picture } from 'astro:assets';
 import Section from './Section.astro';
 import Button from '../ui/Button.astro';
+import HangTagString from '../ui/HangTagString.astro';
 import Visual from '../visuals/Visual.astro';
 import type { S1Hero } from '../../content/sections';
 
 interface Props { code: string; slots: S1Hero }
 const { code, slots } = Astro.props;
-const { eyebrow, h1, h1Cycle, lead, cta, secondary, crest, visual, theme, backdrops } = slots;
+const { eyebrow, h1, h1Cycle, lead, cta, secondary, crest, visual, tags, theme, backdrops } = slots;
 const background = theme === 'forest' ? 'forest' : theme === 'paper' ? 'paper' : 'mint';
 // A screenshot runs into the next section; other visuals sit inside the hero.
 const overhang = !backdrops && visual?.kind === 'device';
 ---
-<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang', backdrops && 'hero--backdrop']}>
+<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang', backdrops && 'hero--backdrop', tags && 'hero--tags']}>
   {backdrops && (
     <div class="hero__slides" aria-hidden="true">
       {backdrops.map((b, i) => (
         <div class:list={['hero__slide', i === 0 && 'is-active']} data-hero-slide>
-          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600, b.src.width]} sizes="100vw" loading={i < 2 ? 'eager' : 'lazy'} />
+          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[b.src.width]} sizes="100vw" quality="high" loading={i < 2 ? 'eager' : 'lazy'} />
         </div>
       ))}
     </div>
@@ -53,12 +54,18 @@ const overhang = !backdrops && visual?.kind === 'device';
         </div>
       )}
     </div>
-    {theme !== 'paper' && visual && (
+    {theme !== 'paper' && visual && visual.kind !== 'quote' && (
       <div class="hero__visual">
         <Visual visual={visual} sizes="(min-width: 1024px) 600px, 440px" eager />
       </div>
     )}
   </div>
+  {tags && <HangTagString tags={tags} variant="index" mobileList inlineQuote={visual?.kind === 'quote'} class="hero__tags" />}
+  {theme !== 'paper' && visual?.kind === 'quote' && (
+    <div class="hero__quote container">
+      <Visual visual={visual} />
+    </div>
+  )}
 </Section>
 
 <style>
@@ -119,6 +126,9 @@ const overhang = !backdrops && visual?.kind === 'device';
   }
   .hero__visual :global(.device__screen) { border-radius: var(--radius-card-lg); }
   .hero--forest .hero__visual { max-width: 560px; }
+  .hero--tags { overflow-x: clip; padding-bottom: 0; }
+  :global(.hero__tags) { margin-top: var(--space-6); }
+  .hero__quote { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: var(--space-6); translate: 0 25%; }
 
   /* Paper: a centred text card over the collage */
   .hero--paper { padding-top: 0; }
@@ -134,8 +144,13 @@ const overhang = !backdrops && visual?.kind === 'device';
     .hero { padding-top: var(--space-9); min-height: 640px; }
     .hero--overhang { --overhang: 80px; }
     .hero.hero--forest { padding-block: var(--space-8); }
+    .hero.hero--forest.hero--tags { min-height: auto; padding-block: var(--space-7) 0; }
     .hero.hero--forest .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+    .hero.hero--forest.hero--tags .hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
     .hero.hero--forest .hero__text { max-width: 720px; padding-bottom: 0; }
+    .hero.hero--forest.hero--tags .hero__text { justify-items: center; max-width: 960px; }
+    .hero--tags :global(.hero__tags) { margin-top: var(--space-6); }
+    .hero__quote { margin-top: var(--space-3); translate: 0 50%; }
     .hero--paper { display: grid; align-items: end; min-height: var(--hero-collage-h); padding-top: var(--hero-collage-top); padding-bottom: 0; }
     .hero--paper .hero__inner { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
     .hero--paper .hero__text { justify-items: center; align-self: end; padding: var(--space-7) var(--space-8); margin-bottom: calc(-1 * var(--space-8)); rotate: -1.5deg; }
@@ -186,18 +201,18 @@ const overhang = !backdrops && visual?.kind === 'device';
   .hero--backdrop .hero__inner { position: relative; z-index: 1; }
   .hero--backdrop .hero__text { padding-bottom: 0; }
   @media (max-width: 1023px) {
-    .hero--backdrop .hero__text { gap: var(--space-4); }
-    .hero--backdrop .hero__crest { width: var(--crest-mobile); }
-    .hero--backdrop h1 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+    .hero--backdrop { align-items: start; padding-block: var(--space-5) var(--space-7); }
+    .hero--backdrop .hero__text { gap: var(--space-5); }
+    .hero--backdrop .hero__crest { width: 112px; }
+    .hero--backdrop h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
   }
   @media (min-width: 1024px) {
-    .hero.hero--backdrop { padding-block: var(--space-8); }
+    .hero.hero--backdrop { align-items: start; padding-block: var(--space-7) var(--space-8); }
     .hero--backdrop .hero__inner { grid-template-columns: minmax(0, 1fr); }
-    /* Crest steady on the left, the typed line on the right */
-    .hero--backdrop .hero__text { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-7); max-width: 860px; text-align: left; }
-    .hero--backdrop .hero__text > :global(picture) { grid-row: 1 / span 2; }
-    .hero--backdrop h1 { width: 18ch; }
-    .hero--backdrop h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    /* Typed quote and crest balanced on the left side, clear of the flowers on the right */
+    .hero--backdrop .hero__text { justify-self: start; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: var(--space-6); max-width: 540px; text-align: left; }
+    .hero--backdrop .hero__crest { grid-column: 1; grid-row: 2; justify-self: center; margin-top: var(--space-3); }
+    .hero--backdrop h1 { grid-column: 1; grid-row: 1; width: 14ch; font-size: var(--fs-h2); line-height: var(--lh-h2); }
     .hero--backdrop .hero__slides::after { background: var(--hero-backdrop-wash-desktop); }
   }
   @media (prefers-reduced-motion: no-preference) {

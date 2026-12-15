@@ -4,7 +4,7 @@
  */
 import type { Page, S6Chat } from '../sections';
 import { site } from '../site';
-import { img, deco, mentors, mentorTags } from '../media';
+import { img, deco, mentors, coreTeamTags } from '../media';
 
 type M = keyof typeof mentors;
 const chat = (who: M, eyebrow: string, h2: string, question: string, answer: string, extra: Partial<S6Chat> = {}): S6Chat => ({
@@ -16,62 +16,28 @@ const chat = (who: M, eyebrow: string, h2: string, question: string, answer: str
 });
 
 export const page: Page = {
-  title: 'Få en mentor',
+  title: 'Dit havehold',
   sections: [
     {
       type: 'S1', code: 'M1',
       slots: {
         theme: 'forest',
         eyebrow: 'Din have + AI',
-        h1: 'Forbind din AI. Og få en mentor, der kender din have.',
-        lead: 'AI ved næsten alt om haver — bare ikke om din. Ved at koble din foretrukne AI sammen med Trädgård forvandler du en almindelig chat til en havementor, der kender dine planter, dine bede og dit klima.',
-        cta: site.cta,
+        h1: 'Mød dit nye havehold',
         visual: {
-          kind: 'typing',
-          label: 'Du spørger bare …',
-          lines: [
-            'Hvad skal jeg lave i haven i weekenden?',
-            'Er der noget, jeg skal nå før frosten på torsdag?',
-            'Skal jeg vande noget i aften?',
-            'Har jeg glemt noget i denne måned?',
-            'Er der noget, jeg bør bestille snart?',
-          ],
+          kind: 'quote',
+          label: `${coreTeamTags[0]!.label} siger …`,
+          text: coreTeamTags[0]!.detail,
         },
-      },
-    },
-    {
-      type: 'S5', code: 'M1b',
-      slots: {
-        variant: 'index', background: 'forest', mobileList: true,
-        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
-        // Order: Grete, Bjørn, Holger, Vera, Ida — each matches the use case that mentor answers below.
-        tags: mentorTags(['Gode svar gemt på planten', 'Fredagsbriefing med vejret', 'Spørg helt enkelt', 'Skitser af dine bede', 'Bestil før det er udsolgt']),
-      },
-    },
-    {
-      type: 'S2', code: 'M2',
-      slots: {
-        eyebrow: 'AI i dag',
-        h2: 'Din AI chat er allerede fantastisk.',
-        lead: 'AI er i dag en dygtig sparringspartner, som alle har adgang til. Den har læst alle havebøger, set samtlige Youtube videoer og kan alle encyklopædier udenad.',
-        visual: {
-          kind: 'bubbles',
-          items: [
-            '"Hvilken plante er det her?"',
-            '"Hvad spiser mine grønkålsblade — og hvordan stopper jeg det uden sprøjtemidler?"',
-            '"Hvilke stauder trives i tør skygge og blomstrer sent på sommeren?"',
-            '"Kan jeg forspire agurker indendørs i denne uge?"',
-            '"Giv mig tre farvepaletter til en snitblomsterkant."',
-          ],
-        },
+        tags: coreTeamTags,
       },
     },
     {
       type: 'S9', code: 'M2b',
       slots: {
         theme: 'paper',
-        // Franck, review round 2: new statement, no subheader
-        statement: 'Men den kræver du er god til at stille spørgsmål.',
+        eyebrow: 'AI i dag',
+        statement: 'Din AI chat er allerede fantastisk. Men den kræver, du er god til at stille spørgsmål.',
       },
     },
     {
@@ -96,7 +62,7 @@ export const page: Page = {
       slots: {
         theme: 'forest',
         roundels: [deco(img.cDahlia), deco(img.cRose), deco(img.cKrokus), deco(img.cLavendel)],
-        eyebrow: 'Hvad din havementor kan hjælpe dig med',
+        eyebrow: 'Hvad dit havehold kan hjælpe dig med',
         statement: 'Få gode svar. Også på de spørgsmål du ikke kan stille.',
         line: 'Når din AI kender din have, giver selv de korteste spørgsmål mere tilbage, end du havde regnet med.',
       },
@@ -105,7 +71,8 @@ export const page: Page = {
       type: 'S6', code: 'M5a',
       slots: chat('holger', 'Stil de helt enkle spørgsmål', 'Du behøver ikke forklare din have igen og igen',
         '"Hvad skal jeg lave i haven i weekenden?"',
-        'Tre ting: Dine dahliaer i bed 2 skal op før frosten torsdag. Rosen ‘Desdemona’ har ikke fået regn i ni dage og trænger til en god vanding. Og tulipanløgene til forbedet ligger stadig i skuret — lørdag er perfekt til at få dem i jorden.'),
+        'Tre ting: Dine dahliaer i bed 2 skal op før frosten torsdag. Rosen ‘Desdemona’ har ikke fået regn i ni dage og trænger til en god vanding. Og tulipanløgene til forbedet ligger stadig i skuret — lørdag er perfekt til at få dem i jorden.',
+        { answerLabel: 'Mentoren svarer' }),
     },
     {
       type: 'S6', code: 'M5b',

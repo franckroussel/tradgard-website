@@ -28,8 +28,9 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
           alt={k === 0 ? p.alt : ''}
           formats={['avif', 'webp']}
   fallbackFormat="webp"
-          widths={[640, 960, 1440, 1920].filter((w) => w <= p.src.width * 1.25)}
+          widths={[p.src.width]}
           sizes="100vw"
+          quality="high"
           loading="lazy"
         />
       ))}
@@ -61,7 +62,7 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
       <figure class="pscreens">
         <div class="pscreens__screen">
           {card.imgs.map((im, k) => (
-            <Pic img={k === 0 ? im : { src: im.src, alt: '' }} w={320} sizes="(min-width: 1024px) 300px, 260px" class="pscreens__img" style={`--k: ${k}`} />
+            <Pic img={k === 0 ? im : { src: im.src, alt: '' }} w={600} sizes="(min-width: 1024px) 300px, 260px" class="pscreens__img" style={`--k: ${k}`} />
           ))}
         </div>
       </figure>
@@ -137,17 +138,17 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
   .wc__layer:not([data-k="0"]) { opacity: 0; }
 
   @media (min-width: 1024px) {
-    .wc { display: block; min-height: 640px; }
+    .wc { display: block; min-height: 540px; }
     .wc__art { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; z-index: -1; }
     .wc__art::before {
       inset: 0;
       height: auto;
-      width: 62%;
-      background: linear-gradient(90deg, var(--scrim-paper) 0%, var(--scrim-paper) 55%, var(--scrim-paper-0) 100%);
+      width: 60%;
+      background: linear-gradient(90deg, var(--scrim-paper) 0%, var(--scrim-paper) 64%, var(--scrim-paper-0) 100%);
     }
     .wc__layer, .wc__layer :global(img) { object-position: 100% 50%; }
-    .wc__inner { padding-block: var(--section-pad-y) calc(var(--section-pad-y) + var(--space-4)); }
-    .wc__text { min-height: 420px; align-content: center; }
+    .wc__inner { padding-block: var(--space-8); }
+    .wc__text { min-height: 360px; gap: var(--space-4); align-content: center; }
   }
 
   /* H6a: a painted lead line only — big text, the painting carries the rest */
@@ -247,7 +248,7 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
     /* Parallax: the painting moves ~12 % slower than the text. Off under 390 px. */
     @media (prefers-reduced-motion: no-preference) and (min-width: 390px) {
       .wc__drift {
-        inset: -8% 0;
+        inset: -4% 0;
         animation-name: wc-drift;
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -258,5 +259,5 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
   }
   @keyframes wc-in { to { opacity: 1; } }
   @keyframes game-grow { from { background-size: 0% 100%, auto; } }
-  @keyframes wc-drift { from { translate: 0 -6%; } to { translate: 0 6%; } }
+  @keyframes wc-drift { from { translate: 0 -3%; } to { translate: 0 3%; } }
 </style>

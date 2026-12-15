@@ -158,15 +158,26 @@ function readMore() {
   });
 }
 
-/** Hang-tag detail: clicking a tag reveals its short description underneath. */
+/** Hang-tag detail: clicking a tag updates the hero quote card or reveals its pill underneath. */
 function tagDetails() {
-  document.querySelectorAll<HTMLElement>('.tags').forEach((section) => {
+  document.querySelectorAll<HTMLElement>('.tags-string').forEach((section) => {
+    const quoteCard = section.closest('[data-section]')?.querySelector<HTMLElement>('[data-quote-card]');
+    const quoteLabel = quoteCard?.querySelector<HTMLElement>('[data-quote-label]');
+    const quoteText = quoteCard?.querySelector<HTMLElement>('[data-quote-text]');
     const panel = section.querySelector<HTMLElement>('[data-tag-panel]');
     const text = section.querySelector<HTMLElement>('[data-tag-text]');
     const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-tag-detail]')];
-    if (!panel || !text || !buttons.length) return;
+    if (!buttons.length) return;
     buttons.forEach((btn) => {
       on(btn, 'click', () => {
+        if (quoteCard && quoteLabel && quoteText) {
+          buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          quoteLabel.textContent = `${btn.dataset.tagLabel ?? ''} siger …`;
+          quoteText.textContent = btn.dataset.tagDetail ?? '';
+          return;
+        }
+        if (!panel || !text) return;
         const active = btn.getAttribute('aria-pressed') === 'true';
         buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
         if (active) {
