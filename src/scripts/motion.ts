@@ -131,7 +131,7 @@ function typingLoop() {
       const stopAt = commonPrefix(text, lines[next]);
       pos += dir;
       out.textContent = text.slice(0, Math.max(0, pos));
-      let wait = dir > 0 ? 55 : 22;
+      let wait = dir > 0 ? 30 : 9;
       if (dir > 0 && pos >= text.length) { dir = -1; wait = 2400; }
       else if (dir < 0 && pos <= stopAt) { line = next; dir = 1; wait = 400; if (slides.length) show(line); }
       timer = window.setTimeout(step, wait);
