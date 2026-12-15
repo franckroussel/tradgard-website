@@ -22,7 +22,7 @@ const overhang = !backdrops && visual?.kind === 'device';
     <div class="hero__slides" aria-hidden="true">
       {backdrops.map((b, i) => (
         <div class:list={['hero__slide', i === 0 && 'is-active']} data-hero-slide>
-          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          <Picture src={b.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 1600, b.src.width]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
         </div>
       ))}
     </div>
@@ -182,7 +182,10 @@ const overhang = !backdrops && visual?.kind === 'device';
   @media (min-width: 1024px) {
     .hero.hero--backdrop { padding-block: var(--space-8); }
     .hero--backdrop .hero__inner { grid-template-columns: minmax(0, 1fr); }
-    .hero--backdrop .hero__text { justify-self: start; justify-items: center; max-width: 620px; text-align: center; }
+    /* Crest steady on the left, the typed line on the right */
+    .hero--backdrop .hero__text { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-7); max-width: 860px; text-align: left; }
+    .hero--backdrop .hero__text > :global(picture) { grid-row: 1 / span 2; }
+    .hero--backdrop h1 { min-width: 11ch; }
     .hero--backdrop h1 { font-size: var(--fs-hero-desktop); }
     .hero--backdrop .hero__slides::after { background: var(--hero-backdrop-wash-desktop); }
   }
