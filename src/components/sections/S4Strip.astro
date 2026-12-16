@@ -15,7 +15,7 @@ interface Props { code: string; slots: S4Strip }
 const { code, slots } = Astro.props;
 const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points, background = 'paper', columns, numbered = false } = slots;
 ---
-<Section code={code} type="S4" background={background} class:list={['strip', visual?.kind === 'table' && 'strip--table']}>
+<Section code={code} type="S4" background={background} class:list={['strip', (visual?.kind === 'table' || visual?.kind === 'faq') && 'strip--table']}>
   <div class="strip__intro container">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     {first ? <h1 class="h1-as-h2">{h2}</h1> : <h2>{h2}</h2>}

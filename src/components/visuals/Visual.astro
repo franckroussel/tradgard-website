@@ -20,6 +20,7 @@ import Fan from './Fan.astro';
 import Bouquet from './Bouquet.astro';
 import Points from './Points.astro';
 import SpecTable from './SpecTable.astro';
+import FaqList from './FaqList.astro';
 
 interface Props { visual: Visual; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
 const { visual: v, sizes, eager, motion } = Astro.props;
@@ -43,3 +44,4 @@ const { visual: v, sizes, eager, motion } = Astro.props;
 {v.kind === 'bouquet' && <Bouquet v={v} />}
 {v.kind === 'points' && <Points v={v} />}
 {v.kind === 'table' && <SpecTable v={v} />}
+{v.kind === 'faq' && <FaqList v={v} />}

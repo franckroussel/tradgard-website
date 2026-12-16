@@ -47,7 +47,9 @@ export type Visual =
   /** A spec table: rows grouped under headings, one column per tier (P2). `true` = included. */
   | { kind: 'table'; columns: string[]; groups: { heading: string; rows: { label: string; cells: (string | boolean)[] }[] }[]; note?: string }
   /** A fan of painted plant cards (M10). */
-  | { kind: 'fan'; imgs: Img[] };
+  | { kind: 'fan'; imgs: Img[] }
+  /** Grouped Q&A accordion (P3). */
+  | { kind: 'faq'; groups: { heading: string; items: { q: string; a: (string | { lead?: string; text: string })[]; link?: Link }[] }[] };
 
 /** A card laid over an S3 painting. */
 export type PaintingCard =
