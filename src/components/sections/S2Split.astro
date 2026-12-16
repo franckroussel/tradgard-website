@@ -77,11 +77,12 @@ const bleed = visual.kind === 'device' && visual.bleed;
 
   @media (min-width: 1024px) {
     .split__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+    .split--bleed .split__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); }
     .split--flip .split__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .split__text { max-width: 640px; }
     /* A screen never runs taller than the section: crop it from the bottom */
     .split :global(.device__screen) { max-height: 560px; }
-    .split--bleed :global(.device__screen) { max-height: 640px; }
+    .split--bleed :global(.device__screen) { max-height: 680px; }
     .split--flip .split__text { order: 2; }
     /* M3: a short headline column, the numbered points get the room */
     .split--points .split__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }

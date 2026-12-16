@@ -18,9 +18,18 @@ import todo from '../assets/img/screens/todo-hero-full.webp';
 import noter from '../assets/img/screens/noter-hero2.webp';
 import bede from '../assets/img/screens/bede-rundbedet.jpg';
 import delFrugtparken from '../assets/img/screens/del-frugtparken.webp';
+import delFrugtparkenV2 from '../assets/img/screens/del-frugtparken-v2.jpg';
+import delFrugtparkenKreds from '../assets/img/screens/del-frugtparken-kreds.png';
+import delDahliaFeed from '../assets/img/screens/del-dahlia-feed.png';
 import delDahlia from '../assets/img/screens/del-dahlia-journal.webp';
+import delPlanteliste from '../assets/img/screens/del-planteliste.png';
+import delPlantelisteHires from '../assets/img/screens/del-planteliste-hires.png';
+import delTomatVarieties from '../assets/img/screens/del-tomat-varieties.png';
 import faktaTomat from '../assets/img/screens/fakta-tomat.webp';
 import faktaGrid from '../assets/img/screens/fakta-grid.webp';
+import faktaSolsikke from '../assets/img/screens/fakta-solsikke.png';
+import pasningTomat from '../assets/img/screens/pasning-tomat.png';
+import haveholdetChat from '../assets/img/screens/haveholdet-chat.png';
 import guideTomat from '../assets/img/screens/guide-tomat-spiring.webp';
 // Paintings
 import panAgurk from '../assets/img/paintings/pan-agurk.webp';
@@ -41,13 +50,15 @@ import bgPaeon from '../assets/img/paintings/bg-paeon.webp';
 import bgGraeskar from '../assets/img/paintings/bg-graeskar.webp';
 import bgRoser from '../assets/img/paintings/bg-roser.webp';
 import bgDrivhusM7b from '../assets/img/paintings/bg-drivhus-m7b.webp';
+import heroVintergaek from '../assets/img/paintings/hero-vintergaek.png';
+import heroJordbaer from '../assets/img/paintings/hero-jordbaer.png';
+import heroTomat from '../assets/img/paintings/hero-tomat.png';
 // Mentors
-import grete from '../assets/img/mentors/mentor-grete.webp';
-import bjorn from '../assets/img/mentors/mentor-bjorn.webp';
-import holger from '../assets/img/mentors/mentor-holger.webp';
-import vera from '../assets/img/mentors/mentor-vera.webp';
-import ida from '../assets/img/mentors/mentor-ida.webp';
-import hulemanden from '../assets/img/mentors/mentor-hulemanden.webp';
+import avatarMentoren from '../assets/img/mentors/avatar-mentoren.png';
+import avatarArkitekten from '../assets/img/mentors/avatar-arkitekten.png';
+import avatarHulemanden from '../assets/img/mentors/avatar-hulemanden.png';
+import avatarBotanikeren from '../assets/img/mentors/avatar-botanikeren.png';
+import haveholdetFamilie from '../assets/img/mentors/haveholdet-familie-ink.png';
 // Months
 import jan from '../assets/img/months/jan.webp';
 import feb from '../assets/img/months/feb.webp';
@@ -74,6 +85,18 @@ import avLush from '../assets/img/personas/av-lush.webp';
 import avFreckledWater from '../assets/img/personas/av-freckled-water.webp';
 import avHerbs from '../assets/img/personas/av-herbs.webp';
 import avBouquet from '../assets/img/personas/av-bouquet.webp';
+import avMetteLavendel from '../assets/img/personas/av-mette-lavendel.jpg';
+import avJonasArtiskok from '../assets/img/personas/av-jonas-artiskok.jpg';
+import selNy from '../assets/img/personas/sel-ny.png';
+import selFamilie1 from '../assets/img/personas/sel-familie-1.png';
+import selFamilie2 from '../assets/img/personas/sel-familie-2.png';
+import selFamilie3 from '../assets/img/personas/sel-familie-3.png';
+import selErfaren1 from '../assets/img/personas/sel-erfaren-1.png';
+import selErfaren2 from '../assets/img/personas/sel-erfaren-2.png';
+import selNord1 from '../assets/img/personas/sel-nord-1.png';
+import selNord2 from '../assets/img/personas/sel-nord-2.png';
+import selBolig from '../assets/img/personas/sel-bolig.png';
+import selAltan from '../assets/img/personas/sel-altan.png';
 // Tag images (painted)
 import tagPlanteliste from '../assets/img/tags/planteliste.jpg';
 import tagKalender from '../assets/img/tags/kalender.jpg';
@@ -133,12 +156,13 @@ import fWizard from '../assets/img/photos/f-wizard.webp';
 
 export const img = {
   crestDa,
-  heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delDahlia, faktaTomat, faktaGrid, guideTomat,
+  heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delFrugtparkenV2, delFrugtparkenKreds, delDahlia, delDahliaFeed, delPlanteliste, delPlantelisteHires, delTomatVarieties, faktaTomat, faktaGrid, faktaSolsikke, pasningTomat, haveholdetChat, guideTomat,
   panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, haveBaenk, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
-  bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b,
-  grete, bjorn, holger, vera, ida,
+  bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b, heroVintergaek, heroJordbaer, heroTomat,
+  avatarMentoren, avatarArkitekten, avatarHulemanden, avatarBotanikeren, haveholdetFamilie,
   jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
-  avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet,
+  avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet, avMetteLavendel, avJonasArtiskok,
+  selNy, selFamilie1, selFamilie2, selFamilie3, selErfaren1, selErfaren2, selNord1, selNord2, selBolig, selAltan,
   tagPlanteliste, tagKalender, tagHavementor, tagNoter, tagBede, tagBilleder, tagVenner,
   pAert, pAgurk, pAubergine, pBasilikum, pBoegehaek, pLavendel, pSolsikke, pTomat, pVintergaek, mTimian, mAert, mAeble,
   pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar, tZinnia, tCosmos,
@@ -153,11 +177,11 @@ export const deco = (src: ImageMetadata): Img => ({ src, alt: '' });
 export const crest: Img = { src: crestDa, alt: 'Trädgård Danmark-våbenskjoldet' };
 
 export const mentors = {
-  grete: { name: 'Grete', img: grete },
-  bjorn: { name: 'Bjørn', img: bjorn },
-  holger: { name: 'Holger', img: holger },
-  vera: { name: 'Vera', img: vera },
-  ida: { name: 'Ida', img: ida },
+  grete: { name: 'Mentoren', img: avatarMentoren },
+  bjorn: { name: 'Hulemanden', img: avatarHulemanden },
+  holger: { name: 'Mentoren', img: avatarMentoren },
+  vera: { name: 'Arkitekten', img: avatarArkitekten },
+  ida: { name: 'Botanikeren', img: avatarBotanikeren },
 };
 
 export const months = [
@@ -165,14 +189,14 @@ export const months = [
   ['Jul', jul], ['Aug', aug], ['Sep', sep], ['Okt', okt], ['Nov', nov], ['Dec', dec],
 ].map(([label, src]) => ({ label: label as string, img: deco(src as ImageMetadata) }));
 
-/** The five mentor tags (H8): each mentor's portrait with a label set per page. */
+/** The four mentor tags (H8): each open-eyes avatar with a label set per page. */
 export const mentorTags = (labels: [string, string, string, string, string]) =>
   Object.values(mentors).map((m, i) => ({ label: labels[i], img: deco(m.img) }));
 
-/** The core garden team shown in M1 (Gartneren + Kerneholdet). */
+/** The core garden team (Mentoren, Arkitekten, Hulemanden, Botanikeren) with short role descriptions. */
 export const coreTeamTags = [
-  { label: 'Gartneren', img: deco(bjorn), detail: '“Ugens tre opgaver, i den rækkefølge haven har brug for dem.”' },
-  { label: 'Mentoren', img: deco(holger), detail: '“Frost tirsdag, min ven. Figenen skal ind.”' },
-  { label: 'Hulemanden', img: deco(hulemanden), detail: '“Vand. Nu. Ikke i morgen.”' },
-  { label: 'Arkitekten', img: deco(vera), detail: '“Bar jord fra november til maj er spild af et godt bed.”' },
+  { label: 'Mentoren', img: deco(avatarMentoren), line: 'Din erfarne sparringspartner i hverdagen' },
+  { label: 'Arkitekten', img: deco(avatarArkitekten), line: 'Tegner bedlayouts, former og sammensætninger' },
+  { label: 'Hulemanden', img: deco(avatarHulemanden), line: 'Korte, kontante beskeder om hvad der skal gøres nu' },
+  { label: 'Botanikeren', img: deco(avatarBotanikeren), line: 'Nørdet planteviden, sorter og sæsonens opgaver' },
 ];

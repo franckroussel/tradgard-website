@@ -22,7 +22,7 @@ const { id, quote, name, subline, intro, challengesHeading, challenges, portrait
     <div class="persona__body">
       <div class="persona__arch">
         <Picture src={portrait.src} alt={portrait.alt} formats={['avif', 'webp']}
-  fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 320px, 240px" loading="lazy" />
+  fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 320px, 240px" quality="high" loading="lazy" />
       </div>
       <div class="persona__text">
         <h2>{name}</h2>

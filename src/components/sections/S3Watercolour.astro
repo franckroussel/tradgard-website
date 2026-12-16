@@ -184,8 +184,8 @@ const { eyebrow, h2, lead, items, paintings, bleedTo = 'paper', card, lineOnly =
 
   /* H4 (round 2): a phone whose screen changes with the painting, like H5b */
   .pscreens { position: relative; z-index: 3; width: min(100%, var(--phone-w)); margin: var(--space-6) auto -200px; padding: var(--device-bezel); border-radius: var(--radius-device); background: var(--forest-2); box-shadow: var(--shadow-float); rotate: 3deg; }
-  .pscreens__screen { position: relative; aspect-ratio: 3 / 5; overflow: hidden; border-radius: var(--radius-screen); background: var(--card); }
-  .pscreens :global(.pscreens__img), .pscreens :global(.pscreens__img img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .pscreens__screen { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-screen); background: var(--card); }
+  .pscreens :global(.pscreens__img), .pscreens :global(.pscreens__img img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: var(--card); }
   .pscreens :global(.pscreens__img:not([style*="--k: 0"])) { opacity: 0; }
   @media (min-width: 1024px) {
     .wc--screens .wc__inner { display: grid; grid-template-columns: minmax(0, 1fr) var(--phone-w); align-items: center; gap: var(--space-8); }

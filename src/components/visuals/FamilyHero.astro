@@ -1,0 +1,157 @@
+---
+/**
+ * M1: Family portrait of the garden team (Gartneren, Arkitekten, Hulemanden,
+ * Mentoren) on dark forest, with clickable member pills underneath that update
+ * the bridging quote card below.
+ */
+import { Picture } from 'astro:assets';
+import type { Visual } from '../../content/sections';
+
+type V = Extract<Visual, { kind: 'family' }>;
+interface Props { v: V }
+const { v } = Astro.props;
+const activeIdx = Math.max(0, v.members.findIndex((m) => m.active));
+const first = v.members[activeIdx]!;
+---
+<div class="family" data-family>
+  <div class="family__art">
+    <Picture
+      class="family__img"
+      src={v.img.src}
+      alt={v.img.alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, v.img.src.width]}
+      sizes="(min-width: 1024px) 520px, 92vw"
+      quality="high"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <ul class="family__pills" role="list">
+    {v.members.map((m, i) => (
+      <li>
+        <button
+          type="button"
+          class="family__pill hand"
+          aria-pressed={i === activeIdx ? 'true' : 'false'}
+          data-tag-label={m.label}
+          data-tag-detail={m.detail}
+        >
+          {m.label}
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="family__quote-wrap">
+    <figure class="mquote" data-quote-card>
+      <figcaption class="mquote__label hand" data-quote-label>{first.label} siger …</figcaption>
+      <blockquote class="mquote__text">
+        <span class="mquote__cycle">
+          {v.members.map((m) => <span class="mquote__sizer" aria-hidden="true">{m.detail}</span>)}
+          <span class="mquote__live"><span data-quote-text>{first.detail}</span><span class="mquote__caret" aria-hidden="true"></span><span class="mquote__rest" data-quote-rest aria-hidden="true"></span></span>
+        </span>
+      </blockquote>
+    </figure>
+  </div>
+</div>
+
+<style>
+  .family {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+  .family__art {
+    width: 100%;
+    max-width: 340px;
+  }
+  .family__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .family__pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .family__pill {
+    min-height: var(--tap-min);
+    padding: var(--space-1) var(--space-4);
+    border: var(--rule-width) solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .family__pill[aria-pressed='true'] {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--on-dark-head);
+  }
+  @media (hover: hover) {
+    .family__pill:not([aria-pressed='true']):hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+  }
+
+  .family__quote-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+  .mquote {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 720px;
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    background: var(--forest);
+    border: var(--rule-width) solid var(--rule-on-dark);
+    border-radius: var(--radius-card-lg);
+    box-shadow: var(--shadow-float);
+    text-align: center;
+  }
+  .mquote__label { color: var(--on-dark-eyebrow); }
+  .mquote__text {
+    margin: 0;
+    color: var(--on-dark-head);
+    font-family: var(--font-serif);
+    font-size: var(--fs-quote);
+    line-height: var(--lh-quote);
+    text-wrap: balance;
+  }
+  .mquote__cycle { display: inline-grid; }
+  .mquote__cycle > * { grid-area: 1 / 1; }
+  .mquote__sizer { visibility: hidden; }
+  .mquote__rest { visibility: hidden; }
+  .mquote__caret { position: relative; display: inline-block; width: 0; height: 0.85em; vertical-align: -0.06em; }
+  .mquote__caret::after { content: ''; position: absolute; left: 0.04em; top: 0; width: 0.06em; height: 100%; background: var(--on-dark-eyebrow); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mquote__caret { animation: mquote-caret 1s steps(1) infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mquote__caret { display: none; }
+  }
+  @keyframes mquote-caret { 50% { opacity: 0; } }
+
+  @media (min-width: 1024px) {
+    .family__art { max-width: 520px; }
+    .family__pills { gap: var(--space-3); margin-top: var(--space-4); }
+    .family__quote-wrap { margin-top: var(--space-5); }
+  }
+</style>

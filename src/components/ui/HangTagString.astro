@@ -50,8 +50,10 @@ const dur = [4.2, 4.9, 5.6, 4.6, 5.2, 4.4, 5];
                   <span class="tag__hole" aria-hidden="true"></span>
                   <Picture class="tag__img" src={tag.img.src} alt={tag.img.alt} formats={['avif', 'webp']}
                     fallbackFormat="webp" widths={[64, 128]} sizes="64px" loading="lazy" />
-                  <span class="tag__label hand">{tag.label}</span>
-                  {tag.line && <span class="tag__line">{tag.line}</span>}
+                  <span class="tag__copy">
+                    <span class="tag__label hand">{tag.label}</span>
+                    {tag.line && <span class="tag__line">{tag.line}</span>}
+                  </span>
                 </Tag>
               </div>
             </li>
@@ -113,6 +115,7 @@ const dur = [4.2, 4.9, 5.6, 4.6, 5.2, 4.4, 5];
   .tag__hole { position: absolute; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--tag-hole); }
   .tag__img { margin-top: var(--space-2); }
   .tag__img, .tag__img :global(img) { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--placeholder); }
+  .tag__copy { display: grid; gap: 2px; }
   .tag__label { color: var(--ink); }
   .tag__line { color: var(--text); font-size: var(--fs-small); line-height: var(--lh-small); }
   .tags__detail { display: flex; justify-content: center; margin-top: var(--space-3); }

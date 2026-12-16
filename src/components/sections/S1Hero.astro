@@ -18,7 +18,7 @@ const background = theme === 'forest' ? 'forest' : theme === 'paper' ? 'paper' :
 // A screenshot runs into the next section; other visuals sit inside the hero.
 const overhang = !backdrops && visual?.kind === 'device';
 ---
-<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang', backdrops && 'hero--backdrop', tags && 'hero--tags']}>
+<Section code={code} type="S1" background={background} pad={false} class:list={['hero', `hero--${theme}`, overhang && 'hero--overhang', backdrops && 'hero--backdrop', tags && 'hero--tags', visual?.kind === 'family' && 'hero--family']}>
   {backdrops && (
     <div class="hero__slides" aria-hidden="true">
       {backdrops.map((b, i) => (
@@ -54,13 +54,18 @@ const overhang = !backdrops && visual?.kind === 'device';
         </div>
       )}
     </div>
-    {theme !== 'paper' && visual && visual.kind !== 'quote' && (
+    {theme !== 'paper' && visual && visual.kind !== 'quote' && visual.kind !== 'family' && (
       <div class="hero__visual">
         <Visual visual={visual} sizes="(min-width: 1024px) 600px, 440px" eager />
       </div>
     )}
   </div>
   {tags && <HangTagString tags={tags} variant="index" mobileList inlineQuote={visual?.kind === 'quote'} class="hero__tags" />}
+  {theme !== 'paper' && visual?.kind === 'family' && (
+    <div class="hero__family container">
+      <Visual visual={visual} eager />
+    </div>
+  )}
   {theme !== 'paper' && visual?.kind === 'quote' && (
     <div class="hero__quote container">
       <Visual visual={visual} />
@@ -127,6 +132,15 @@ const overhang = !backdrops && visual?.kind === 'device';
   .hero__visual :global(.device__screen) { border-radius: var(--radius-card-lg); }
   .hero--forest .hero__visual { max-width: 560px; }
   .hero--tags { overflow-x: clip; padding-bottom: 0; }
+  .hero--family {
+    overflow-x: clip;
+    padding-bottom: var(--space-5);
+    background: var(--paper);
+    color: var(--text);
+  }
+  .hero--family h1 { color: var(--ink); }
+  .hero--family .eyebrow { color: var(--green); }
+  .hero__family { margin-top: var(--space-5); }
   :global(.hero__tags) { margin-top: var(--space-6); }
   .hero__quote { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: var(--space-6); translate: 0 25%; }
 
@@ -145,10 +159,18 @@ const overhang = !backdrops && visual?.kind === 'device';
     .hero--overhang { --overhang: 80px; }
     .hero.hero--forest { padding-block: var(--space-8); }
     .hero.hero--forest.hero--tags { min-height: auto; padding-block: var(--space-7) 0; }
+    .hero.hero--forest.hero--family {
+      min-height: auto;
+      padding-block: var(--space-7) var(--space-5);
+      background: var(--paper);
+    }
+    .hero--family .hero__family { margin-top: var(--space-5); }
     .hero.hero--forest .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-    .hero.hero--forest.hero--tags .hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .hero.hero--forest.hero--tags .hero__inner,
+    .hero.hero--forest.hero--family .hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
     .hero.hero--forest .hero__text { max-width: 720px; padding-bottom: 0; }
-    .hero.hero--forest.hero--tags .hero__text { justify-items: center; max-width: 960px; }
+    .hero.hero--forest.hero--tags .hero__text,
+    .hero.hero--forest.hero--family .hero__text { justify-items: center; max-width: 960px; }
     .hero--tags :global(.hero__tags) { margin-top: var(--space-6); }
     .hero__quote { margin-top: var(--space-3); translate: 0 50%; }
     .hero--paper { display: grid; align-items: end; min-height: var(--hero-collage-h); padding-top: var(--hero-collage-top); padding-bottom: 0; }

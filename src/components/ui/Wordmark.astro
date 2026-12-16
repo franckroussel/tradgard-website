@@ -1,19 +1,23 @@
 ---
 /**
- * The Society of Great Gardens wordmark, as in the app: the linking words
- * ("The", "of") sit small and soft beside the bold name. Size comes from the parent's font-size.
+ * Wordmark as in the app: large "Trädgård" with "by the Society of Great Gardens"
+ * tucked underneath in softer type. Size scales from the parent's font-size.
  */
 import { site } from '../../content/site';
-const small = new Set(['the', 'of', 'och', 'av']);
-const words = (line: string) => line.split(' ').map((w) => ({ w, small: small.has(w.toLowerCase()) }));
 ---
-{site.logo.map((line) => (
-  <span class="wm__line" aria-hidden="true">
-    {words(line).map(({ w, small }) => <span class:list={[small && 'wm__small']}>{w}</span>)}
-  </span>
+{site.logo.map((line, i) => (
+  <span class:list={['wm__line', i > 0 && 'wm__sub']} aria-hidden="true">{line}</span>
 ))}
 
 <style>
-  .wm__line { display: flex; align-items: baseline; gap: 0.22em; }
-  .wm__small { color: var(--logo-soft); font-size: var(--fs-logo-small); font-weight: 500; letter-spacing: 0; }
+  .wm__line { display: block; }
+  .wm__sub {
+    margin-top: 0.14em;
+    color: var(--logo-soft);
+    font-size: clamp(8.5px, 0.42em, 13px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: normal;
+  }
 </style>

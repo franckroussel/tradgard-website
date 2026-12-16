@@ -25,9 +25,9 @@ export const page: Page = {
           {
             name: 'Aspirant',
             price: 'Gratis',
-            per: 'for altid',
+            per: 'Nok for de fleste',
             look: 'paper',
-            text: 'Nok for de fleste. Fuld planteliste, alle plantekort og danske guides tilpasset din klimazone, frostforankret havekalender, månedens gøremål, dine bede og private havecirkler — helt gratis.',
+            text: 'Fuld planteliste, alle plantekort og danske guides tilpasset din klimazone, frostforankret havekalender, månedens gøremål, dine bede og private havecirkler — helt gratis.',
           },
           {
             name: 'Gartner',
@@ -35,7 +35,7 @@ export const page: Page = {
             per: 'pr. år inkl. moms',
             look: 'mint',
             crest: true,
-            text: 'Til entusiasten, der vil have mere. Få Haveholdet — dit eget hold af havementorer, der kender din have, mødes i sæsonens Haveråd og tegner bedlayouts — plus hele din haves hukommelse: noter, 10.000 billeder, historik år for år og medlemsvåbenskjold.',
+            text: 'Til entusiasten, der vil have mere. Få Haveholdet — dit eget team, der kender din have, mødes i sæsonens Haveråd og tegner bedlayouts — plus hele din haves hukommelse: noter, 10.000 billeder, historik år for år og medlemsvåbenskjold.',
           },
           {
             name: 'Trädgårdsmester',
@@ -93,7 +93,7 @@ export const page: Page = {
               ],
             },
             {
-              heading: 'Haveholdet (dit eget hold af havementorer)',
+              heading: 'Haveholdet',
               rows: [
                 { label: 'Hele Haveholdet direkte i appen — alle kender din have', cells: [N, Y, Y] },
                 { label: 'Proaktiv hjælp, fredagsbriefinger & sparring ud fra dit klima', cells: [N, Y, Y] },

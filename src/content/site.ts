@@ -10,8 +10,8 @@ export const APP_LOGIN_URL = '#log-ind';
 export const site = {
   lang: 'da',
   name: 'Trädgård',
-  /** Header logo text, Fraunces 600 on two lines (spec: Global components → Header). */
-  logo: ['The Society of', 'Great Gardens'] as const,
+  /** Header logo text, large Trädgård with softer "by the Society of Great Gardens" subline. */
+  logo: ['Trädgård', 'by the Society of Great Gardens'] as const,
   /** Nav labels, spec: Global components → Nav labels. */
   nav: [
     { label: 'Højdepunkter', href: '/' },

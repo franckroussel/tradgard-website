@@ -12,7 +12,7 @@ export const page: Page = {
         theme: 'paper',
         eyebrow: 'Billeder',
         h1: 'Haver og billeder har hørt sammen i århundreder',
-        lead: 'Fra malerier til landskabsfotografi har haven altid været et smukt motiv. Billeder gør haveglæden større for dig selv — og når de automatisk kobles til plante, bed og dato, bliver de både lette et finde tilbage til samt et stærkt redskab for din havementor.',
+        lead: 'Fra malerier til landskabsfotografi har haven altid været et smukt motiv. Billeder gør haveglæden større for dig selv — og når de automatisk kobles til plante, bed og dato, bliver de lette at finde tilbage til.',
         cta: site.cta,
         // Round 2: one big composed graphic (real photos + paintings) instead of many small prints
         visual: { kind: 'collage', img: deco(img.b1Collage) },
@@ -113,7 +113,7 @@ export const page: Page = {
           { lead: 'Se dine bede modnes over årene', text: 'Sammenlign seks måneder med fire år side om side, og følg udviklingen i dine bede over tid.' },
           { lead: 'Reddet ud af kamerarullen', text: 'Tryk på en plante eller et bed og se hele dets billedhistorie. Slut med at scrolle gennem ti tusind telefonbilleder.' },
           { lead: 'Gem buketter med deres præcise planteliste', text: 'Tag sorterne i din yndlingsbuket fra snitblomstbedet, så du kan genskabe den næste sommer.' },
-          { lead: 'Vis din have til din mentor', text: 'Del et billede med din mentor for at identificere en ukendt plante, opdage en sygdom tidligt eller spørge, hvad du skal gøre — med hele din have som baggrund.' },
+          { lead: 'Vis din have til dit havehold', text: 'Del et billede med dit hold for at identificere en ukendt plante, opdage en sygdom tidligt eller spørge, hvad du skal gøre — med hele din have som baggrund.' },
         ],
         columns: 4,
         link: { label: 'Se hvordan deling virker →', href: '/deling' },

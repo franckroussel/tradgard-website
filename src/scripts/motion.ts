@@ -158,23 +158,81 @@ function readMore() {
   });
 }
 
-/** Hang-tag detail: clicking a tag updates the hero quote card or reveals its pill underneath. */
+/** Hang-tag / family pill detail: clicking a button updates the hero quote card or reveals its pill underneath.
+ *  For [data-family], also auto-cycles through the profiles and types out each quote (unless prefers-reduced-motion). */
 function tagDetails() {
-  document.querySelectorAll<HTMLElement>('.tags-string').forEach((section) => {
+  document.querySelectorAll<HTMLElement>('.tags-string, [data-family]').forEach((section) => {
     const quoteCard = section.closest('[data-section]')?.querySelector<HTMLElement>('[data-quote-card]');
     const quoteLabel = quoteCard?.querySelector<HTMLElement>('[data-quote-label]');
     const quoteText = quoteCard?.querySelector<HTMLElement>('[data-quote-text]');
+    const quoteRest = quoteCard?.querySelector<HTMLElement>('[data-quote-rest]');
     const panel = section.querySelector<HTMLElement>('[data-tag-panel]');
     const text = section.querySelector<HTMLElement>('[data-tag-text]');
     const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-tag-detail]')];
     if (!buttons.length) return;
-    buttons.forEach((btn) => {
+
+    const isFamily = section.hasAttribute('data-family');
+    let timer = 0;
+    let idx = Math.max(0, buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+
+    const setActive = (i: number) => {
+      idx = i;
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      if (quoteLabel) quoteLabel.textContent = `${buttons[i]?.dataset.tagLabel ?? ''} siger …`;
+    };
+
+    const showInstant = (i: number) => {
+      setActive(i);
+      const full = buttons[i]?.dataset.tagDetail ?? '';
+      if (quoteText) quoteText.textContent = full;
+      if (quoteRest) quoteRest.textContent = '';
+    };
+
+    const startCycle = (fromEmpty: boolean, holdMs: number) => {
+      if (!isFamily || !quoteText || reduce()) return;
+      window.clearTimeout(timer);
+      const full = () => buttons[idx]?.dataset.tagDetail ?? '';
+      let pos = fromEmpty ? 0 : full().length;
+      let dir = fromEmpty ? 1 : -1;
+      if (fromEmpty) {
+        quoteText.textContent = '';
+        if (quoteRest) quoteRest.textContent = full();
+      }
+      const step = () => {
+        const target = full();
+        pos += dir;
+        quoteText.textContent = target.slice(0, Math.max(0, pos));
+        if (quoteRest) quoteRest.textContent = target.slice(Math.max(0, pos));
+        let wait = dir > 0 ? 42 : 18;
+        if (dir > 0 && pos >= target.length) {
+          dir = -1;
+          wait = holdMs;
+        } else if (dir < 0 && pos <= 0) {
+          setActive((idx + 1) % buttons.length);
+          dir = 1;
+          pos = 0;
+          if (quoteRest) quoteRest.textContent = full();
+          wait = 320;
+        }
+        timer = window.setTimeout(step, wait);
+      };
+      timer = window.setTimeout(step, fromEmpty ? 120 : holdMs);
+    };
+
+    if (isFamily && quoteCard && quoteText && !reduce()) {
+      startCycle(false, 2600);
+      cleanups.push(() => window.clearTimeout(timer));
+    }
+
+    buttons.forEach((btn, i) => {
       on(btn, 'click', () => {
         if (quoteCard && quoteLabel && quoteText) {
-          buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-          btn.setAttribute('aria-pressed', 'true');
-          quoteLabel.textContent = `${btn.dataset.tagLabel ?? ''} siger …`;
-          quoteText.textContent = btn.dataset.tagDetail ?? '';
+          if (isFamily && !reduce()) {
+            setActive(i);
+            startCycle(true, 4000);
+          } else {
+            showInstant(i);
+          }
           return;
         }
         if (!panel || !text) return;

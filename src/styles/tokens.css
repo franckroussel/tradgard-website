@@ -61,7 +61,7 @@
   --fs-button: 16px;
   --fs-button-sm: 14px;
   --fs-nav: 15px;
-  --fs-logo: clamp(17px, calc(17px + 7 * (100vw - 768px) / 672), 24px);
+  --fs-logo: clamp(21px, calc(21px + 7 * (100vw - 768px) / 672), 28px);
   --fs-logo-small: 0.68em;
   --fs-logo-compact: 15px;
   /* Header rows: full bar = top + nav; scrolled = compact top only (nav peeks back on scroll up) */
@@ -229,7 +229,7 @@
   --month-ghost: rgba(47, 107, 79, 0.2);   /* M7 month column (canvas) */
   --fs-month-ghost: 40px;
   --hero-shot-w: 600px;
-  --bleed-tablet-w: 760px;
+  --bleed-tablet-w: clamp(720px, 56vw, 940px);
   --circle-ring: rgba(251, 247, 236, 0.9);
 }
 

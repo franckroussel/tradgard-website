@@ -5,6 +5,7 @@ import DeviceVisual from './DeviceVisual.astro';
 import Devices from './Devices.astro';
 import Typing from './Typing.astro';
 import Quote from './Quote.astro';
+import FamilyHero from './FamilyHero.astro';
 import Lines from './Lines.astro';
 import Bubbles from './Bubbles.astro';
 import Flow from './Flow.astro';
@@ -27,6 +28,7 @@ const { visual: v, sizes, eager, motion } = Astro.props;
 {v.kind === 'devices' && <Devices v={v} />}
 {v.kind === 'typing' && <Typing v={v} />}
 {v.kind === 'quote' && <Quote v={v} />}
+{v.kind === 'family' && <FamilyHero v={v} />}
 {v.kind === 'lines' && <Lines v={v} />}
 {v.kind === 'bubbles' && <Bubbles v={v} />}
 {v.kind === 'flow' && <Flow v={v} />}

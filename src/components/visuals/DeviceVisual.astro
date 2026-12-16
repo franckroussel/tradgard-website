@@ -5,25 +5,73 @@
  * `tilt` rests a bare screenshot at a slight angle that straightens with scroll.
  */
 import Device from '../ui/Device.astro';
+import Pic from '../ui/Pic.astro';
 import type { Visual } from '../../content/sections';
 
 type V = Extract<Visual, { kind: 'device' }>;
 interface Props { v: V; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise' }
 const { v, sizes, eager, motion } = Astro.props;
-const fallback = v.device === 'tablet' ? '(min-width: 1024px) 760px, 440px' : v.device === 'phone' ? '300px' : '(min-width: 1024px) 480px, 440px';
+const fallback = v.device === 'tablet' ? '(min-width: 1024px) 940px, 100vw' : v.device === 'phone' ? '300px' : '(min-width: 1024px) 480px, 440px';
 ---
-<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.tilt && 'dv--tilt', v.tilt === 'right' && 'dv--tilt-right', motion && `dv--${motion}`]}>
+<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.overlay && 'dv--overlay', v.tilt && 'dv--tilt', v.tilt === 'right' && 'dv--tilt-right', motion && `dv--${motion}`]}>
   <Device kind={v.device} img={v.img} sizes={sizes ?? fallback} eager={eager} class="dv__device" />
+  {v.overlay && (
+    <figure class="dv__overlay">
+      <Pic img={v.overlay} w={600} sizes="(min-width: 1024px) 290px, 82vw" />
+    </figure>
+  )}
 </div>
 
 <style>
-  .dv { display: flex; justify-content: center; }
+  .dv { position: relative; display: flex; justify-content: center; }
+  .dv--overlay { flex-direction: column; align-items: center; }
+  .dv__overlay {
+    position: relative;
+    z-index: 2;
+    width: min(82%, 310px);
+    margin: calc(-1 * var(--space-6)) 0 0;
+    overflow: hidden;
+    border-radius: var(--radius-card-sm);
+    background: var(--card);
+    box-shadow: var(--shadow-float);
+    rotate: -1.5deg;
+  }
+  .dv__overlay :global(img) { display: block; width: 100%; height: auto; }
   .dv--none :global(.dv__device) { width: min(100%, 440px); }
+  .dv--bleed { margin-inline: calc(-1 * var(--section-pad-x)); }
+  .dv--bleed :global(.dv__device) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    border-block: var(--device-bezel) solid var(--forest-2);
+    background: var(--forest-2);
+  }
+  .dv--bleed :global(.device__screen) { border-radius: 0; }
 
   @media (min-width: 1024px) {
     .dv--none :global(.dv__device) { width: min(100%, 480px); }
-    .dv--bleed { justify-content: flex-start; margin-right: calc(-1 * var(--section-pad-x) - (100vw - min(100vw, var(--content-max))) / 2); }
-    .dv--bleed :global(.dv__device) { width: var(--bleed-tablet-w); max-width: none; }
+    .dv--bleed {
+      justify-content: flex-start;
+      margin-inline: 0 calc(-1 * var(--section-pad-x) - (100vw - min(100vw, var(--content-max))) / 2);
+    }
+    .dv--bleed :global(.dv__device) {
+      width: var(--bleed-tablet-w);
+      max-width: none;
+      padding: var(--device-bezel) 0 var(--device-bezel) var(--device-bezel);
+      border: 0;
+      border-radius: var(--radius-device) 0 0 var(--radius-device);
+    }
+    .dv--bleed :global(.device__screen) { border-radius: var(--radius-screen) 0 0 var(--radius-screen); }
+    .dv--overlay { flex-direction: row; align-items: flex-start; }
+    .dv__overlay {
+      position: absolute;
+      left: calc(-1 * var(--space-5));
+      bottom: calc(-1 * var(--space-5));
+      width: clamp(230px, 21vw, 290px);
+      margin: 0;
+      rotate: -2deg;
+    }
   }
 
   /* At rest (and under reduced motion) a tilted device keeps its angle */
@@ -47,6 +95,20 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 760px, 440px' : v.
         animation-timeline: view();
         animation-range: entry 0% cover 40%;
       }
+      .dv--bleed.dv--rise :global(.dv__device) {
+        animation-name: dv-glide;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 42%;
+      }
+      .dv--overlay .dv__overlay {
+        animation-name: dv-overlay-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 48%;
+      }
       .dv--zoom :global(.device__screen img) {
         transform-origin: 50% 30%;
         animation-name: dv-zoom;
@@ -60,5 +122,7 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 760px, 440px' : v.
   @keyframes dv-straighten { from { rotate: -5deg; } to { rotate: -1.5deg; } }
   @keyframes dv-straighten-right { from { rotate: 8deg; } to { rotate: 4deg; } }
   @keyframes dv-rise { from { translate: 0 64px; } to { translate: 0 0; } }
+  @keyframes dv-glide { from { translate: 72px 28px; rotate: 2.5deg; scale: 0.96; } to { translate: 0 0; rotate: 0deg; scale: 1; } }
+  @keyframes dv-overlay-in { from { translate: -24px 48px; rotate: -5deg; } to { translate: 0 0; rotate: -2deg; } }
   @keyframes dv-zoom { from { scale: 1; } to { scale: 1.18; } }
 </style>

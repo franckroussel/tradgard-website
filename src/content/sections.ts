@@ -11,13 +11,15 @@ export interface Img { src: ImageMetadata; alt: string }
  */
 export type Visual =
   /** A screenshot, in a phone or tablet frame or bare. `bleed` lets a tablet run off the right edge. */
-  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean | 'right' }
+  | { kind: 'device'; img: Img; device: 'phone' | 'tablet' | 'none'; bleed?: boolean; tilt?: boolean | 'right'; overlay?: Img }
   /** A tablet screenshot with phone screens fanned out in front of it (H5c). */
   | { kind: 'devices'; main: Img; side: Img[] }
   /** Questions typed out one after another in large type (M1). */
   | { kind: 'typing'; label: string; lines: string[] }
   /** A mentor quote card updated by clicking hang-tags (M1). */
   | { kind: 'quote'; label: string; text: string }
+  /** Family portrait of the garden team with clickable member pills and bridging quote card (M1). */
+  | { kind: 'family'; img: Img; members: { label: string; detail: string; active?: boolean }[] }
   /** A card of lines that write themselves in as you scroll (M3). */
   | { kind: 'lines'; label: string; lines: string[] }
   /** Floating question bubbles (M2). */
@@ -128,7 +130,7 @@ export interface S7Cards {
   membership?: Tier[];
   crest?: Img; cta?: Link; fine?: string; background?: Background;
 }
-export interface Persona { name: string; line: string; img: Img; alt: Img; href: string }
+export interface Persona { name: string; line: string; img: Img; alts?: Img[]; href: string }
 export interface S8aChooser {
   h2: string; lead?: string; more: string; personas: Persona[];
   /** First section of the page: the heading is the page's h1, set at h2 size. */

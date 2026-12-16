@@ -2,13 +2,13 @@
  * /mentor · Få en mentor. Copy word for word from docs/copy.md § 2, in the
  * page-map order (M4 comes after M6).
  */
-import type { Page, S6Chat } from '../sections';
+import type { Page, PageSection, S6Chat } from '../sections';
 import { site } from '../site';
-import { img, deco, mentors, coreTeamTags } from '../media';
+import { img, deco, mentors } from '../media';
 
 type M = keyof typeof mentors;
-const chat = (who: M, eyebrow: string, h2: string, question: string, answer: string, extra: Partial<S6Chat> = {}): S6Chat => ({
-  eyebrow, h2,
+const chat = (who: M, eyebrow: string | undefined, h2: string, question: string, answer: string, extra: Partial<S6Chat> = {}): S6Chat => ({
+  ...(eyebrow ? { eyebrow } : {}), h2,
   questionLabel: 'Du spørger', question,
   answerLabel: `${mentors[who].name} svarer`, answer,
   mentor: deco(mentors[who].img),
@@ -25,11 +25,15 @@ export const page: Page = {
         eyebrow: 'Din have + AI',
         h1: 'Mød dit nye havehold',
         visual: {
-          kind: 'quote',
-          label: `${coreTeamTags[0]!.label} siger …`,
-          text: coreTeamTags[0]!.detail,
+          kind: 'family',
+          img: { src: img.haveholdetFamilie, alt: 'Familieportræt af dit havehold: Mentoren, Arkitekten, Hulemanden og Botanikeren' },
+          members: [
+            { label: 'Mentoren', detail: '“Frost tirsdag, min ven. Figenen skal ind.”' },
+            { label: 'Arkitekten', detail: '“Bar jord fra november til maj er spild af et godt bed.”' },
+            { label: 'Hulemanden', detail: '“Vand. Nu. Ikke i morgen.”' },
+            { label: 'Botanikeren', detail: '“Ugens tre opgaver, i den rækkefølge haven har brug for dem.”', active: true },
+          ],
         },
-        tags: coreTeamTags,
       },
     },
     {
@@ -81,9 +85,9 @@ export const page: Page = {
         h2: 'Vejrudsigt og opgaver samlet, før du overhovedet spørger.',
         lead: 'Hver weekend starter med ro og overblik i stedet for at gå rundt i haven og spekulere på, hvor du skal begynde.',
         questionLabel: 'Du spørger',
-        question: '"Giv mig en opdatering hver fredag, på hvad jeg skal gøre i weekenden. Tak."',
-        answerLabel: 'Bjørn svarer · fredag kl. 8',
-        answer: 'Lun sol lørdag, kraftig blæst søndag. Bind de høje riddersporer i bagbedet op før søndag eftermiddag, høst de første squash før de bliver for store, og vent med at vande lerbedet — der kommer regn mandag.',
+        question: '"Giv mig en simpel opdatering hver fredag, på hvad der skal gøres i haven, tak."',
+        answerLabel: 'Hulemanden svarer · fredag kl. 8',
+        answer: 'Sol lørdag. Blæst søndag. Bind riddersporer op nu. Pluk squash før de bliver for store. Vand ikke lerbed — regn mandag.',
         mentor: deco(mentors.bjorn.img),
         flip: true,
         background: 'sand',
@@ -108,11 +112,11 @@ export const page: Page = {
       slots: chat('grete', 'Gem gode svar', 'Gem gode svar direkte på planten — så de venter på dig næste sæson.',
         '"Hvordan overvintrer jeg mine dahliaer?"',
         'Dine ‘Café au Lait’ og ‘Wizard of Oz’ skal op, når toppen er sortnet af den første frost. Lad knoldene tørre et par dage, og læg dem i kasser med tør spagnum i din uopvarmede kælder — tjek dem for råd i januar. Skal jeg gemme guiden direkte på dine dahliaer og minde dig om det, når første nattefrost nærmer sig?',
-        { lead: 'Hvert svar og hver note bygger videre på din mentors hukommelse — med sæsonopsamlinger og “Sidste år gjorde du …”-tips til næste år.' }),
+        { lead: 'Hvert svar og hver note bygger videre på dit haveholds hukommelse — med sæsonopsamlinger og “Sidste år gjorde du …”-tips til næste år.' }),
     },
     {
       type: 'S6', code: 'M5f',
-      slots: chat('holger', 'Bedplaner til køkkenhaven', 'Sig, hvad du har lyst til at dyrke — så klarer din mentor puslespillet.',
+      slots: chat('holger', 'Bedplaner til køkkenhaven', 'Sig, hvad du har lyst til at dyrke — så klarer dit havehold puslespillet.',
         '"Jeg vil gerne have kål og salat i år — hvordan skal jeg gøre?"',
         'Du havde grønkål i Bed 2 sidste år, så i år flytter vi kålen til Bed 1 for at passe på jorden og sædskiftet. Salaten sætter vi i den lette halvskygge i Bed 3, så dine høje pralbønner ikke skygger den væk, og et par tagetes i kanten hjælper mod skadedyr. Her er et færdigt layout til dine tre højbede — skal jeg gemme det i dine bede?',
         { flip: true, background: 'sand' }),
@@ -121,8 +125,7 @@ export const page: Page = {
       type: 'S6', code: 'M5g',
       slots: chat('vera', '3D-skitser af dine bede & egne haveportrætter', 'Se farverne og strukturen hen over sæsonen, før du graver.',
         '"Hvad synes du om mit nye staudebed?"',
-        'Flot højde bagerst, men der er et hul i blomstringen i juni, og den gule rudbeckia står tæt op ad den orange solhat. Flyt rudbeckiaen et skridt mod vest, og sæt tre kattemynter foran. Skal jeg lave en 3D-rendering, så du kan se farverne og strukturen hen over maj, juli og oktober, før spaden rammer jorden?',
-        { lead: 'Lav også illustrerede portrætter af dig og din husstand, der gør din have og dine delte cirkler umiskendeligt jeres.' }),
+        'Flot højde bagerst, men der er et hul i blomstringen i juni, og den gule rudbeckia står tæt op ad den orange solhat. Flyt rudbeckiaen et skridt mod vest, og sæt tre kattemynter foran. Skal jeg lave en 3D-rendering, så du kan se farverne og strukturen hen over maj, juli og oktober, før spaden rammer jorden?'),
     },
     {
       type: 'S6', code: 'M5h',
@@ -139,47 +142,34 @@ export const page: Page = {
         { questionPhoto: { src: img.fCafe, alt: 'Foto af en Café au Lait-dahlia i haven' } }),
     },
     {
-      type: 'S7', code: 'M6',
-      slots: {
-        eyebrow: 'Kom i gang',
-        h2: 'Forbind din AI på to minutter',
-        cards: [
-          { number: '1', h3: 'Opret en Trädgård-konto', text: 'Også selvom den er helt tom — din havementor kan fylde din planteliste op for dig.' },
-          { number: '2', h3: 'Forbind Trädgård i Claude eller ChatGPT', text: 'Åbn din AI, tilføj Trädgård, og godkend adgangen med ét klik.' },
-          { number: '3', h3: 'Bare begynd at tale', text: 'Spørg "Hvad skal jeg lave i haven i weekenden?", eller smid billeder, kvitteringer og skitser ind for at bygge din planteliste på få minutter.' },
-        ],
-        cta: site.cta,
-        background: 'mint',
-      },
-    },
-    {
       type: 'S2', code: 'M4',
       slots: {
-        eyebrow: 'Når den kender din have, ændrer samtalen sig',
+        eyebrow: 'Haveholdet',
         h2: 'Ingen besværlige spørgsmål. Kun klare svar skrevet til dig',
-        lead: [
-          'Trädgård klarer selv de grundlæggende sæsonopgaver — klimabaserede sæsonplaner, lokale frostdatoer og korte guides på dit eget sprog. Det giver dig frihed til at bruge din havementor, når du vil i dybden.',
-          'Fordi din forbundne AI allerede kan se dine planter, sorter, bede, dit klima og din historik, kan du stille helt simple spørgsmål — og få overraskende skarpe svar tilbage. Og du kan gemme de bedste svar, der hvor du let finder dem om seks måneder.',
+        items: [
+          { text: 'Hele holdet kender dine planter, dine bede og dit klima' },
+          { text: 'Proaktiv hjælp, små tjek-ind og påmindelser i tide' },
+          { text: 'Skift mellem Botanikeren, Mentoren, Hulemanden og Arkitekten efter behov' },
+          { text: 'Gem gode svar, bedlayouts og inspiration direkte i din have' },
         ],
         visual: {
-          kind: 'flow',
-          source: { src: img.listePlanteliste, alt: 'Din planteliste i Trädgård' },
-          mentor: deco(mentors.holger.img),
-          title: 'Holger',
-          line: 'Forbind til din AI: Claude, ChatGPT eller en anden AI.',
+          kind: 'device',
+          device: 'tablet',
+          bleed: true,
+          img: { src: img.haveholdetChat, alt: 'Haveholdet i Trädgård på en tablet med Botanikeren, Mentoren, Hulemanden og Arkitekten samt samtale og mapper' },
         },
+        motion: 'rise',
       },
     },
     {
       type: 'S2', code: 'M7',
       slots: {
         eyebrow: 'Personlige noter',
-        h2: 'Trädgård skaber et let samarbejde mellem dig og din mentor',
-        lead: 'Din mentor ved meget om havearbejde — og den er skræmmende god til at gætte med fuld overbevisning, når den mangler fakta. Dine simple noter, samlet over tid, giver dig selv hukommelse om en uge, et halvt år og fem år — og styrer din mentor ind på din haves virkelighed i stedet for selvsikre gæt.',
+        h2: 'Trädgård skaber et let samarbejde imellem dig og dit havehold',
         items: [
           { text: 'Fang detaljerede noter på få sekunder. Hvad blomstrede tidligt, hvad hang med hovedet i varmen, hvad flyttede du — koblet til den rigtige plante, det rigtige bed og datoen.' },
-          { text: 'Giv din mentor virkelige fakta. Hver observation går direkte ind i din mentors kontekst og gør brede råd til vejledning bygget på din jord, dit vejr og dine sorter.' },
-          { text: 'Opdag det, du ikke vidste, du skulle spørge om. Din mentor kobler trådene og spotter mønstre, skjulte årsager og smartere træk.' },
+          { text: 'Giv dit hold virkelige fakta. Hver observation går direkte ind i holdets kontekst og gør brede råd til vejledning bygget på din jord, dit vejr og dine sorter.' },
+          { text: 'Opdag det, du ikke vidste, du skulle spørge om. Dit havehold kobler trådene og spotter mønstre, skjulte årsager og smartere træk.' },
           { text: 'Alt samlet pænt i din kalender. Dine faktiske så-, blomstrings- og høstdatoer side om side med sæsonplanen.' },
         ],
         visual: {
@@ -193,13 +183,12 @@ export const page: Page = {
     },
     {
       type: 'S6', code: 'M7b',
-      slots: chat('vera', 'Bede og layouts · sammen med din mentor', 'Din mentor kan tegne layouts og give rådgivning',
+      slots: chat('vera', undefined, 'Dit hold kan tegne layouts og give rådgivning',
         '"Lav et forårslayout til rundbedet med det, jeg allerede har."',
         'Tulipanerne i midten, storkenæb langs kanten og plads til to nye stauder. Layoutet ligger nu på bedkortet.',
         {
-          lead: 'Tegn et bed på få sekunder — form, mål og sol. Bed din mentor om et layout ud fra dine planter, og få forslaget lagt ind plante for plante, klar til at justere.',
+          lead: 'Tegn et bed på få sekunder — form, mål og sol. Bed dit hold om et layout ud fra dine planter, og få forslaget lagt ind plante for plante, klar til at justere.',
           phone: { src: img.bede, alt: 'Rundbedet i Trädgård med billeder, mål og et forårslayout plante for plante' },
-          backdrop: deco(img.bgDrivhusM7b),
         }),
     },
     {
@@ -209,21 +198,6 @@ export const page: Page = {
         eyebrow: 'Din haves historik',
         statement: 'Det bedste tidspunkt at starte var for fem år siden. Det næstbedste er i dag.',
         line: 'Om du elsker eller hader gult, hvad der rent faktisk trives i netop dit nordhjørne, og hvilke sorter der var værd at dyrke. Der findes tusind ting om din have, som kun du ved. Den viden findes kun, hvis du gemmer den — og Trädgård gør det sjovt.',
-      },
-    },
-    {
-      type: 'S7', code: 'M9',
-      slots: {
-        eyebrow: 'Åben MCP, privatliv & dataejerskab',
-        h2: 'En nem og sjov app til dig — og rene, strukturerede data for din AI.',
-        cards: [
-          { h3: 'Åben MCP-standard', text: 'Ingen leverandørbinding. Trädgård forbinder via MCP (Model Context Protocol), den åbne standard bag Claude, ChatGPT og moderne AI-agenter. Brug den AI, du kan lide i dag, og skift frit om fem år.' },
-          { h3: 'Struktureret kontekst fra første sekund', text: 'Din agent får ren adgang til planter, sorter, vurderinger, bede, jord og lys, klimazone, sæsonplaner — og dine noter og historik, når du gemmer dem.' },
-          { h3: 'Tydelige rettigheder & privatliv', text: 'Du godkender selv hver agent via standard OAuth og fjerner adgangen med ét klik. Trädgård sælger aldrig dine havedata.' },
-          { h3: 'Vælg den AI, du kan lide', text: 'Du vælger frit den AI-leverandør, du foretrækker — og du kan altid skifte. Alle dine data og al din historik bliver på din Trädgård-konto, ikke hos AI-leverandøren.' },
-          { h3: 'Dine data forbliver dine for altid', text: 'Dine data er ikke låst inde hos et tech selskab' },
-          { text: 'Kan en AI tage fejl? Ja. Modellerne er forskellige, og rådene kommer fra den AI, du selv vælger — ikke fra Trädgård. Vi peger gerne på agenter, der fungerer godt, men valget er dit. Og dør dine dahliaer, er det altså ikke vores skyld.', dark: true },
-        ],
       },
     },
     {
@@ -237,4 +211,37 @@ export const page: Page = {
       },
     },
   ],
+};
+
+/** Retired M9 ("Åben MCP, privatliv & dataejerskab"), saved for a future advanced / footer-linked page. */
+export const m9Saved: PageSection = {
+  type: 'S7', code: 'M9',
+  slots: {
+    eyebrow: 'Åben MCP, privatliv & dataejerskab',
+    h2: 'En nem og sjov app til dig — og rene, strukturerede data for din AI.',
+    cards: [
+      { h3: 'Åben MCP-standard', text: 'Ingen leverandørbinding. Trädgård forbinder via MCP (Model Context Protocol), den åbne standard bag Claude, ChatGPT og moderne AI-agenter. Brug den AI, du kan lide i dag, og skift frit om fem år.' },
+      { h3: 'Struktureret kontekst fra første sekund', text: 'Din agent får ren adgang til planter, sorter, vurderinger, bede, jord og lys, klimazone, sæsonplaner — og dine noter og historik, når du gemmer dem.' },
+      { h3: 'Tydelige rettigheder & privatliv', text: 'Du godkender selv hver agent via standard OAuth og fjerner adgangen med ét klik. Trädgård sælger aldrig dine havedata.' },
+      { h3: 'Vælg den AI, du kan lide', text: 'Du vælger frit den AI-leverandør, du foretrækker — og du kan altid skifte. Alle dine data og al din historik bliver på din Trädgård-konto, ikke hos AI-leverandøren.' },
+      { h3: 'Dine data forbliver dine for altid', text: 'Dine data er ikke låst inde hos et tech selskab' },
+      { text: 'Kan en AI tage fejl? Ja. Modellerne er forskellige, og rådene kommer fra den AI, du selv vælger — ikke fra Trädgård. Vi peger gerne på agenter, der fungerer godt, men valget er dit. Og dør dine dahliaer, er det altså ikke vores skyld.', dark: true },
+    ],
+  },
+};
+
+/** Retired M6 ("Forbind din AI på to minutter"), saved here for later reuse. */
+export const m6Saved: PageSection = {
+  type: 'S7', code: 'M6',
+  slots: {
+    eyebrow: 'Kom i gang',
+    h2: 'Forbind din AI på to minutter',
+    cards: [
+      { number: '1', h3: 'Opret en Trädgård-konto', text: 'Også selvom den er helt tom — din havementor kan fylde din planteliste op for dig.' },
+      { number: '2', h3: 'Forbind Trädgård i Claude eller ChatGPT', text: 'Åbn din AI, tilføj Trädgård, og godkend adgangen med ét klik.' },
+      { number: '3', h3: 'Bare begynd at tale', text: 'Spørg "Hvad skal jeg lave i haven i weekenden?", eller smid billeder, kvitteringer og skitser ind for at bygge din planteliste på få minutter.' },
+    ],
+    cta: site.cta,
+    background: 'mint',
+  },
 };

@@ -4,7 +4,7 @@
  * the V4 canvas (not V5 copy); they are aria-hidden.
  */
 import type { Page, PageSection } from '../sections';
-import { img, deco, crest, months, mentorTags } from '../media';
+import { img, deco, crest, months, coreTeamTags } from '../media';
 
 export const page: Page = {
   title: 'Højdepunkter',
@@ -26,7 +26,7 @@ export const page: Page = {
       type: 'S5', code: 'H1b',
       slots: {
         variant: 'index',
-        heading: 'Alle haver har brug for en gartner',
+        heading: 'En have har brug for en gartner',
         center: true,
         mobileList: true,
         tags: [
@@ -53,9 +53,9 @@ export const page: Page = {
       type: 'S2', code: 'H2',
       slots: {
         eyebrow: 'Fundamentet',
-        h2: 'Det hele starter med en god planteliste.',
+        h2: 'Start med en simpel planteliste',
         items: [
-          { text: 'Nemt at holde styr på planter og sorter' },
+          { text: 'Nemt at holde styr på dine planter og sorter' },
           { text: 'Personlig kalender for alle dine planter' },
           { text: 'Simple vejledninger, tilpasset din klimazone' },
           { text: 'Noter, billeder og ratings. Alt er samlet og tilgængeligt' },
@@ -99,9 +99,7 @@ export const page: Page = {
         card: {
           kind: 'screens',
           imgs: [
-            { src: img.faktaTomat, alt: 'Plantekortet for tomat: sådybde, såning, plantning, blomstring, høst og korte tips' },
-            { src: img.faktaGrid, alt: 'Plantekortets fakta: lys, højde, vand, jord, planteafstand og blomstring' },
-            { src: img.guideTomat, alt: 'Guide til at så tomater på friland, med tidslinje over året' },
+            { src: img.faktaSolsikke, alt: 'Plantekortet for solsikke: såning, pasning, lys, højde og livscyklus' },
           ],
         },
       },
@@ -156,7 +154,7 @@ export const page: Page = {
     {
       type: 'S3', code: 'H6a',
       slots: {
-        h2: 'Du behøver ikke huske hele sæsonen udenad. Bare tjek, hvad der skal gøres nu.',
+        h2: 'Du behøver ikke huske hele sæsonen udenad.',
         paintings: [deco(img.panKosmos)],
         lineOnly: true,
       },
@@ -166,7 +164,7 @@ export const page: Page = {
       slots: {
         eyebrow: 'Gøremål',
         h2: 'To-do lister der skriver sig selv.',
-        lead: 'På tværs af netop dine planter.',
+        lead: 'Præcis for dine planter',
         items: [
           { lead: 'Måneden på et øjeblik', text: 'Dine kalendere samler sig automatisk til én skarp, overskuelig handlingsliste.' },
           { lead: 'Tryk Udført, Senere eller Ikke relevant', text: 'Hold styr på hvad der er klaret, hvad der kan vente, og hvad der ikke gælder for dig — uden at skrive et eneste ord.' },
@@ -193,12 +191,10 @@ export const page: Page = {
       slots: {
         variant: 'index',
         background: 'mint',
-        heading: 'Nu kan alle få et verdensklasse havehold',
-        line: 'Gartneren, Mentoren, Hulemanden og Arkitekten kender dine planter, dine bede og dit klima — og giver dig præcis de svar, din have har brug for.',
+        heading: 'Åbn døren for et nyt haveteam',
+        line: 'Med Trädgård kan alle nu få et havehold, der kender din have og kan rådgive dig igennem alle sæsoner',
         link: { label: 'Mød dit nye havehold →', href: '/mentor' },
-        // Selling-point recaps instead of mentor names (Franck, review round 1). Draft copy: Franck will sharpen.
-        // Order: Grete, Bjørn, Holger, Vera, Ida.
-        tags: mentorTags(['En AI der faktisk kender din have', 'Klar besked hver fredag', 'Svar om netop dine planter', 'Sparring på dine bede', 'Din have klar på 10 minutter']),
+        tags: coreTeamTags,
         mobileList: true,
       },
     },

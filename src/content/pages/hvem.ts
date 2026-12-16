@@ -5,7 +5,7 @@ import { site } from '../site';
 import { img, deco } from '../media';
 
 const tagImg: Record<string, ImageMetadata> = {
-  Kalender: img.tagKalender, Havementor: img.tagHavementor, Klima: img.panRidderspore, Gøremål: img.panKosmos,
+  Kalender: img.tagKalender, Haveholdet: img.tagHavementor, Klima: img.panRidderspore, Gøremål: img.panKosmos,
   'Fælles have': img.pAert, Vurderinger: img.pkTomat, 'Weekend-briefing': img.panHortensia,
   Planteliste: img.tagPlanteliste, Noter: img.tagNoter, Billeder: img.tagBilleder, Havecirkler: img.tagVenner,
   Overblik: img.pBoegehaek, Overdragelse: img.tagBede, Inspiration: img.pBasilikum,
@@ -43,17 +43,17 @@ export const page: Page = {
         lead: 'Uanset hvor meget erfaring eller tid du har, tilpasser Trädgård sig din have.',
         more: 'Læs mere ↓',
         personas: [
-          { name: 'Den nye haveejer', line: 'Kom godt gennem din første sæson uden at drukne i råd.', img: deco(img.avNy), alt: deco(img.avSeedling), href: '#ny' },
-          { name: 'Den travle familiehave', line: 'Brug tiden i haven i stedet for at planlægge den.', img: deco(img.avFamilie), alt: deco(img.avFreckledCarrot), href: '#familie' },
-          { name: 'Den erfarne haveejer', line: 'Saml et livs haveerfaring ét sted, og giv den videre.', img: deco(img.avElderly), alt: deco(img.avBasketGran), href: '#erfaren' },
-          { name: 'Havenørden', line: 'Hold styr på hundredvis af sorter, bede og forsøg.', img: deco(img.avNord), alt: deco(img.avHarvestSelfie), href: '#nord' },
-          { name: 'Boligejeren der vil passe på sin ejendom', line: 'Haven er en stor del af dit hus. Gør vedligeholdelsen enkel.', img: deco(img.avLush), alt: deco(img.avFreckledWater), href: '#bolig' },
-          { name: 'Lejlighedsejeren med altan', line: 'Et grønt rum på få kvadratmeter, der holder år efter år.', img: deco(img.avHerbs), alt: deco(img.avBouquet), href: '#altan' },
+          { name: 'Den nye haveejer', line: 'Kom godt gennem din første sæson uden at drukne i råd.', img: deco(img.selNy), href: '#ny' },
+          { name: 'Den travle familiehave', line: 'Brug tiden i haven i stedet for at planlægge den.', img: deco(img.selFamilie1), alts: [deco(img.selFamilie2), deco(img.selFamilie3)], href: '#familie' },
+          { name: 'Den erfarne haveejer', line: 'Saml et livs haveerfaring ét sted, og giv den videre.', img: deco(img.selErfaren1), alts: [deco(img.selErfaren2)], href: '#erfaren' },
+          { name: 'Havenørden', line: 'Hold styr på hundredvis af sorter, bede og forsøg.', img: deco(img.selNord1), alts: [deco(img.selNord2)], href: '#nord' },
+          { name: 'Boligejeren der vil passe på sin ejendom', line: 'Haven er en stor del af dit hus. Gør vedligeholdelsen enkel.', img: deco(img.selBolig), href: '#bolig' },
+          { name: 'Lejlighedsejeren med altan', line: 'Et grønt rum på få kvadratmeter, der holder år efter år.', img: deco(img.selAltan), href: '#altan' },
         ],
       },
     },
     ...persona({
-      code: 'W2', id: 'ny', portrait: img.avNy,
+      code: 'W2', id: 'ny', portrait: img.selNy,
       quote: 'Vi købte huset for havens skyld. Ikke for et researchprojekt på 40 timer om ugen.',
       name: 'Den nye haveejer',
       subline: 'Kom godt gennem din første sæson uden at drukne i råd.',
@@ -66,20 +66,20 @@ export const page: Page = {
       ],
       benefits: [
         ['Kalender', 'Hver plante får sin egen årsplan.'],
-        ['Havementor', 'Spørg om alt — også på planteskolen.'],
+        ['Haveholdet', 'Spørg om alt — også på planteskolen.'],
         ['Klima', 'Guides og frost følger din placering.'],
         ['Gøremål', 'Kun det, der betyder noget nu.'],
       ],
     }),
     ...persona({
-      code: 'W3', id: 'familie', portrait: img.avFreckledCarrot,
+      code: 'W3', id: 'familie', portrait: img.selFamilie1,
       quote: 'Jeg elsker at få jord under neglene. Men jeg har ikke tid til at skulle studere havevidenskab for at komme igang. Vi har allerede lektier nok for i familien.',
       name: 'Den travle familiehave',
       subline: 'Brug tiden i haven i stedet for at planlægge den.',
       intro: 'Du elsker at få jord under neglene. Det er researchen og projektstyringen oven i arbejde, børn og weekendfødselsdage, der tager lysten.',
       challenges: [
         'Halvdelen af lørdag formiddag går med at finde ud af, hvad der trænger.',
-        'Ingen ved, hvem der har vandet drivhuset eller gødet tomaterne.',
+        'Der er så meget at slå op og sætte sig ind i, at haven ender som dårlig samvittighed i stedet for glæde.',
         'Hvert forår har du glemt, hvilken tomat der smagte himmelsk — og hvilken der smagte af vand.',
       ],
       benefits: [
@@ -90,7 +90,7 @@ export const page: Page = {
       ],
     }),
     ...persona({
-      code: 'W4', id: 'erfaren', portrait: img.avElderly,
+      code: 'W4', id: 'erfaren', portrait: img.selErfaren1,
       quote: 'Jeg har haft have i fyrre år. Det meste står i mit hoved — og det er ikke altid, hvor jeg finder det igen.',
       name: 'Den erfarne haveejer',
       subline: 'Saml et livs haveerfaring ét sted, og giv den videre.',
@@ -103,14 +103,14 @@ export const page: Page = {
       ],
       benefits: [
         ['Planteliste', 'Hele haven samlet, plante for plante.'],
-        ['Havementor', 'Spørg, og få svar ud fra din egen have.'],
+        ['Haveholdet', 'Spørg, og få svar ud fra din egen have.'],
         ['Noter', 'Skriv det ned én gang. Find det altid.'],
         ['Billeder', 'Haven år for år, samlet ét sted.'],
         ['Havecirkler', 'Giv din viden videre til familie og naboer.'],
       ],
     }),
     ...persona({
-      code: 'W5', id: 'nord', portrait: img.avNord,
+      code: 'W5', id: 'nord', portrait: img.selNord1,
       quote: 'Jeg glemte navneskiltene på dahliaknoldene, og næste sommer var ren gætteleg. Jeg vil samle ti års erfaring — ikke gentage det samme år ti gange.',
       name: 'Havenørden',
       subline: 'Hold styr på hundredvis af sorter, bede og forsøg.',
@@ -123,14 +123,14 @@ export const page: Page = {
       ],
       benefits: [
         ['Planteliste', 'Hundredvis af sorter. Ét sted.'],
-        ['Havementor', 'Bestillingsvinduer og sædskifte klaret.'],
+        ['Haveholdet', 'Bestillingsvinduer og sædskifte klaret.'],
         ['Noter', 'Hvert år bygger på det forrige.'],
         ['Billeder', 'Tidslinjer for planter, bede og buketter.'],
         ['Havecirkler', 'Del detaljerne med dem, der gider.'],
       ],
     }),
     ...persona({
-      code: 'W6', id: 'bolig', portrait: img.avLush,
+      code: 'W6', id: 'bolig', portrait: img.selBolig,
       quote: 'Ærligt talt ved jeg ikke ret meget om haver — og jeg er heller ikke særlig interesseret. Men hækken og de gamle træer tog et årti at vokse til. Dem vil jeg ikke ødelægge.',
       name: 'Boligejeren der vil passe på sin ejendom',
       subline: 'Haven er en stor del af dit hus. Gør vedligeholdelsen enkel.',
@@ -141,13 +141,13 @@ export const page: Page = {
         'De nye ejere graver bedet op i marts — og opdager for sent, at det var tulipaner for tusind kroner.',
       ],
       benefits: [
-        ['Havementor', 'En plan på dit ambitionsniveau.'],
+        ['Haveholdet', 'En plan på dit ambitionsniveau.'],
         ['Overblik', 'Et kort over din ejendom, der vokser af sig selv.'],
         ['Overdragelse', 'Haveplanen følger med husnøglerne.'],
       ],
     }),
     ...persona({
-      code: 'W7', id: 'altan', portrait: img.avHerbs,
+      code: 'W7', id: 'altan', portrait: img.selAltan,
       quote: 'Jeg har købt det samme oliventræ fire forår i træk. Det dør hver eneste vinter.',
       name: 'Lejlighedsejeren med altan eller tagterrasse',
       subline: 'Et lille rum kan blive en stor have.',
@@ -161,7 +161,7 @@ export const page: Page = {
       benefits: [
         ['Klima', 'Råd til vind, sol og frost på din altan.'],
         ['Gøremål', 'Vanding og vinterbeskyttelse, når det gælder.'],
-        ['Havementor', 'Spørg, hvorfor oliventræet har det skidt.'],
+        ['Haveholdet', 'Spørg, hvorfor oliventræet har det skidt.'],
         ['Inspiration', 'Idéer til dine tre krukker — ikke til tre hektar.'],
       ],
     }),

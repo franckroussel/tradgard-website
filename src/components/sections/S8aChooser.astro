@@ -22,22 +22,38 @@ const { h2, lead, personas, first = false } = slots;
       {lead && <p class="lead">{lead}</p>}
     </div>
     <ul class="chooser__grid" role="list">
-      {personas.map((p, i) => (
-        <li style={`--i: ${i}`}>
-          <a class="window" href={p.href}>
-            <span class="arch">
-              <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']}
-  fallbackFormat="webp" widths={[180, 280, 360, 480]} sizes="(min-width: 1024px) 140px, 180px"
+      {personas.map((p, i) => {
+        const alts = p.alts ?? [];
+        const total = 1 + alts.length;
+        return (
+          <li style={`--i: ${i}`}>
+            <a class="window" href={p.href}>
+              <span class="arch">
+                <Picture class="arch__img" src={p.img.src} alt={p.img.alt} formats={['avif', 'webp']}
+  fallbackFormat="webp" widths={[280, 480, 640]} sizes="(min-width: 1024px) 180px, 180px" quality="high"
   loading={first && i < 2 ? 'eager' : 'lazy'} fetchpriority={first && i < 2 ? 'high' : 'low'} />
-              <Picture class="arch__img arch__img--alt" src={p.alt.src} alt="" formats={['avif', 'webp']}
-  fallbackFormat="webp" widths={[180, 280, 360, 480]} sizes="(min-width: 1024px) 140px, 180px" loading="lazy" fetchpriority="low" />
-            </span>
-            <span class="window__name">{p.name}</span>
-            <span class="window__line">{p.line}</span>
-            <span class="window__more">{ui.readMore}</span>
-          </a>
-        </li>
-      ))}
+                {alts.map((altImg, k) => (
+                  <Picture
+                    class:list={['arch__img', 'arch__img--alt', `arch__img--c${total}`, `arch__img--k${k}`]}
+                    src={altImg.src}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    fallbackFormat="webp"
+                    widths={[280, 480, 640]}
+                    sizes="(min-width: 1024px) 180px, 180px"
+                    quality="high"
+                    loading="lazy"
+                    fetchpriority="low"
+                  />
+                ))}
+              </span>
+              <span class="window__name">{p.name}</span>
+              <span class="window__line">{p.line}</span>
+              <span class="window__more">{ui.readMore}</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </Section>
@@ -94,18 +110,30 @@ const { h2, lead, personas, first = false } = slots;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* One window at a time: window i shows its second portrait from 6i s to 6i+6 s */
-    .arch__img--alt { animation: portrait-swap var(--dur-portrait-cycle) var(--ease) infinite; animation-delay: calc(var(--i) * 6s); }
+    /* Personas with 2 portraits crossfade smoothly (10 s cycle, staggered per card). */
+    .arch__img--c2 { animation: portrait-swap-2 10s var(--ease) infinite; animation-delay: calc(var(--i) * -2.2s); }
+    /* Personas with 3 portraits cycle evenly across all 3 (13.5 s cycle: 4.5 s each). */
+    .arch__img--c3.arch__img--k0 { animation: portrait-swap-3a 13.5s var(--ease) infinite; animation-delay: calc(var(--i) * -1.5s); }
+    .arch__img--c3.arch__img--k1 { animation: portrait-swap-3b 13.5s var(--ease) infinite; animation-delay: calc(var(--i) * -1.5s); }
     .arch, .arch__img { transition: translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out), scale var(--dur-micro) var(--ease-out); }
     @media (hover: hover) and (pointer: fine) {
       .window:hover .arch { translate: 0 -8px; box-shadow: var(--shadow-float), var(--shadow-lift); }
       .window:hover .arch__img { scale: 1.04; }
     }
   }
-  @keyframes portrait-swap {
-    0% { opacity: 0; }
-    3.3% { opacity: 1; }
-    13.3% { opacity: 1; }
-    16.7%, 100% { opacity: 0; }
+  @keyframes portrait-swap-2 {
+    0%, 42% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes portrait-swap-3a {
+    0%, 28% { opacity: 0; }
+    35%, 61% { opacity: 1; }
+    68%, 100% { opacity: 0; }
+  }
+  @keyframes portrait-swap-3b {
+    0%, 61% { opacity: 0; }
+    68%, 94% { opacity: 1; }
+    100% { opacity: 0; }
   }
 </style>
