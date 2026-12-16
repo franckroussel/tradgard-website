@@ -12,7 +12,7 @@ interface Props { v: V }
 const { v } = Astro.props;
 ---
 <div class="bq">
-  <Pic img={v.photo} w={470} sizes="(min-width: 1024px) 470px, 80vw" class="bq__photo" />
+  <Pic img={v.photo} w={960} sizes="(min-width: 1024px) 480px, 85vw" class="bq__photo" />
   <div class="bq__card">
     <p class="bq__title hand">{v.title}</p>
     <ul class="bq__list" role="list">
@@ -25,7 +25,7 @@ const { v } = Astro.props;
 
 <style>
   .bq { position: relative; width: min(100%, var(--bq-w)); margin-inline: auto; padding-bottom: var(--space-9); }
-  .bq :global(.bq__photo) { display: block; width: 80%; height: auto; filter: drop-shadow(var(--shadow-drop)); }
+  .bq :global(.bq__photo) { display: block; width: 82%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border: 6px solid var(--print); border-radius: var(--radius-card-sm); box-shadow: var(--shadow-float); }
   .bq__card {
     position: absolute;
     right: 0;

@@ -167,10 +167,11 @@ export const page: Page = {
                 {
                   q: 'Kan jeg ikke bare spørge ChatGPT eller Claude?',
                   a: [
-                    'Det kan du sagtens — og til et hurtigt enkeltspørgsmål er de fremragende. Men Trädgård slår kolde spørgsmål af to uafhængige grunde:',
-                    { lead: '1. Selv for én enkelt plante er både indholdet og oplevelsen bedre:', text: 'At få god, klimatilpasset vejledning til bare én plante kræver grundige spørgsmål hver gang — og ender alligevel ofte som lange, generiske tekster. Trädgård giver dig gennemarbejdede, plantespecifikke guides på dansk — hvad du skal gøre, hvad du skal undgå, og de faldgruber, man normalt først opdager bagefter — i en rolig og overskuelig grænseflade, før det er for sent.' },
-                    { lead: '2. Fordelen vokser med hver plante, du tilføjer:', text: 'Gang det med 10, 50 eller 200 planter i netop din klimazone og med dine frostdatoer. Kolde spørgsmål virker kun, hvis du allerede ved, hvad du skal spørge om. Trädgård samler hele din have i én kalender og månedlige gøremål — og giver dig dit eget havehold direkte i appen, som kender din have, husker fra sæson til sæson og prikker til dig i tide.' },
-                    { lead: 'Endnu bedre sammen:', text: 'Vil du også bruge din egen foretrukne AI-tjeneste, kan du koble den direkte på dine havedata via MCP — det tager Trädgård ikke betaling for.' },
+                    'Det kan du sagtens — og til et hurtigt enkeltspørgsmål er de fremragende. Problemet er, at en almindelig AI-chat ikke kender din have:',
+                    { lead: '1. Det er udmattende at gentage kontekst:', text: 'Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over 20, 50 eller 200 planter, og ingen gider.' },
+                    { lead: '2. Du kan ikke stille de bedste spørgsmål:', text: '“Hvad skal jeg lave i weekenden?” eller “Har jeg glemt noget?” er svære for en AI, der ikke ved, hvad du dyrker, hvilken klimazone du bor i, eller hvad du allerede har gjort.' },
+                    { lead: '3. Gode svar drukner i uendelige chatforløb:', text: 'En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Trädgård samler planter, guides, frostkalender og dit eget havehold ét roligt sted, der husker fra sæson til sæson.' },
+                    { lead: 'Endnu bedre sammen:', text: 'Vil du gerne bruge din egen foretrukne AI (fx ChatGPT eller Claude), kan du altid koble den direkte på din have i Trädgård via MCP — helt gratis.' },
                   ],
                 },
                 {
@@ -178,16 +179,6 @@ export const page: Page = {
                   a: [
                     'Nej. Enhver haveejer fortjener et hold, der kender haven — uden teknisk bøvl.',
                     'Som Gartner sidder hele Haveholdet klar direkte i Trädgård fra første dag, helt uden opsætning. Vil du derudover koble din egen eksterne AI (fx ChatGPT eller Claude) på dine havedata via MCP, er døren åben for det.',
-                  ],
-                },
-                {
-                  q: 'Hvis min egen AI kan holde styr på min planteliste, hvorfor har jeg så brug for appen?',
-                  a: [
-                    'Problemet er, at en almindelig AI-chat ikke kender din have:',
-                    { lead: '1. Det er udmattende at gentage kontekst:', text: 'Din præcise sort, jordtype, middagsskygge og sidste års skimmel er allerede tungt for én plante. Gang det op over en hel have, og ingen gider.' },
-                    { lead: '2. Du kan ikke stille de bedste spørgsmål:', text: '“Hvad skal jeg lave i weekenden?” eller “Har jeg glemt noget?” er svære for en AI, der ikke ved, hvad du dyrker eller allerede har gjort.' },
-                    { lead: '3. Gode svar drukner i uendelige chatforløb:', text: 'En chat glemmer din have mellem to samtaler, og guldkornene forsvinder i lange tråde. Så du stiller de samme svære spørgsmål igen og igen.' },
-                    'Og vil du gerne bruge din egen foretrukne AI (fx ChatGPT eller Claude), kan du altid koble den direkte på din have i Trädgård via MCP — helt gratis.',
                   ],
                 },
               ],

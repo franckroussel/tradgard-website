@@ -5,6 +5,7 @@
  * so each print shows a striped placeholder. Motion: the prints fan out from a
  * stack as the section crosses the screen.
  */
+import Pic from '../ui/Pic.astro';
 import type { Visual } from '../../content/sections';
 
 type V = Extract<Visual, { kind: 'years' }>;
@@ -16,9 +17,12 @@ const spots: [number, number, number][] = [[0, 16.7, -4], [32.3, 7.1, 2], [64.5,
 <ol class="years" role="list">
   {v.labels.map((label, i) => {
     const [x, y, r] = spots[i % 3];
+    const photo = v.imgs?.[i];
     return (
       <li class="years__frame" style={`--i: ${i}; --x: ${x}%; --y: ${y}%; --r: ${r}deg`}>
-        <span class="years__photo" aria-hidden="true"></span>
+        <span class="years__photo" aria-hidden={photo ? undefined : 'true'}>
+          {photo && <Pic img={photo} w={480} sizes="(min-width: 1024px) 220px, 33vw" class="years__img" />}
+        </span>
         <span class="years__label hand">{label}</span>
       </li>
     );
@@ -38,7 +42,8 @@ const spots: [number, number, number][] = [[0, 16.7, -4], [32.3, 7.1, 2], [64.5,
     box-shadow: var(--shadow-float);
     rotate: var(--r);
   }
-  .years__photo { aspect-ratio: 18 / 16; background: repeating-linear-gradient(45deg, var(--stripe-a) 0 12px, var(--stripe-b) 12px 24px); }
+  .years__photo { display: block; aspect-ratio: 18 / 16; overflow: hidden; background: repeating-linear-gradient(45deg, var(--stripe-a) 0 12px, var(--stripe-b) 12px 24px); }
+  .years__photo :global(.years__img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .years__label { padding: var(--space-1) 2px var(--space-2); color: var(--ink); font-size: var(--fs-caption-hand); line-height: 1.2; }
 
   @supports (animation-timeline: view()) {

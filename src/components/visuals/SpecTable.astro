@@ -15,7 +15,7 @@ const { v } = Astro.props;
     <thead>
       <tr>
         <th scope="col"><span class="visually-hidden">Funktion</span></th>
-        {v.columns.map((c) => <th scope="col">{c}</th>)}
+        {v.columns.map((c) => <th scope="col">{c === 'Trädgårdsmester' ? <>Trädgårds&shy;mester</> : c}</th>)}
       </tr>
     </thead>
     {v.groups.map((g) => (
@@ -41,31 +41,22 @@ const { v } = Astro.props;
 
 <style>
   .spec { max-width: 960px; margin-inline: auto; }
-  .spec__table thead th:first-child { width: 46%; }
-  .spec__table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: var(--lh-small); }
-  .spec__table th, .spec__table td { padding: var(--space-2) var(--space-2); border-bottom: var(--rule-width) solid var(--rule); text-align: center; vertical-align: middle; }
-  .spec__table th[scope="row"] { text-align: left; font-weight: 400; color: var(--text); }
-  .spec__table thead th { color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-body); font-weight: 500; }
+  .spec__table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-small); line-height: var(--lh-small); }
+  .spec__table thead th:first-child { width: 43%; }
+  .spec__table thead th:not(:first-child) { width: 19%; }
+  .spec__table th, .spec__table td { padding: var(--space-2) var(--space-1); border-bottom: var(--rule-width) solid var(--rule); text-align: center; vertical-align: middle; overflow-wrap: break-word; }
+  .spec__table th[scope="row"] { text-align: left; font-weight: 400; color: var(--text); padding-right: var(--space-2); }
+  .spec__table thead th { color: var(--ink); font-family: var(--font-serif); font-size: var(--fs-small); font-weight: 500; line-height: 1.2; hyphens: auto; }
   .spec__group th { padding-top: var(--space-5); text-align: left; color: var(--green); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .spec__yes { color: var(--green); font-weight: 700; }
   .spec__no { color: var(--text-soft); }
   .spec__note { margin-top: var(--space-4); color: var(--text-soft); text-align: center; }
 
   @media (min-width: 768px) {
+    .spec__table thead th:first-child { width: 46%; }
+    .spec__table thead th:not(:first-child) { width: 18%; }
+    .spec__table thead th { font-size: var(--fs-body); }
     .spec__table th, .spec__table td { padding: var(--space-2) var(--space-4); }
     .spec__group th { padding-top: var(--space-2); }
   }
-
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .spec__row {
-        animation-name: spec-row;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-    }
-  }
-  @keyframes spec-row { from { opacity: 0; translate: 0 var(--space-3); } to { opacity: 1; translate: 0 0; } }
 </style>

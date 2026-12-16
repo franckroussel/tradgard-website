@@ -13,7 +13,7 @@ interface Props { v: V; sizes?: string; eager?: boolean; motion?: 'zoom' | 'rise
 const { v, sizes, eager, motion } = Astro.props;
 const fallback = v.device === 'tablet' ? '(min-width: 1024px) 940px, 100vw' : v.device === 'phone' ? '300px' : '(min-width: 1024px) 480px, 440px';
 ---
-<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.overlay && 'dv--overlay', v.tilt && 'dv--tilt', v.tilt === 'right' && 'dv--tilt-right', motion && `dv--${motion}`]}>
+<div class:list={['dv', `dv--${v.device}`, v.bleed && 'dv--bleed', v.overlay && 'dv--overlay', v.tilt && 'dv--tilt', v.tilt === 'right' && 'dv--tilt-right', motion && `dv--${motion}`]} style={`--img-w: ${v.img.src.width}px`}>
   <Device kind={v.device} img={v.img} sizes={sizes ?? fallback} eager={eager} class="dv__device" />
   {v.overlay && (
     <figure class="dv__overlay">
@@ -38,16 +38,11 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 940px, 100vw' : v.
   }
   .dv__overlay :global(img) { display: block; width: 100%; height: auto; }
   .dv--none :global(.dv__device) { width: min(100%, 440px); }
-  .dv--bleed { margin-inline: calc(-1 * var(--section-pad-x)); }
+  .dv--bleed { margin-inline: 0; }
   .dv--bleed :global(.dv__device) {
     width: 100%;
-    max-width: none;
-    padding: 0;
-    border-radius: 0;
-    border-block: var(--device-bezel) solid var(--forest-2);
-    background: var(--forest-2);
+    max-width: 100%;
   }
-  .dv--bleed :global(.device__screen) { border-radius: 0; }
 
   @media (min-width: 1024px) {
     .dv--none :global(.dv__device) { width: min(100%, 480px); }
@@ -56,7 +51,7 @@ const fallback = v.device === 'tablet' ? '(min-width: 1024px) 940px, 100vw' : v.
       margin-inline: 0 calc(-1 * var(--section-pad-x) - (100vw - min(100vw, var(--content-max))) / 2);
     }
     .dv--bleed :global(.dv__device) {
-      width: var(--bleed-tablet-w);
+      width: min(var(--bleed-tablet-w), var(--img-w));
       max-width: none;
       padding: var(--device-bezel) 0 var(--device-bezel) var(--device-bezel);
       border: 0;

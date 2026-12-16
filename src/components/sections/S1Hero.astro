@@ -225,8 +225,8 @@ const overhang = !backdrops && visual?.kind === 'device';
   @media (max-width: 1023px) {
     .hero--backdrop { align-items: start; padding-block: var(--space-5) var(--space-7); }
     .hero--backdrop .hero__text { gap: var(--space-5); }
-    .hero--backdrop .hero__crest { width: 112px; }
-    .hero--backdrop h1 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    .hero--backdrop h1 { order: 1; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    .hero--backdrop .hero__crest { order: 2; justify-self: center; width: 112px; }
   }
   @media (min-width: 1024px) {
     .hero.hero--backdrop { align-items: start; padding-block: var(--space-7) var(--space-8); }

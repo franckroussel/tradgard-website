@@ -32,8 +32,8 @@ export type Visual =
   | { kind: 'photo'; img: Img }
   /** A bouquet photo with the plants in it on a card (B1 Buketter). */
   | { kind: 'bouquet'; photo: Img; title: string; items: { img: Img; label: string }[] }
-  /** Year 1, 3, 5 frames waiting for photos (B1 År for år). */
-  | { kind: 'years'; labels: string[] }
+  /** Year 1, 3, 5 frames (B1 År for år), optionally filled with real photos. */
+  | { kind: 'years'; labels: string[]; imgs?: Img[] }
   /** A screenshot with the month names drifting behind it (M7). */
   | { kind: 'monthnames'; img: Img; names: string[] }
   /** Real photos and paintings scattered around a centred text card (B1 hero). */

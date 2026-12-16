@@ -153,6 +153,21 @@ import fCopperboy from '../assets/img/photos/f-copperboy.webp';
 import fLou from '../assets/img/photos/f-lou.webp';
 import fSommerfloks from '../assets/img/photos/f-sommerfloks.webp';
 import fWizard from '../assets/img/photos/f-wizard.webp';
+import fpBuketSofia from '../assets/img/photos/fp-buket-sofia.jpg';
+import fpHostJordbaer from '../assets/img/photos/fp-host-jordbaer.jpg';
+import fpRanunkel from '../assets/img/photos/fp-ranunkel.jpg';
+import fpDahliabedet from '../assets/img/photos/fp-dahliabedet.jpg';
+import fpFloks from '../assets/img/photos/fp-floks.jpg';
+import fpLavendelbedet from '../assets/img/photos/fp-lavendelbedet.jpg';
+import fpQueenOfSweden from '../assets/img/photos/fp-queen-of-sweden.jpg';
+import fpCosmosbed from '../assets/img/photos/fp-cosmosbed.jpg';
+import fpBuketBord from '../assets/img/photos/fp-buket-bord.jpg';
+import fpHostGulerod from '../assets/img/photos/fp-host-gulerod.webp';
+import fpHostTomat from '../assets/img/photos/fp-host-tomat.jpg';
+import fpHostAgurk from '../assets/img/photos/fp-host-agurk.jpg';
+import fpAar1 from '../assets/img/photos/fp-aar-1.jpg';
+import fpAar3 from '../assets/img/photos/fp-aar-3.jpg';
+import fpAar5 from '../assets/img/photos/fp-aar-5.jpg';
 
 export const img = {
   crestDa,
@@ -168,6 +183,8 @@ export const img = {
   pkTomat, pkAert, pkSyren, pkTulipan, tomater, jordbaer, graeskar, tZinnia, tCosmos,
   wSyren, wStorkenaeb, wYuzu, wVedbend, wTulipan, wAebletrae, wSyriskRose, wTimian, wTomat, wAert, wViol,
   buket, buketCut, b1Collage, c06, c13, c14, c21, c27, fCafe, fCognac, fCopperboy, fLou, fSommerfloks, fWizard,
+  fpBuketSofia, fpHostJordbaer, fpRanunkel, fpDahliabedet, fpFloks, fpLavendelbedet, fpQueenOfSweden, fpCosmosbed,
+  fpBuketBord, fpHostGulerod, fpHostTomat, fpHostAgurk, fpAar1, fpAar3, fpAar5,
 } satisfies Record<string, ImageMetadata>;
 
 /** A decorative image: it adds nothing a screen reader user would miss. */

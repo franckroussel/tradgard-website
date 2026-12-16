@@ -35,7 +35,7 @@ const layout = v.layout ?? 'line';
       if (!d) return null;
       return (
         <figure class:list={['pl__card', !m && 'pl__card--desk']} style={`--i: ${i}; --x: ${d[0]}%; --y: ${d[1]}%; --w: ${d[2]}%; --r: ${d[3]}deg; --mx: ${m?.[0] ?? 0}%; --my: ${m?.[1] ?? 0}%; --mw: ${m?.[2] ?? 0}%; --mr: ${m?.[3] ?? 0}deg`}>
-          <Pic img={p.img} w={200} sizes="(min-width: 1024px) 200px, 170px" />
+          <Pic img={p.img} w={480} sizes="(min-width: 1024px) 240px, 190px" />
           {p.caption && <figcaption class="pl__caption hand">{p.caption}</figcaption>}
         </figure>
       );
@@ -49,7 +49,7 @@ const layout = v.layout ?? 'line';
     {v.items.map((p, i) => (
       <figure class="pol__card" style={`--i: ${i}; --r: ${angles[i % angles.length]}deg`}>
         <span class="pol__peg" aria-hidden="true"></span>
-        <Pic img={p.img} w={160} sizes="(min-width: 1024px) 160px, 132px" />
+        <Pic img={p.img} w={360} sizes="(min-width: 1024px) 180px, 150px" />
         {p.caption && <figcaption class="pol__caption hand">{p.caption}</figcaption>}
       </figure>
     ))}
