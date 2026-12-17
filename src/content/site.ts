@@ -1,11 +1,8 @@
 import type { Link } from './types';
 
-/**
- * Where "Opret din have" and "Log ind" point.
- * TODO: open question in the spec ("Sign-up: the app URL"). Placeholder until decided.
- */
-export const APP_SIGNUP_URL = '#opret';
-export const APP_LOGIN_URL = '#log-ind';
+/** Where "Opret din have" and "Log ind" point (plantedagbog on app subdomain). */
+export const APP_SIGNUP_URL = 'https://app.tradgard.app/opret';
+export const APP_LOGIN_URL = 'https://app.tradgard.app/login';
 
 export const site = {
   lang: 'da',
