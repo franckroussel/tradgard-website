@@ -1,8 +1,8 @@
 import type { Link } from './types';
 
-/** Where "Opret din have" and "Log ind" point (plantedagbog on app subdomain). */
-export const APP_SIGNUP_URL = 'https://app.tradgard.app/opret';
-export const APP_LOGIN_URL = 'https://app.tradgard.app/login';
+/** Where "Opret din have" and "Log ind" point (plantedagbog on sgg.tradgard.app). */
+export const APP_SIGNUP_URL = 'https://sgg.tradgard.app/opret';
+export const APP_LOGIN_URL = 'https://sgg.tradgard.app/login';
 
 export const site = {
   lang: 'da',

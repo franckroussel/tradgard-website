@@ -16,7 +16,7 @@
   "preview_urls": true,
   "routes": [
     { "pattern": "www.societyofgreatgardens.com", "custom_domain": true },
-    // Product marketing front door (app SPA moves to app.tradgard.app).
+    // Product marketing front door (app SPA moves to sgg.tradgard.app).
     { "pattern": "www.tradgard.app", "custom_domain": true }
   ]
 }
