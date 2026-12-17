@@ -61,7 +61,7 @@
   --fs-button: 16px;
   --fs-button-sm: 14px;
   --fs-nav: 15px;
-  --fs-logo: clamp(21px, calc(21px + 7 * (100vw - 768px) / 672), 28px);
+  --fs-logo: clamp(25px, calc(25px + 3 * (100vw - 390px) / 1050), 28px);
   --fs-logo-small: 0.68em;
   --fs-logo-compact: 15px;
   /* Header rows: full bar = top + nav; scrolled = compact top only (nav peeks back on scroll up) */

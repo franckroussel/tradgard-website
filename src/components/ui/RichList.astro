@@ -1,10 +1,10 @@
 ---
 import type { Rich } from '../../content/sections';
-interface Props { items: Rich[]; class?: string; check?: boolean }
-const { items, class: className, check = false } = Astro.props;
+interface Props { items: Rich[]; class?: string; check?: boolean; colon?: boolean }
+const { items, class: className, check = false, colon = true } = Astro.props;
 ---
 <ul role="list" class:list={[check ? 'checklist' : 'points', className]}>
   {items.map((item) => (
-    <li>{item.lead && <b>{item.lead}: </b>}{item.text}</li>
+    <li>{item.lead && <b>{item.lead}{colon ? ': ' : ''}</b>}{item.text}</li>
   ))}
 </ul>

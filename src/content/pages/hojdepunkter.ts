@@ -17,8 +17,11 @@ export const page: Page = {
         theme: 'mint',
         crest,
         // Franck, 2026-12-15: the hero types questions you can ask your havementor
-        h1: 'Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?',
-        h1Cycle: ['Hvad er de 3 vigtigste ting jeg skal gøre i min have i weekenden?', 'Hvordan skal jeg indrette mit bed?', 'Noget jeg skal være opmærksom på de næste par uger?', 'Giv mig nogle gode råd der passer til mig.'],
+        h1: 'Hvad skal jeg lave i haven i weekenden?',
+        h1Cycle: [
+          'Hvad skal jeg lave i haven i weekenden?',
+          'Giv mig nogle gode tips til min have.',
+        ],
         backdrops: [deco(img.bgPaeon), deco(img.panRidderspore), deco(img.panHortensia), deco(img.bgRoser)],
       },
     },
@@ -26,7 +29,7 @@ export const page: Page = {
       type: 'S5', code: 'H1b',
       slots: {
         variant: 'index',
-        heading: 'En have har brug for en gartner',
+        heading: 'Trädgård kan hjælpe alle gartnere',
         center: true,
         mobileList: true,
         tags: [

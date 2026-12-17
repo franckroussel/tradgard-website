@@ -5,6 +5,7 @@
  * and lean under the finger when pressed (touch).
  */
 import Pic from './Pic.astro';
+import Button from './Button.astro';
 import type { Img, Tier } from '../../content/sections';
 
 interface Props { tiers: Tier[]; crest?: Img }
@@ -12,13 +13,25 @@ const { tiers, crest } = Astro.props;
 ---
 <ol class="tiers" role="list">
   {tiers.map((t, i) => (
-    <li class:list={['tier', `tier--${t.look}`]} style={`--i: ${i}; --n: ${tiers.length}`} data-tier tabindex="0">
+    <li class:list={['tier', `tier--${t.look}`, t.featured && 'tier--featured']} style={`--i: ${i}; --n: ${tiers.length}`} data-tier tabindex="0">
       <div class="tier__face">
         <span class="tier__sheen" aria-hidden="true"></span>
+        {t.badge && <p class="tier__band">{t.badge}</p>}
         <h2 class="tier__name">{t.name}</h2>
         {t.crest && crest && <span class="tier__crest"><Pic img={crest} w={40} sizes="40px" /></span>}
         <p class="tier__price">{t.price}{t.per && <span class="tier__per">{t.per}</span>}</p>
-        <p class:list={['tier__text', t.draft && 'tier__text--draft']}>{t.text}</p>
+        {t.text && <p class:list={['tier__text', t.draft && 'tier__text--draft']}>{t.text}</p>}
+        {t.bullets && (
+          <ul class="tier__bullets" role="list">
+            {t.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        )}
+        {(t.cta || t.ctaNote) && (
+          <div class="tier__action">
+            {t.cta && <Button href={t.cta.href} class="tier__btn">{t.cta.label}</Button>}
+            {t.ctaNote && <p class="tier__note small">{t.ctaNote}</p>}
+          </div>
+        )}
       </div>
     </li>
   ))}
@@ -45,15 +58,60 @@ const { tiers, crest } = Astro.props;
   .tier:focus-visible .tier__face { box-shadow: var(--shadow-float), 0 0 0 3px var(--green); }
   .tier--mint .tier__face { background: var(--mint); }
   .tier--forest .tier__face { background: var(--forest); box-shadow: var(--shadow-float); }
+  .tier__band {
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    background: var(--forest);
+    color: var(--on-dark-head);
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .tier--paper .tier__band { background: var(--green); color: var(--paper); }
+  .tier--featured .tier__face {
+    border: 2px solid var(--green);
+    box-shadow: var(--shadow-float), var(--shadow-lift);
+    padding-bottom: var(--space-5);
+  }
+  .tier--forest .tier__band { background: var(--clay); color: var(--paper); }
   .tier__name { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: normal; }
   /* The crest sits in the bottom corner, like a seal on a membership card */
   .tier__face > .tier__crest { position: absolute; right: var(--space-4); bottom: var(--space-4); width: 40px; }
   .tier__crest :global(img) { width: 100%; height: auto; }
   .tier__face { padding-bottom: calc(var(--space-4) + 44px); }
-  .tier__price { margin: 0; color: var(--green); font-family: var(--font-serif); font-size: var(--fs-step-number); line-height: 1; }
+  .tier__price { margin: 0; color: var(--green); font-family: var(--font-serif); font-size: var(--fs-h2); line-height: 1.08; }
   .tier__per { display: block; margin-top: var(--space-1); color: var(--text-soft); font-family: var(--font-sans); font-size: var(--fs-small); }
   .tier__text { margin: 0; }
   .tier__text--draft { color: var(--text-soft); font-style: italic; }
+  .tier__bullets {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+  .tier__bullets li {
+    position: relative;
+    padding-left: var(--space-5);
+  }
+  .tier__bullets li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .tier__action { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-3); padding-right: 48px; }
+  .tier--featured .tier__action { margin-top: var(--space-4); padding-right: 0; justify-items: stretch; }
+  .tier--featured .tier__action :global(.tier__btn) { width: 100%; }
+  .tier__note { margin: 0; color: var(--text-soft); }
   .tier--forest :is(.tier__name) { color: var(--on-dark-head); }
   .tier--forest .tier__price { color: var(--on-dark-eyebrow); }
   .tier--forest :is(.tier__per, .tier__text) { color: var(--on-dark-body); }
@@ -74,7 +132,9 @@ const { tiers, crest } = Astro.props;
     .tiers { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-5); }
     .tier { --fan: calc((var(--i) - 1) * 2deg); }
     .tier__face { padding: var(--space-6) var(--space-6) calc(var(--space-5) + 44px); }
-    .tier:nth-child(2) .tier__face { translate: 0 calc(-1 * var(--space-3)); }
+    .tier--featured .tier__face { padding-bottom: var(--space-6); translate: 0 calc(-1 * var(--space-3)); }
+    .tier__band { margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-2); padding: var(--space-3) var(--space-6); }
+    .tier:nth-child(2) .tier__face { translate: 0; }
   }
 
   @supports (animation-timeline: view()) {

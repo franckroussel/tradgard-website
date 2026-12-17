@@ -48,7 +48,7 @@ const { first = false, eyebrow, h2, lead, footnote, link, months, visual, points
           ))}
         </ul>
       ) : (
-        <RichList items={points} class:list={['strip__points', columns && `strip__points--${columns}`]} />
+        <RichList items={points} colon={false} class:list={['strip__points', columns && `strip__points--${columns}`]} />
       )}
     </div>
   )}

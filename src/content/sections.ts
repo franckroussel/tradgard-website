@@ -120,7 +120,7 @@ export interface S6Chat {
 }
 export interface Card { number?: string; h3?: string; text: string; img?: Img; dark?: boolean }
 /** One membership tier card (P1): name, price, a short line. `look` sets the card's colour. */
-export interface Tier { name: string; price: string; per?: string; text: string; look: 'paper' | 'mint' | 'forest'; crest?: boolean; draft?: boolean }
+export interface Tier { name: string; price: string; per?: string; text?: string; bullets?: string[]; featured?: boolean; look: 'paper' | 'mint' | 'forest'; badge?: string; cta?: Link; ctaNote?: string; crest?: boolean; draft?: boolean }
 export interface S7Cards {
   /** First section of the page: the heading is the page's h1, set at h2 size. */
   first?: boolean;
@@ -130,7 +130,7 @@ export interface S7Cards {
   variant?: 'text' | 'tiers' | 'pictures';
   /** P1: three membership cards that tilt under the finger or pointer (replaces `cards`). */
   membership?: Tier[];
-  crest?: Img; cta?: Link; fine?: string; background?: Background;
+  crest?: Img; cta?: Link; link?: Link; fine?: string; background?: Background;
 }
 export interface Persona { name: string; line: string; img: Img; alts?: Img[]; href: string }
 export interface S8aChooser {

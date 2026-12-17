@@ -105,9 +105,8 @@ const isActive = (href: string) => href === path;
     align-items: center;
     column-gap: var(--space-3);
   }
-  /* Mobile compact: a smaller wordmark row, the menu row stays */
+  /* Mobile compact: slightly tighter bar height, logo stays full size */
   .site-header[data-compact] .site-header__bar { grid-template-rows: var(--hdr-top-compact) var(--hdr-nav); }
-  .site-header[data-compact] .logo { font-size: var(--fs-logo-compact); }
 
   .logo {
     grid-area: logo;

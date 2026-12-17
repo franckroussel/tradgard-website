@@ -53,6 +53,7 @@ import bgDrivhusM7b from '../assets/img/paintings/bg-drivhus-m7b.webp';
 import heroVintergaek from '../assets/img/paintings/hero-vintergaek.png';
 import heroJordbaer from '../assets/img/paintings/hero-jordbaer.png';
 import heroTomat from '../assets/img/paintings/hero-tomat.png';
+import heroSolsikke from '../assets/img/paintings/hero-solsikke.png';
 // Mentors
 import avatarMentoren from '../assets/img/mentors/avatar-mentoren.png';
 import avatarArkitekten from '../assets/img/mentors/avatar-arkitekten.png';
@@ -173,7 +174,7 @@ export const img = {
   crestDa,
   heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delFrugtparkenV2, delFrugtparkenKreds, delDahlia, delDahliaFeed, delPlanteliste, delPlantelisteHires, delTomatVarieties, faktaTomat, faktaGrid, faktaSolsikke, pasningTomat, haveholdetChat, guideTomat,
   panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, haveBaenk, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
-  bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b, heroVintergaek, heroJordbaer, heroTomat,
+  bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b, heroVintergaek, heroJordbaer, heroTomat, heroSolsikke,
   avatarMentoren, avatarArkitekten, avatarHulemanden, avatarBotanikeren, haveholdetFamilie,
   jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec,
   avNy, avSeedling, avFamilie, avFreckledCarrot, avElderly, avBasketGran, avNord, avHarvestSelfie, avLush, avFreckledWater, avHerbs, avBouquet, avMetteLavendel, avJonasArtiskok,
