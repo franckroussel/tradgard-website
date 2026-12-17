@@ -34,10 +34,10 @@ export const ROUTES: Record<Locale, Record<PageKey, string>> = {
   },
 };
 
-export const LOCALE_META: Record<Locale, { code: string; name: string; native: string }> = {
-  da: { code: 'DA', name: 'Dansk', native: 'Dansk' },
-  sv: { code: 'SV', name: 'Svenska', native: 'Svenska' },
-  en: { code: 'EN', name: 'English', native: 'English' },
+export const LOCALE_META: Record<Locale, { code: string; flag: string; name: string; native: string }> = {
+  da: { code: 'DA', flag: '🇩🇰', name: 'Dansk', native: 'Dansk' },
+  sv: { code: 'SV', flag: '🇸🇪', name: 'Svenska', native: 'Svenska' },
+  en: { code: 'EN', flag: '🇬🇧', name: 'English', native: 'English' },
 };
 
 export function getLocale(pathname: string): Locale {

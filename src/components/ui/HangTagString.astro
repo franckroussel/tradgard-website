@@ -165,12 +165,12 @@ const isChips = Boolean(mobileList && !tags.some((t) => t.line));
     .tags--mlist .tag__card { flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; height: 100%; padding: var(--space-3) var(--space-3); border-radius: var(--radius-card-sm); text-align: center; animation: none; }
     .tags--mlist .tag__img { margin-top: 0; flex: none; }
     .tags--mlist .tag__img, .tags--mlist .tag__img :global(img) { width: 40px; height: 40px; }
-    /* Compact icon-only mobile tags (H1b): centred wrapping pills instead of 7 tall rows */
-    .tags--chips .tags__row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-    .tags--chips .tag { flex: 0 0 auto; justify-content: center; }
-    .tags--chips .tag__hang { width: auto; height: auto; }
-    .tags--chips .tag__card { flex-direction: row; width: auto; height: auto; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius-pill); text-align: left; }
-    .tags--chips .tag__img, .tags--chips .tag__img :global(img) { width: 32px; height: 32px; }
+    /* Compact icon-only mobile tags (H1b): two straight, even columns instead of a messy wrap */
+    .tags--chips .tags__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+    .tags--chips .tag { justify-content: stretch; }
+    .tags--chips .tag__hang { width: 100%; height: 100%; }
+    .tags--chips .tag__card { flex-direction: row; justify-content: flex-start; width: 100%; height: 100%; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-card-sm); text-align: left; }
+    .tags--chips .tag__img, .tags--chips .tag__img :global(img) { width: 34px; height: 34px; }
   }
 
   /* ---------- Desktop: one rope, tags spread along it ---------- */
