@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRenderer from '../../components/sections/SectionRenderer.astro';
+import { page } from '../../content/pages/en/who';
+---
+<BaseLayout title={page.title}>
+  {page.sections.map((section) => <SectionRenderer section={section} />)}
+</BaseLayout>

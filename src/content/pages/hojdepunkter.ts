@@ -17,10 +17,10 @@ export const page: Page = {
         theme: 'mint',
         crest,
         // Franck, 2026-12-15: the hero types questions you can ask your havementor
-        h1: 'Hvad skal jeg lave i haven i weekenden?',
+        h1: 'Hvad skal jeg lave i min have i weekenden?',
         h1Cycle: [
-          'Hvad skal jeg lave i haven i weekenden?',
-          'Giv mig nogle gode tips til min have.',
+          'Hvad skal jeg lave i min have i weekenden?',
+          'Giv mig nogle gode tips til netop min have.',
         ],
         backdrops: [deco(img.bgPaeon), deco(img.panRidderspore), deco(img.panHortensia), deco(img.bgRoser)],
       },

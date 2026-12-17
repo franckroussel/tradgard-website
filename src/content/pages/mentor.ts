@@ -48,7 +48,7 @@ export const page: Page = {
       type: 'S2', code: 'M3',
       slots: {
         eyebrow: 'Problemet',
-        h2: 'Og den kender ikke din have.',
+        h2: 'Den kender ikke din have.',
         // Round 3 (Franck): headline left + the three problems as big numbered points; no chat examples.
         visual: {
           kind: 'points',

@@ -9,10 +9,11 @@
 import { Picture } from 'astro:assets';
 import Section from './Section.astro';
 import type { S8aChooser } from '../../content/sections';
-import { ui } from '../../content/ui';
+import { getLocale, getUi } from '../../content/i18n';
 
 interface Props { code: string; slots: S8aChooser }
 const { code, slots } = Astro.props;
+const ui = getUi(getLocale(Astro.url.pathname));
 const { h2, lead, personas, first = false } = slots;
 ---
 <Section code={code} type="S8a" background="paper" class="chooser">

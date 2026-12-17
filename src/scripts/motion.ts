@@ -178,7 +178,7 @@ function tagDetails() {
     const setActive = (i: number) => {
       idx = i;
       buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
-      if (quoteLabel) quoteLabel.textContent = `${buttons[i]?.dataset.tagLabel ?? ''} siger …`;
+      if (quoteLabel) quoteLabel.textContent = `${buttons[i]?.dataset.tagLabel ?? ''} ${quoteLabel.dataset.says ?? 'siger …'}`;
     };
 
     const showInstant = (i: number) => {

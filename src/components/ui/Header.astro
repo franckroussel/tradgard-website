@@ -1,16 +1,18 @@
 ---
-import { site } from '../../content/site';
+import { getLocale, getSite } from '../../content/i18n';
 import { normalisePath } from '../../content/path';
 import Button from './Button.astro';
 import Wordmark from './Wordmark.astro';
 
 const path = normalisePath(Astro.url.pathname);
+const locale = getLocale(path);
+const site = getSite(locale);
 const isActive = (href: string) => href === path;
 ---
 <div class="site-header-space" aria-hidden="true"></div>
 <header class="site-header" data-header transition:name="site-header" transition:animate="none">
   <div class="site-header__bar container">
-    <a class="logo tap-area" href="/" aria-label={site.logo.join(' ')}>
+    <a class="logo tap-area" href={site.homeHref} aria-label={site.logo.join(' ')}>
       <Wordmark />
     </a>
 

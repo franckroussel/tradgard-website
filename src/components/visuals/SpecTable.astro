@@ -5,17 +5,23 @@
  * table scrolls up the screen.
  */
 import type { Visual } from '../../content/sections';
+import { getLocale, getUi } from '../../content/i18n';
 
 type V = Extract<Visual, { kind: 'table' }>;
 interface Props { v: V }
 const { v } = Astro.props;
+const ui = getUi(getLocale(Astro.url.pathname));
 ---
 <div class="spec">
   <table class="spec__table">
     <thead>
       <tr>
-        <th scope="col"><span class="visually-hidden">Funktion</span></th>
-        {v.columns.map((c) => <th scope="col">{c === 'Trädgårdsmester' ? <>Trädgårds&shy;mester</> : c}</th>)}
+        <th scope="col"><span class="visually-hidden">{ui.featureCol}</span></th>
+        {v.columns.map((c) => (
+          <th scope="col">
+            {c === 'Trädgårdsmester' ? <>Trädgårds&shy;mester</> : c === 'Trädgårdsmästare' ? <>Trädgårds&shy;mästare</> : c}
+          </th>
+        ))}
       </tr>
     </thead>
     {v.groups.map((g) => (
@@ -26,8 +32,8 @@ const { v } = Astro.props;
             <th scope="row">{r.label}</th>
             {r.cells.map((c) => (
               <td>
-                {c === true ? <span class="spec__yes" aria-label="Med">✓</span>
-                  : c === false ? <span class="spec__no" aria-label="Ikke med">–</span>
+                {c === true ? <span class="spec__yes" aria-label={ui.included}>✓</span>
+                  : c === false ? <span class="spec__no" aria-label={ui.notIncluded}>–</span>
                   : c}
               </td>
             ))}

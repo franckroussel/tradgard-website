@@ -5,8 +5,10 @@
 import type { ImageMetadata } from 'astro';
 import type { Img } from './sections';
 
-// Crest (localized: Danish)
+// Crest (localized: Danish, Swedish & International/English)
 import crestDa from '../assets/img/crest/crest-da.webp';
+import crestSvImg from '../assets/img/crest/crest-sv.png';
+import crestEnImg from '../assets/img/crest/crest-en.png';
 // Screens
 import heroPlanteliste from '../assets/img/screens/hero-planteliste.webp';
 import listePlanteliste from '../assets/img/screens/liste-planteliste-hi.webp';
@@ -171,7 +173,7 @@ import fpAar3 from '../assets/img/photos/fp-aar-3.jpg';
 import fpAar5 from '../assets/img/photos/fp-aar-5.jpg';
 
 export const img = {
-  crestDa,
+  crestDa, crestSvImg, crestEnImg,
   heroPlanteliste, listePlanteliste, phoneTomat, kalTomat, kalTomatHost, kalDahlia, todo, noter, bede, delFrugtparken, delFrugtparkenV2, delFrugtparkenKreds, delDahlia, delDahliaFeed, delPlanteliste, delPlantelisteHires, delTomatVarieties, faktaTomat, faktaGrid, faktaSolsikke, pasningTomat, haveholdetChat, guideTomat,
   panAgurk, panRidderspore, panHortensia, panKosmos, bgSolsikke, haveSolnedgang, haveBaenk, tomatH4, bgDrivhus, cDahlia, cRose, cKrokus, cLavendel,
   bgFloks, bgPaeon, bgGraeskar, bgRoser, bgDrivhusM7b, heroVintergaek, heroJordbaer, heroTomat, heroSolsikke,
@@ -191,8 +193,10 @@ export const img = {
 /** A decorative image: it adds nothing a screen reader user would miss. */
 export const deco = (src: ImageMetadata): Img => ({ src, alt: '' });
 
-/** The Danish crest, as the spec allows: localized, upright. */
+/** The localized crests, as the spec allows: upright. */
 export const crest: Img = { src: crestDa, alt: 'Trädgård Danmark-våbenskjoldet' };
+export const crestSv: Img = { src: crestSvImg, alt: 'Trädgård Sverige-vapenskölden' };
+export const crestEn: Img = { src: crestEnImg, alt: 'The Trädgård crest' };
 
 export const mentors = {
   grete: { name: 'Mentoren', img: avatarMentoren },

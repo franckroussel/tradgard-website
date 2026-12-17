@@ -11,10 +11,12 @@
  */
 import Pic from '../ui/Pic.astro';
 import type { Visual } from '../../content/sections';
+import { getLocale, getUi } from '../../content/i18n';
 
 type V = Extract<Visual, { kind: 'polaroids' }>;
 interface Props { v: V }
 const { v } = Astro.props;
+const ui = getUi(getLocale(Astro.url.pathname));
 const angles = [-4, 3, -2, 4, -3, 2, -4, 3];
 // [x, y, width] in % of the box, angle in deg — from the canvas (760 × 560 and 600 × 440 px boxes)
 const desk: Record<string, [number, number, number, number][]> = {
@@ -45,7 +47,7 @@ const layout = v.layout ?? 'line';
 </div>
 ) : (
 <div class="pol">
-  <div class="pol__row" tabindex="0" role="group" aria-label={v.note ?? 'Billeder'}>
+  <div class="pol__row" tabindex="0" role="group" aria-label={v.note ?? ui.photosLabel}>
     {v.items.map((p, i) => (
       <figure class="pol__card" style={`--i: ${i}; --r: ${angles[i % angles.length]}deg`}>
         <span class="pol__peg" aria-hidden="true"></span>

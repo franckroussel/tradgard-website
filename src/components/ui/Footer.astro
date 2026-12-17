@@ -1,15 +1,29 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { site } from '../../content/site';
+import { getLocale, getSite, getUi, getAlternateHref, LOCALES, LOCALE_META } from '../../content/i18n';
 import { normalisePath } from '../../content/path';
 
 const path = normalisePath(Astro.url.pathname);
-const groups = site.footer.groups.filter((g) => g.links.length > 0);
+const locale = getLocale(path);
+const site = getSite(locale);
+const ui = getUi(locale);
+const groups: { heading: string; links: { label: string; href: string; lang?: string; current?: boolean }[] }[] = [
+  ...site.footer.groups.filter((g) => g.links.length > 0),
+  {
+    heading: ui.languageHeading,
+    links: LOCALES.map((loc) => ({
+      label: LOCALE_META[loc].native,
+      href: getAlternateHref(path, loc),
+      lang: loc,
+      current: loc === locale,
+    })),
+  },
+];
 ---
 <footer class="site-footer">
   <div class="site-footer__inner container">
     <div class="brand">
-      <a class="brand__logo" href="/" aria-label={site.logo.join(' ')}>
+      <a class="brand__logo" href={site.homeHref} aria-label={site.logo.join(' ')}>
         <Wordmark />
       </a>
       <p class="brand__copy">{site.footer.copyright}</p>
@@ -25,7 +39,9 @@ const groups = site.footer.groups.filter((g) => g.links.length > 0);
                 <a
                   class="group__link"
                   href={link.href}
-                  aria-current={link.href === path ? 'page' : undefined}
+                  lang={link.lang}
+                  data-lang-choice={link.lang}
+                  aria-current={(link.current ?? link.href === path) ? 'page' : undefined}
                 >{link.label}</a>
               </li>
             ))}
@@ -35,6 +51,16 @@ const groups = site.footer.groups.filter((g) => g.links.length > 0);
     </div>
   </div>
 </footer>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('[data-lang-choice]');
+    const choice = a?.dataset.langChoice;
+    if (choice) {
+      try { localStorage.setItem('tradgard-lang', choice); } catch {}
+    }
+  });
+</script>
 
 <style>
   .site-footer {

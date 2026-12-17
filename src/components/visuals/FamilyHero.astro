@@ -6,10 +6,12 @@
  */
 import { Picture } from 'astro:assets';
 import type { Visual } from '../../content/sections';
+import { getLocale, getUi } from '../../content/i18n';
 
 type V = Extract<Visual, { kind: 'family' }>;
 interface Props { v: V }
 const { v } = Astro.props;
+const ui = getUi(getLocale(Astro.url.pathname));
 const activeIdx = Math.max(0, v.members.findIndex((m) => m.active));
 const first = v.members[activeIdx]!;
 ---
@@ -47,7 +49,7 @@ const first = v.members[activeIdx]!;
 
   <div class="family__quote-wrap">
     <figure class="mquote" data-quote-card>
-      <figcaption class="mquote__label hand" data-quote-label>{first.label} siger …</figcaption>
+      <figcaption class="mquote__label hand" data-quote-label data-says={ui.says}>{first.label} {ui.says}</figcaption>
       <blockquote class="mquote__text">
         <span class="mquote__cycle">
           {v.members.map((m) => <span class="mquote__sizer" aria-hidden="true">{m.detail}</span>)}
