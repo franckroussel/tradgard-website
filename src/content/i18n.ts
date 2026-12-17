@@ -73,6 +73,8 @@ export interface SiteConfig {
   navLabel: string;
   skipLink: string;
   langSwitcherLabel: string;
+  ogTitle: string;
+  ogDescription: string;
   footer: {
     copyright: string;
     groups: { heading: string; links: Link[] }[];
@@ -98,6 +100,8 @@ const SITE_BY_LOCALE: Record<Locale, SiteConfig> = {
     navLabel: 'Hovedmenu',
     skipLink: 'Gå til indhold',
     langSwitcherLabel: 'Vælg sprog',
+    ogTitle: 'Trädgård — Skab noget smukt i 2027',
+    ogDescription: 'Trädgård by The Society of Great Gardens.',
     footer: {
       copyright: '© 2026 The Society of Great Gardens',
       groups: [
@@ -133,6 +137,8 @@ const SITE_BY_LOCALE: Record<Locale, SiteConfig> = {
     navLabel: 'Huvudmeny',
     skipLink: 'Hoppa till innehållet',
     langSwitcherLabel: 'Välj språk',
+    ogTitle: 'Trädgård — Skapa något vackert 2027',
+    ogDescription: 'Trädgård by The Society of Great Gardens.',
     footer: {
       copyright: '© 2026 The Society of Great Gardens',
       groups: [
@@ -168,6 +174,8 @@ const SITE_BY_LOCALE: Record<Locale, SiteConfig> = {
     navLabel: 'Main navigation',
     skipLink: 'Skip to content',
     langSwitcherLabel: 'Choose language',
+    ogTitle: 'Trädgård — Grow something beautiful in 2027',
+    ogDescription: 'Trädgård by The Society of Great Gardens.',
     footer: {
       copyright: '© 2026 The Society of Great Gardens',
       groups: [

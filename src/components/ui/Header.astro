@@ -160,6 +160,9 @@ const isActive = (href: string) => href === path;
     text-decoration: none;
     white-space: nowrap;
   }
+  @media (max-width: 767px) {
+    .logo :global(.wm__sub) { display: none; }
+  }
   .lang-dd {
     grid-area: lang;
     justify-self: end;
